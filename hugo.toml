@@ -24,13 +24,9 @@ enableRobotsTXT = true
   CodeMaxLines = 10
   CodeLineNumbers = false
 
-  [params.homeInfoParams]
-    Title = "你好，我是 Miller"
-    Content = "做系统软件出身，关注云计算、虚拟化与基础软件。这里记录技术实践、行业观察与一些思考。"
-
   [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/Miller2018"
+    name = "email"
+    url = "mailto:184920296@qq.com"
 
 [menu]
   [[menu.main]]
@@ -39,15 +35,10 @@ enableRobotsTXT = true
     url = "/posts/"
     weight = 10
   [[menu.main]]
-    identifier = "about"
-    name = "关于"
-    url = "/about/"
-    weight = 20
-  [[menu.main]]
     identifier = "tags"
     name = "标签"
     url = "/tags/"
-    weight = 30
+    weight = 20
 
 [taxonomies]
   category = "categories"
