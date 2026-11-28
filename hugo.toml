@@ -26,7 +26,7 @@ enableRobotsTXT = true
 
   [params.homeInfoParams]
     Title = "你好，我是 Miller"
-    Content = "全栈开发者、内容研究者。这里记录技术实践、行业观察与阅读思考。"
+    Content = "做系统软件出身，关注云计算、虚拟化与基础软件。这里记录技术实践、行业观察与一些思考。"
 
   [[params.socialIcons]]
     name = "github"
