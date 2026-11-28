@@ -35,10 +35,25 @@ enableRobotsTXT = true
     url = "/posts/"
     weight = 10
   [[menu.main]]
+    identifier = "cat-work"
+    name = "工作分享"
+    url = "/categories/工作分享/"
+    weight = 20
+  [[menu.main]]
+    identifier = "cat-industry"
+    name = "行业思考"
+    url = "/categories/行业思考/"
+    weight = 30
+  [[menu.main]]
+    identifier = "cat-ai"
+    name = "AI探索"
+    url = "/categories/AI探索/"
+    weight = 40
+  [[menu.main]]
     identifier = "tags"
     name = "标签"
     url = "/tags/"
-    weight = 20
+    weight = 50
 
 [taxonomies]
   category = "categories"

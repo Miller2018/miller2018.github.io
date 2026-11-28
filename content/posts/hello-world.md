@@ -4,7 +4,7 @@ date: 2026-11-28T14:00:00+08:00
 draft: false
 description: "关于重新搭建个人站点的一点想法。"
 tags: ["随笔", "写作"]
-categories: ["笔记"]
+categories: ["工作分享"]
 ---
 
 ## 写在前面

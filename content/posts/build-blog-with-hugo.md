@@ -4,7 +4,7 @@ date: 2026-11-28T15:00:00+08:00
 draft: false
 description: "一次静态博客的搭建记录：Hugo + PaperMod + GitHub Actions。"
 tags: ["Hugo", "GitHub"]
-categories: ["技术"]
+categories: ["工作分享"]
 ---
 
 ## 为什么折腾这一套
