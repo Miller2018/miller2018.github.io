@@ -1,0 +1,60 @@
+baseURL = "https://miller2018.github.io/"
+locale = "zh-CN"
+title = "Miller's Notes"
+theme = "PaperMod"
+
+enableGitInfo = true
+enableRobotsTXT = true
+
+[params]
+  env = "production"
+  title = "Miller's Notes"
+  description = "记录技术实践、行业观察与阅读思考。"
+  author = "Miller"
+  keywords = ["技术", "研究", "AI", "全栈开发"]
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  CodeMaxLines = 10
+  CodeLineNumbers = false
+
+  [params.homeInfoParams]
+    Title = "你好，我是 Miller"
+    Content = "全栈开发者、内容研究者。这里记录技术实践、行业观察与阅读思考。"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/Miller2018"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
