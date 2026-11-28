@@ -1,4 +1,5 @@
 baseURL = "https://miller2018.github.io/"
+defaultContentLanguage = "zh"
 locale = "zh-CN"
 title = "Miller's Notes"
 theme = "PaperMod"
