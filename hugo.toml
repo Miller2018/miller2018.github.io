@@ -50,10 +50,15 @@ enableRobotsTXT = true
     url = "/categories/AI探索/"
     weight = 40
   [[menu.main]]
+    identifier = "cat-career"
+    name = "职场感想"
+    url = "/categories/职场感想/"
+    weight = 50
+  [[menu.main]]
     identifier = "tags"
     name = "标签"
     url = "/tags/"
-    weight = 50
+    weight = 60
 
 [taxonomies]
   category = "categories"
