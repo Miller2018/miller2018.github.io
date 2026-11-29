@@ -11,11 +11,8 @@
     <nav class="hp-side-nav" aria-label="页面区块导航">
       <span class="hp-side-title">本页导航</span>
       <a class="hp-side-link" href="#about">个人简介</a>
-      <a class="hp-side-link" href="#技术方向">技术方向</a>
-      <a class="hp-side-link" href="#工作经历">工作经历</a>
-      <a class="hp-side-link" href="#教育">教育</a>
-      <a class="hp-side-link" href="#个人特质">个人特质</a>
-      <a class="hp-side-link" href="#works">作品分享</a>
+      <a class="hp-side-link" href="#resume">个人履历</a>
+      <a class="hp-side-link" href="#works">推荐分享</a>
     </nav>
   </aside>
 
@@ -26,42 +23,39 @@
         <h1 class="hp-name">{{ .Params.heroTitle | default "Miller" }}</h1>
         <p class="hp-role">{{ .Params.heroRole }}</p>
         <p class="hp-intro">{{ .Params.heroIntro }}</p>
-        {{- with .Params.heroTags }}
-        <div class="hp-tags">
-          {{- range . }}<span class="hp-tag">{{ . }}</span>{{ end }}
-        </div>
-        {{- end }}
         {{- with $email }}
-        <div class="hp-actions">
-          <a class="hp-btn" href="{{ . }}">邮件联系</a>
-        </div>
+        <p class="hp-email">邮箱：{{ strings.TrimPrefix "mailto:" . }}</p>
         {{- end }}
       </div>
-      {{- with .Params.heroStats }}
-      <aside class="hp-stats">
-        {{- range . }}
-        <div class="hp-stat">
-          <span class="hp-stat-label">{{ .label }}</span>
-          <strong class="hp-stat-value">{{ .value }}</strong>
-          {{- with .desc }}<span class="hp-stat-desc">{{ . }}</span>{{ end }}
-        </div>
-        {{- end }}
+      {{- with .Params.heroFocusTags }}
+      <aside class="hp-focus" aria-label="关注方向">
+        {{- range . }}<span class="hp-tag">{{ . }}</span>{{ end }}
       </aside>
       {{- end }}
     </section>
 
     {{- with .Content }}
-    <section class="hp-resume">
-      <p class="hp-resume-head">完整履历</p>
+    <details class="hp-resume" id="resume">
+      <summary class="hp-resume-head">
+        <span>个人履历</span>
+        <span class="hp-resume-toggle">
+          <span class="hp-resume-toggle-open">展开</span>
+          <span class="hp-resume-toggle-close">折叠</span>
+          <svg class="hp-resume-toggle-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </summary>
       <div class="post-content md-content hp-resume-body">{{ . }}</div>
-    </section>
+    </details>
     {{- end }}
 
     <section class="hp-works" id="works">
       <div class="hp-works-head">
         <div>
-          <p class="hp-eyebrow">作品分享 / WORKS</p>
-          <h2 class="hp-works-title">作品与分享</h2>
+          <p class="hp-eyebrow">推荐分享 / SHARE</p>
+          <h2 class="hp-works-title">推荐分享</h2>
         </div>
         <a class="hp-works-all" href="{{ "/posts/" | relURL }}">查看全部 →</a>
       </div>
