@@ -7,107 +7,119 @@
 {{- $posts = sort $posts "Date" "desc" }}
 {{- $posts = first 6 $posts }}
 <div class="homepage">
-  <section class="hp-hero">
-    <div class="hp-hero-copy">
-      <p class="hp-eyebrow">个人简介 / ABOUT</p>
-      <h1 class="hp-name">{{ .Params.heroTitle | default "Miller" }}</h1>
-      <p class="hp-role">{{ .Params.heroRole }}</p>
-      <p class="hp-intro">{{ .Params.heroIntro }}</p>
-      {{- with .Params.heroTags }}
-      <div class="hp-tags">
-        {{- range . }}<span class="hp-tag">{{ . }}</span>{{ end }}
-      </div>
-      {{- end }}
-      {{- with $email }}
-      <div class="hp-actions">
-        <a class="hp-btn" href="{{ . }}">邮件联系</a>
-      </div>
-      {{- end }}
-    </div>
-    {{- with .Params.heroStats }}
-    <aside class="hp-stats">
-      {{- range . }}
-      <div class="hp-stat">
-        <span class="hp-stat-label">{{ .label }}</span>
-        <strong class="hp-stat-value">{{ .value }}</strong>
-      </div>
-      {{- end }}
-    </aside>
-    {{- end }}
-  </section>
-
-  {{- with .Content }}
-  <details class="hp-resume">
-    <summary class="hp-resume-summary">
-      <span>展开完整履历</span>
-      <small>技术方向 · 工作经历 · 教育 · 个人特质</small>
-    </summary>
-    <div class="post-content md-content hp-resume-body">{{ . }}</div>
-  </details>
-  {{- end }}
-
-  <section class="hp-works">
-    <div class="hp-works-head">
-      <div>
-        <p class="hp-eyebrow">作品分享 / WORKS</p>
-        <h2 class="hp-works-title">作品与分享</h2>
-      </div>
-      <a class="hp-works-all" href="{{ "/posts/" | relURL }}">查看全部 →</a>
-    </div>
-
-    {{- with .Params.featuredVideo }}
-    <a class="hp-video" href="{{ .url }}" target="_blank" rel="noopener">
-      <span class="hp-video-icon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </span>
-      <span class="hp-video-text">
-        <strong>{{ .title }}</strong>
-        {{- with .desc }}<small>{{ . }}</small>{{ end }}
-      </span>
-      <span class="hp-video-go">观看视频 →</span>
-    </a>
-    {{- end }}
-
-    <nav class="hp-filters" aria-label="按分类筛选">
-      <a class="hp-filter is-active" href="{{ "/posts/" | relURL }}">全部</a>
-      {{- range $name, $pages := site.Taxonomies.categories }}
-        {{- with site.GetPage (printf "/categories/%s" $name) }}
-      <a class="hp-filter" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{- end }}
-      {{- end }}
+  <aside class="hp-side">
+    <nav class="hp-side-nav" aria-label="页面区块导航">
+      <span class="hp-side-title">本页导航</span>
+      <a class="hp-side-link" href="#about">个人简介</a>
+      <a class="hp-side-link" href="#技术方向">技术方向</a>
+      <a class="hp-side-link" href="#工作经历">工作经历</a>
+      <a class="hp-side-link" href="#教育">教育</a>
+      <a class="hp-side-link" href="#个人特质">个人特质</a>
+      <a class="hp-side-link" href="#works">作品分享</a>
     </nav>
+  </aside>
 
-    {{- if $posts }}
-    <div class="hp-grid">
-      {{- range $posts }}
-      {{- $cat := "" }}
-      {{- with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
-      {{- $fallback := .Summary | plainify | truncate 80 }}
-      {{- $desc := .Params.description | default $fallback }}
-      {{- $mins := div (add .WordCount 299) 300 }}
-      {{- if lt $mins 1 }}{{ $mins = 1 }}{{ end }}
-      <article class="hp-card">
-        <div class="hp-card-top">
-          {{- with $cat }}<span class="hp-card-cat">{{ . }}</span>{{ end }}
-          {{- with .Params.video }}
-          <a class="hp-card-video" href="{{ . }}" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 视频
-          </a>
-          {{- end }}
+  <div class="hp-main">
+    <section class="hp-hero" id="about">
+      <div class="hp-hero-copy">
+        <p class="hp-eyebrow">个人简介 / ABOUT</p>
+        <h1 class="hp-name">{{ .Params.heroTitle | default "Miller" }}</h1>
+        <p class="hp-role">{{ .Params.heroRole }}</p>
+        <p class="hp-intro">{{ .Params.heroIntro }}</p>
+        {{- with .Params.heroTags }}
+        <div class="hp-tags">
+          {{- range . }}<span class="hp-tag">{{ . }}</span>{{ end }}
         </div>
-        <h3 class="hp-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p class="hp-card-desc">{{ $desc }}</p>
-        <div class="hp-card-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-          <span>{{ $mins }} 分钟阅读</span>
+        {{- end }}
+        {{- with $email }}
+        <div class="hp-actions">
+          <a class="hp-btn" href="{{ . }}">邮件联系</a>
         </div>
-        <a class="hp-card-more" href="{{ .RelPermalink }}">阅读全文 →</a>
-      </article>
+        {{- end }}
+      </div>
+      {{- with .Params.heroStats }}
+      <aside class="hp-stats">
+        {{- range . }}
+        <div class="hp-stat">
+          <span class="hp-stat-label">{{ .label }}</span>
+          <strong class="hp-stat-value">{{ .value }}</strong>
+          {{- with .desc }}<span class="hp-stat-desc">{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </aside>
       {{- end }}
-    </div>
-    {{- else }}
-    <p class="hp-empty">还没有文章，写下第一篇吧。</p>
+    </section>
+
+    {{- with .Content }}
+    <section class="hp-resume">
+      <p class="hp-resume-head">完整履历</p>
+      <div class="post-content md-content hp-resume-body">{{ . }}</div>
+    </section>
     {{- end }}
-  </section>
+
+    <section class="hp-works" id="works">
+      <div class="hp-works-head">
+        <div>
+          <p class="hp-eyebrow">作品分享 / WORKS</p>
+          <h2 class="hp-works-title">作品与分享</h2>
+        </div>
+        <a class="hp-works-all" href="{{ "/posts/" | relURL }}">查看全部 →</a>
+      </div>
+
+      {{- with .Params.featuredVideo }}
+      <a class="hp-video" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="hp-video-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="hp-video-text">
+          <strong>{{ .title }}</strong>
+          {{- with .desc }}<small>{{ . }}</small>{{ end }}
+        </span>
+        <span class="hp-video-go">观看视频 →</span>
+      </a>
+      {{- end }}
+
+      <nav class="hp-filters" aria-label="按分类筛选">
+        <a class="hp-filter is-active" href="{{ "/posts/" | relURL }}">全部</a>
+        {{- range $name, $pages := site.Taxonomies.categories }}
+          {{- with site.GetPage (printf "/categories/%s" $name) }}
+        <a class="hp-filter" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- end }}
+        {{- end }}
+      </nav>
+
+      {{- if $posts }}
+      <div class="hp-grid">
+        {{- range $posts }}
+        {{- $cat := "" }}
+        {{- with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+        {{- $fallback := .Summary | plainify | truncate 80 }}
+        {{- $desc := .Params.description | default $fallback }}
+        {{- $mins := div (add .WordCount 299) 300 }}
+        {{- if lt $mins 1 }}{{ $mins = 1 }}{{ end }}
+        <article class="hp-card">
+          <div class="hp-card-top">
+            {{- with $cat }}<span class="hp-card-cat">{{ . }}</span>{{ end }}
+            {{- with .Params.video }}
+            <a class="hp-card-video" href="{{ . }}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 视频
+            </a>
+            {{- end }}
+          </div>
+          <h3 class="hp-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="hp-card-desc">{{ $desc }}</p>
+          <div class="hp-card-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span>{{ $mins }} 分钟阅读</span>
+          </div>
+          <a class="hp-card-more" href="{{ .RelPermalink }}">阅读全文 →</a>
+        </article>
+        {{- end }}
+      </div>
+      {{- else }}
+      <p class="hp-empty">还没有文章，写下第一篇吧。</p>
+      {{- end }}
+    </section>
+  </div>
 </div>
 {{- end }}

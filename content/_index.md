@@ -11,14 +11,17 @@ heroTags:
   - "DPDK / SPDK"
   - "ARM / x86"
   - "AI 系统"
-# 数据卡：value 为展示值，label 为说明
+# 数据卡：value 为主数值，desc 为对应的精简关键词
 heroStats:
   - label: "从业年限"
     value: "20 年"
+    desc: "嵌入式 → 云计算 → 基础系统"
   - label: "职业阶段"
     value: "4 段"
+    desc: "OS · 虚拟化 · 高性能 IO · 云电脑"
   - label: "内容方向"
     value: "4 类"
+    desc: "工作 · 行业 · AI · 职场"
 ---
 
 我是 Miller，20年基础系统领域的从业经验。早些年在嵌入式领域做操作系统，后来到云计算做虚拟化和软硬件结合方向。在这里记录技术实践、行业观察以及职场感悟，作为沉淀和分享，欢迎交流：184920296@qq.com
