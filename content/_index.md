@@ -1,5 +1,24 @@
 ---
 title: "关于我"
+# 首页 Hero 区字段：只影响首页展示，正文原样保留在下方「完整履历」中
+heroTitle: "Miller"
+heroRole: "基础系统 · 云计算 · 嵌入式 ｜ 20 年从业"
+heroIntro: "我是 Miller，20 年基础系统领域从业经验。早些年在嵌入式领域做操作系统，后来到云计算做虚拟化和软硬件结合方向。在这里记录技术实践、行业观察以及职场感悟，欢迎交流。"
+heroTags:
+  - "Linux 内核"
+  - "KVM / QEMU"
+  - "Rust Hypervisor"
+  - "DPDK / SPDK"
+  - "ARM / x86"
+  - "AI 系统"
+# 数据卡：value 为展示值，label 为说明
+heroStats:
+  - label: "从业年限"
+    value: "20 年"
+  - label: "职业阶段"
+    value: "4 段"
+  - label: "内容方向"
+    value: "4 类"
 ---
 
 我是 Miller，20年基础系统领域的从业经验。早些年在嵌入式领域做操作系统，后来到云计算做虚拟化和软硬件结合方向。在这里记录技术实践、行业观察以及职场感悟，作为沉淀和分享，欢迎交流：184920296@qq.com
