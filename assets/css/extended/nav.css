@@ -1,22 +1,48 @@
-#menu .menu-parent-mark {
-  margin-left: 3px;
-  color: var(--secondary);
-  font-weight: 400;
+#menu {
+  align-self: center;
+  align-items: center;
+  column-gap: 0;
 }
 
+#menu > li {
+  padding: 4px 10px;
+  line-height: 20px;
+}
+
+#menu .menu-parent-mark,
 #menu .menu-child-mark {
-  display: inline-block;
-  margin-right: 4px;
-  color: var(--tertiary);
-  font-size: 12px;
-  line-height: 1;
-  transform: translateY(-1px);
+  display: none;
 }
 
-#menu li:has(.menu-parent-mark) > a > span,
+#menu li:has(.menu-parent-mark),
+#menu li:has(.menu-child-mark) {
+  background: var(--entry);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+#menu li:has(.menu-parent-mark) {
+  margin-left: 8px;
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+#menu li:has(.menu-child-mark):not(:has(+ li .menu-child-mark)) {
+  margin-right: 8px;
+  border-right: 1px solid var(--border);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+#menu li:has(.menu-parent-mark) > a > span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 #menu li:has(.menu-child-mark) > a > span {
-  text-decoration: underline;
-  text-decoration-color: var(--primary);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+#menu li:has(.menu-child-mark) > a > span.active {
+  color: var(--primary);
 }

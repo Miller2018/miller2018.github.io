@@ -39,31 +39,31 @@ enableRobotsTXT = true
     name = "文章"
     url = "/posts/"
     weight = 10
-    post = '<span class="menu-parent-mark">/</span>'
+    post = '<span class="menu-parent-mark" aria-hidden="true"></span>'
   [[menu.main]]
     identifier = "cat-work"
     name = "工作分享"
     url = "/categories/工作分享/"
     weight = 20
-    pre = '<span class="menu-child-mark">└</span>'
+    pre = '<span class="menu-child-mark" aria-hidden="true"></span>'
   [[menu.main]]
     identifier = "cat-industry"
     name = "行业思考"
     url = "/categories/行业思考/"
     weight = 30
-    pre = '<span class="menu-child-mark">└</span>'
+    pre = '<span class="menu-child-mark" aria-hidden="true"></span>'
   [[menu.main]]
     identifier = "cat-ai"
     name = "AI探索"
     url = "/categories/AI探索/"
     weight = 40
-    pre = '<span class="menu-child-mark">└</span>'
+    pre = '<span class="menu-child-mark" aria-hidden="true"></span>'
   [[menu.main]]
     identifier = "cat-career"
     name = "职场感想"
     url = "/categories/职场感想/"
     weight = 50
-    pre = '<span class="menu-child-mark">└</span>'
+    pre = '<span class="menu-child-mark" aria-hidden="true"></span>'
   [[menu.main]]
     identifier = "tags"
     name = "标签"
