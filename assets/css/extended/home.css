@@ -350,6 +350,16 @@ html {
   text-decoration: none;
 }
 
+.hp-card-report {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid var(--tertiary);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 .hp-card-title {
   margin: 10px 0 0;
   font-size: 16px;
@@ -449,4 +459,33 @@ html {
   .hp-video-go {
     display: none;
   }
+}
+
+.report-entry {
+  margin: 28px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+}
+
+.report-entry p {
+  margin: 0 0 12px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.report-entry a {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.report-entry a:hover {
+  border-color: var(--secondary);
+  background: var(--code-bg);
 }

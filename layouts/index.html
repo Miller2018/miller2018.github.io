@@ -91,6 +91,8 @@
         {{- $desc := .Params.description | default $fallback }}
         {{- $mins := div (add .WordCount 299) 300 }}
         {{- if lt $mins 1 }}{{ $mins = 1 }}{{ end }}
+        {{- $link := .RelPermalink }}
+        {{- if .Params.reportUrl }}{{ $link = .Params.reportUrl }}{{ end }}
         <article class="hp-card">
           <div class="hp-card-top">
             {{- with $cat }}<span class="hp-card-cat">{{ . }}</span>{{ end }}
@@ -99,14 +101,15 @@
               <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 视频
             </a>
             {{- end }}
+            {{- with .Params.reportLabel }}<span class="hp-card-report">{{ . }}</span>{{ end }}
           </div>
-          <h3 class="hp-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="hp-card-title"><a href="{{ $link }}">{{ .Title }}</a></h3>
           <p class="hp-card-desc">{{ $desc }}</p>
           <div class="hp-card-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
             <span>{{ $mins }} 分钟阅读</span>
           </div>
-          <a class="hp-card-more" href="{{ .RelPermalink }}">阅读全文 →</a>
+          <a class="hp-card-more" href="{{ $link }}">阅读全文 →</a>
         </article>
         {{- end }}
       </div>
