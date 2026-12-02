@@ -4,7 +4,7 @@ date: 2026-12-02T22:00:00+08:00
 draft: false
 description: "从最初接触自研 CPU 核、到国产 ARM 服务器落地、再到信创云电脑上线，自主可控这条路上跨越十余年的亲身经历与体感。"
 tags: ["信创", "产业研究", "信创落地"]
-categories: ["行业思考"]
+categories: ["工作分享"]
 reportUrl: "/reports/xinchuang-industry-2026-2.html"
 reportLabel: "信创系列（二）"
 ---
