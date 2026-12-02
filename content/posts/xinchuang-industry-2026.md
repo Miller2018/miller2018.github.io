@@ -7,6 +7,7 @@ tags: ["信创", "产业研究", "信创产业"]
 categories: ["行业思考"]
 reportUrl: "/reports/xinchuang-industry-2026.html"
 reportLabel: "信创系列（一）"
+hideInHome: true
 ---
 
 这是一份完整的深度产业研究报告，篇幅较长、含 11 张图表与 25 张数据表，已整理为独立页面呈现。

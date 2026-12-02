@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html data-page-node-id="tVTlLbCgsw6tUaoBHgyDuJ" lang="zh-CN" style="box-sizing:border-box"><head data-page-node-id="BPCdw9YIp5wnYVYcDVouE8" style="box-sizing:border-box">
+<meta data-page-node-id="v9QvT0vIDMGUzygJgsZVxJ" charset="UTF-8" style="box-sizing:border-box">
+<meta data-page-node-id="g2yzzt8oidyIiyVggcYFR5" name="viewport" content="width=device-width, initial-scale=1.0" style="box-sizing:border-box">
+<title data-page-node-id="xedT7HllqFEsf6aQBDQyEO" data-pnid-children="KR6zaQNvKtiPBUs31ECG7U" style="box-sizing:border-box">信创系列（二）：业务落地的切身经历与思考</title>
+<style data-page-node-id="D7VpWs2C2FMCeyHCnfUkEv" data-pnid-children="ErCSf8zAc3ETlBiTqc4hWm" style="box-sizing:border-box">
+:root{
+  --ink:#16212e; --ink2:#2c3b4d; --muted:#6b7785; --line:#e2e6ea;
+  --paper:#f7f6f2; --card:#ffffff; --accent:#b3402f; --accent2:#1e5a86;
+  --gold:#a8813c; --green:#2e6b52; --chip:#eef1f4; --gold-bg:#fbf2e3;
+  --blue-bg:#e9f0f7; --green-bg:#e9f3ed; --red-bg:#f9ece9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 26px 100px}
+.hero-in{max-width:1230px}
+header.hero{background:var(--ink);color:#fff;padding:58px 26px 50px;margin-bottom:40px}
+.hero-in{max-width:948px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:3px;color:#b9c6d4;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:36px;line-height:1.35;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+.sub{font-size:17px;color:#c8d2dd;margin:0;max-width:820px;line-height:1.75}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:12.5px;color:#aab8c7}
+.meta span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:20px}
+.lead{font-size:18px;color:var(--ink2);line-height:1.9;margin:0 0 30px}
+h2{font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid var(--accent);padding-left:16px}
+h2 .n{color:var(--accent);font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600}
+p{margin:0 0 16px}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:normal;background:linear-gradient(transparent 62%,#f2d9b8 62%);font-weight:600}
+figure{margin:24px 0 34px}
+figcaption{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+figcaption .no{font-size:12px;letter-spacing:1px;color:var(--accent);font-weight:700;border:1px solid var(--accent);
+  border-radius:4px;padding:2px 8px;white-space:nowrap}
+figcaption .tt{font-size:17px;font-weight:700;color:var(--ink)}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.src{font-size:11.5px;color:var(--muted);margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.callout{border-left:4px solid var(--gold);background:var(--gold-bg);padding:16px 20px;border-radius:0 8px 8px 0;margin:26px 0;font-size:15px;color:#6b5326}
+.callout b{color:#57441f}
+.tbc{border:1px dashed #c9d1da;border-radius:8px;padding:14px 18px;color:var(--muted);font-size:13px;background:#fbfcfd;margin-top:50px}
+.tbc b{color:var(--ink2)}
+@media(max-width:760px){h1{font-size:29px}.wrap{padding:0 16px 60px}.fig{padding:14px}}
+
+/* ===== PPT 原味版式（重做 UI） ===== */
+.fig.ppt{background:#fff;padding:16px 18px;border:1px solid var(--line)}
+.ppt-in{min-width:880px}
+.ppt-h{color:#b3402f;font-size:18px;font-weight:700;border-bottom:2px solid #b3402f;padding-bottom:6px;margin:0 0 10px;line-height:1.45}
+.ppt-h .blue{color:#1e5a86}
+.ppt-h .red{color:#b3402f}
+.ppt-kv{font-size:13.5px;line-height:1.6;margin:2px 0}
+.ppt-kv b{color:#1e5a86}
+.ppt-kv .r{color:#b3402f;font-weight:700}
+.ppt-stg{display:flex;align-items:center;justify-content:center;gap:16px;margin:15px 0 12px;flex-wrap:wrap}
+.ppt-stg span{color:#1e5a86;font-size:17px;font-weight:700;text-align:center}
+.ppt-arr{color:#f0ad00;font-size:30px;font-weight:700;line-height:1}
+.blk{background:#1e4e9c;color:#fff;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:12.5px;line-height:1.35}
+.blk.g{background:#2e7d32}
+.blk.r{background:#b3402f}
+.blk.y{background:#f5d76e;color:#111}
+.blk.gray{background:#eceff3;color:#2c3b4d;border:1px solid #c9d1da}
+.blk small{display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px}
+.cap-blue{color:#1e5a86;font-weight:700;font-size:14px;margin:0 0 8px;text-align:center}
+.vlab{writing-mode:vertical-rl;text-orientation:upright;color:#333;font-weight:700;font-size:14px;letter-spacing:4px;text-align:center}
+.tbl-ppt{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5px}
+.tbl-ppt td{vertical-align:middle}
+.tbl-cell{border-collapse:collapse;width:100%;font-size:11px}
+.tbl-cell th{background:#1e4e9c;color:#fff;padding:5px 6px;text-align:left;font-weight:700}
+.tbl-cell td{border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top}
+.tbl-cell tr:nth-child(odd) td{background:#fbeef0}
+.tbl-cell .lvl{color:#b3402f;font-weight:700;text-align:center}
+
+/* ===== PPT 精修（贴近原版第二轮） ===== */
+.fig.ppt{padding:10px 12px;background:#fff}
+.fig.ppt .ppt-in{min-width:0;width:100%}
+.fig.ppt .ppt-h{font-size:20px}
+.fig.ppt .ppt-kv{font-size:15px}
+.fig.ppt .blk{font-size:13.5px}
+.fig.ppt .tbl-cell{font-size:12.5px}
+.fig.ppt .cap-blue{font-size:15px}
+.tbl-ppt{border-spacing:2px}
+.blk.big{font-size:14px;padding:7px 6px}
+.stack{display:flex;flex-direction:column;gap:2px}
+.stack .blk{padding:3px 5px;font-size:10.5px}
+.subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.subgrid .blk{padding:2px 4px;font-size:9.5px;line-height:1.3}
+.grpbox{border:1px solid #1e4e9c;background:#eef3f9;padding:4px;font-size:10px}
+.grpbox .t{background:#1e4e9c;color:#fff;font-weight:700;text-align:center;padding:2px;margin-bottom:3px;font-size:11px}
+.thumbs{display:flex;flex-direction:column;gap:3px}
+.thumb{border:1px solid #cfd6de;background:linear-gradient(135deg,#f2f5f8,#e4eaf0);height:22px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#8a97a5}
+.outline{border:1px solid #b7c1cc;border-radius:4px;padding:8px;background:#fafbfc}
+
+
+
+/* ===== 整合稿：专题与新章节样式 ===== */
+h3{font-size:18px;margin:28px 0 10px;color:var(--accent2)}
+.concl{background:var(--ink);color:#fff;border-radius:8px;padding:20px 24px;margin:24px 0 30px;font-size:17px;line-height:1.8}
+.concl b{color:#f0c987}
+.quote{background:var(--blue-bg);border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:14.5px;line-height:1.8}
+.quote .src{display:block;font-size:12px;color:var(--muted);margin-top:8px;border-top:0;padding-top:0}
+.note{background:var(--gold-bg);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0;font-size:14px;color:#6b5326}
+.note b{color:#6b5326}
+table.ref-tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:18px 0;font-size:13px}
+table.ref-tbl th{background:var(--accent2);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
+table.ref-tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ref-tbl tr:last-child td{border-bottom:0}
+.steplist{counter-reset:st;list-style:none;padding:0;margin:18px 0}
+.steplist li{position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;line-height:1.8}
+.steplist li:before{counter-increment:st;content:"0" counter(st);position:absolute;left:16px;top:12px;color:var(--accent);font-weight:700;font-size:16px}
+.steplist li b{color:var(--accent2)}
+.figcaption-note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:760px){.quote,.note{font-size:13.5px}.steplist li{padding-left:44px}}
+
+/* ===== 视觉协调优化 ===== */
+.fig.ppt{padding:20px 24px}
+.fig.ppt .ppt-in{width:100%;margin:0 auto}
+.tbl-cell table{width:100%;table-layout:fixed}
+.site-bar{background:#16212e;border-bottom:1px solid rgba(255,255,255,.1)}
+.site-bar-in{max-width:948px;margin:0 auto;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.site-bar a{color:#c8d2dd;font-size:12.5px;text-decoration:none}
+.site-bar a:hover{color:#fff}
+.site-bar-cat{font-size:11px;letter-spacing:1px;color:#8fa1b5;border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:20px;white-space:nowrap}
+@media(max-width:640px){.site-bar-in{padding:10px 20px}.site-bar-cat{display:none}}
+
+</style>
+
+<style>
+@media (max-width: 980px) {
+  .wrap { display: block !important; }
+  .toc-side { position: static !important; width: auto !important; max-height: none !important; flex: none !important; margin-bottom: 28px !important; }
+  .article-main { max-width: none !important; }
+}
+</style>
+</head>
+<body data-page-node-id="66PAn4ZWvYqEVctDdXzFkX" pingfang="" sc","microsoft="" yahei","source="" han="" sans="" sc","noto="" cjk="" sc",system-ui,sans-serif;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased"="" style="box-sizing:border-box;margin:0;background:#f7f6f2;color:#16212e;font-family:;font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased">
+<div class="site-bar">
+  <div class="site-bar-in">
+    <a href="/">← 返回首页 · Miller's Notes</a>
+    <span class="site-bar-cat">行业思考 · 深度报告</span>
+  </div>
+</div>
+<header data-page-node-id="3uGytRqu7bWymBYe6I1xMm" class="hero" style="box-sizing:border-box;background:#16212e;color:#fff;padding:58px 26px 50px;margin-bottom:40px">
+  <div data-page-node-id="tEHiXEsSKDG47MrxH5uUOd" class="hero-in" style="box-sizing:border-box;max-width:948px;margin:0 auto">
+    <div data-page-node-id="g4hg9jGX4CLuTG5d8z4IK9" class="kicker" style="box-sizing:border-box;font-size:12px;letter-spacing:3px;color:#b9c6d4;text-transform:uppercase;margin-bottom:16px">深度产业研究 · 信息技术应用创新</div>
+    <h1 data-page-node-id="YQHvrH0PpEviMdFzNpCYxc" style="box-sizing:border-box;font-size:46px;line-height:1.2;margin:0 0 20px;font-weight:800;letter-spacing:-1px">信创系列（二）<br>业务落地的切身经历与思考</h1>
+    <p data-page-node-id="GoTWA3337yWlZ5IVeKULcZ" class="sub" style="box-sizing:border-box;margin:0;font-size:17px;color:#c8d2dd;max-width:820px;line-height:1.75">从最初接触自研 CPU 核、到国产 ARM 服务器落地、再到信创云电脑上线，自主可控这条路上，跨越十余年，分享亲身经历的体感。</p>
+    <div data-page-node-id="Nsb2L1jk0RpzsmkQCUBZMb" class="meta" style="box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:12.5px;color:#aab8c7"><span data-page-node-id="WfSR36i7sENvvuvxg3NWRd" style="box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:20px">亲历时点：2013 / 2020 / 2023</span><span data-page-node-id="TG0hDmJKBM1eNwIjV2J6Em" style="box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:20px">覆盖阶段：自研 CPU核 / ARM服务器 / 信创云电脑</span><span data-page-node-id="OvK0k8jQ2rw7yJc54Conhj" style="box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:20px">亲历者</span></div>
+  </div>
+</header>
+<div data-page-node-id="8OqP6MXtCGeOp6f2V6oX58" class="wrap" style="box-sizing:border-box;max-width:1360px;margin:0 auto;padding:0 24px 60px;display:flex;gap:40px;align-items:flex-start">
+
+<nav class="toc toc-side" style="box-sizing:border-box;position:sticky;top:24px;flex:0 0 246px;width:246px;max-height:calc(100vh - 48px);overflow-y:auto;align-self:flex-start;background:#ffffff;border:1px solid #e2e6ea;border-radius:10px;padding:22px 18px">
+  <div style="box-sizing:border-box;font-size:12px;letter-spacing:2px;color:#b3402f;font-weight:700;margin-bottom:14px">本文目录</div>
+  <ol style="box-sizing:border-box;list-style:none;padding:0;margin:0;display:block">
+    <li style="box-sizing:border-box;line-height:1.7;font-size:14px;margin-bottom:12px"><span style="box-sizing:border-box;color:#b3402f;font-weight:700;margin-right:10px">01</span><a href="#exp1" style="box-sizing:border-box;color:#2c3b4d;text-decoration:none;border-bottom:1px dotted #c9d1da">经历一 · 做 SoC 不难，但做 CPU 核很难</a></li>
+    <li style="box-sizing:border-box;line-height:1.7;font-size:14px;margin-bottom:12px"><span style="box-sizing:border-box;color:#b3402f;font-weight:700;margin-right:10px">02</span><a href="#exp2" style="box-sizing:border-box;color:#2c3b4d;text-decoration:none;border-bottom:1px dotted #c9d1da">经历二 · 把 ARM 服务器跑进复杂业务</a></li>
+    <li style="box-sizing:border-box;line-height:1.7;font-size:14px;margin-bottom:12px"><span style="box-sizing:border-box;color:#b3402f;font-weight:700;margin-right:10px">03</span><a href="#exp3" style="box-sizing:border-box;color:#2c3b4d;text-decoration:none;border-bottom:1px dotted #c9d1da">经历三 · 信创云电脑：桌面生态，才是真正的硬骨头</a></li>
+    <li style="box-sizing:border-box;line-height:1.7;font-size:14px;margin-bottom:12px"><span style="box-sizing:border-box;color:#b3402f;font-weight:700;margin-right:10px">04</span><a href="#thinking" style="box-sizing:border-box;color:#2c3b4d;text-decoration:none;border-bottom:1px dotted #c9d1da">思考 · 关于信创的几点思考</a></li>
+    <li style="box-sizing:border-box;line-height:1.7;font-size:14px;margin-bottom:12px"><span style="box-sizing:border-box;color:#b3402f;font-weight:700;margin-right:10px">05</span><a href="#appendix" style="box-sizing:border-box;color:#2c3b4d;text-decoration:none;border-bottom:1px dotted #c9d1da">附录 · 指令集不是关键，微架构才是</a></li>
+  </ol>
+</nav>
+
+<div class="article-main" style="box-sizing:border-box;flex:1;min-width:0;max-width:1000px">
+<p data-page-node-id="SSWKCHP94LtNHksKlFm0cS" class="lead" style="box-sizing:border-box;margin:0 0 30px;font-size:18px;color:#2c3b4d;line-height:1.9">第一篇讲的是行业、政策，是二十年从“能不能做”到“好不好用”的宏观视角（这篇是AI帮我写的）。这是第二篇，希望从我自己实际的工作经历分享一下信创（自主可控、供应链安全）这条路上的切身体会，通过一些细节让大家对信创落地的现状和问题有一个真实、有触感的认识。我的经历主要有三段：十几年前配合海思做自研 CPU，五六年前在互联网大厂把 ARM 服务器跑进核心业务，以及后来做信创云电脑上线。</p>
+
+
+
+<h2 id="exp1" style="box-sizing:border-box;background:#16212e;color:#fff;font-size:22px;line-height:1.5;padding:24px 28px;border-radius:10px;margin:56px 0 22px;scroll-margin-top:16px"><span style="box-sizing:border-box;display:block;font-size:12px;letter-spacing:3px;color:#b9c6d4;margin-bottom:8px;font-weight:600">PART 01 · 经历一</span>做SoC不难，但做CPU核很难</h2>
+<p style="box-sizing:border-box;margin:0 0 16px">十几年之前，我在华为有一段项目经历，是配合海思做自研 CPU。当时我在 OS 团队，承担两件事：一是让我们的操作系统适配好这颗自研 CPU，二是参与芯片验证，主要围绕所谓“小系统”——CPU Core、GIC、Cache、指令，以及 USB 控制器、网口、串口这些和系统软件强相关的外设。这段经历，让我对“做一款自研 CPU 核到底有多难”有了实打实的体感。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">嵌入式领域ARM SoC芯片是非常多的，大部分是通过集成ARM提供的IP，再自己实现几个特定的加速器IP的方式快速拼搭一个SoC芯片，这类小定制类的芯片其实是比较简单成熟的。而真正困难的是对CPU微架构的自主可控，十几年前在国内能做碰这一块的公司应该屈指可数。海思当时已经进入微架构这一层了，完全从零自己实现这也不可能，但是CPU核心组件已经在做深度优化与功能扩展了。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">我参与的这颗 CPU 采用 Cortex-A15 架构，前后跟了近两年。海思已经进入微架构层，自研或深度优化了 GIC、Cache、总线等核心组件，并加入了若干加速指令。我们系统软件团队负责小系统相关部分的适配与验证，从 EMU、FPGA 到回片全程参与。回头看，有两类问题印象最深。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">一是动过的硬件几乎都能发现问题。</strong>小系统已经过芯片团队和 BIOS 团队的验证，到了 OS 环节仍能发现不少问题：cache clean / invalid 操作在某些情形下失效，cache 在特定场景下引发系统嵌套异常，GIC 的安全模式与快速中断配置冲突，个别串行指令性能偏弱等。这类问题往往不是单点故障，而是相对复杂的条件下才暴露出来的。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">二是 USB 控制器的兼容性问题格外突出。</strong>原因是外设种类繁多，仅以 U 盘为例，不同厂商、不同主控的实现差异很大。测试中一旦出现问题，就要反复界定是 Device 端还是 Controller 端的责任。最终采取的方案是圈定硬盘白名单：虽无法承诺对所有 U 盘完全兼容，但实际使用中多数只是偶发小问题，不影响基本功能。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">海思在国内 CPU 技术积累上处于绝对第一梯队，起步做真正自研的 CPU 依然很不容易，而且这还是一颗比较弱的电信设备的芯片。华为后来有了服务器芯片 鲲鹏920，接下来我会讲到 920 在互联网大厂落地的实践，你会看到即便打磨了近十年，和 x86 相比仍有很多没做好的地方，一个个的不足点单个看似乎也不是什么卡脖子问题，但是根本上还是国内芯片底子薄、功底积累不够深厚。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">我不是芯片设计工程师，只是从软件角度接触芯片较多，所以上面更多是主观感受。大家谈“卡脖子”，通常盯着生产制造环节；但在我看来，即便是芯片设计上要真正追上头部厂商，也还有不小的差距，也依然需要很长的时间去打磨、去培养更多系统性/架构性的人才。</p>
+
+<h2 id="exp2" style="box-sizing:border-box;background:#16212e;color:#fff;font-size:22px;line-height:1.5;padding:24px 28px;border-radius:10px;margin:56px 0 22px;scroll-margin-top:16px"><span style="box-sizing:border-box;display:block;font-size:12px;letter-spacing:3px;color:#b9c6d4;margin-bottom:8px;font-weight:600">PART 02 · 经历二</span>把 ARM 服务器跑进复杂业务</h2>
+<p style="box-sizing:border-box;margin:0 0 16px">很多人以为，把一款 ARM 服务器用到互联网业务上并不难——服务器厂商会做好适配、提供内核补丁，业务方照着用起来即可。真正亲历之后才知道，事情远没有这么简单。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">难处首先来自业务本身。互联网大厂的业务规模大、种类多，各类软件与 x86 生态的绑定程度深浅不一，绝不是直接套用芯片厂商提供的软件包就能跑起来。更棘手的是那些历史遗留的老旧软件包——出于兼容性的要求，它们无法轻易升级，只能继续在新的架构上运行。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">难处还来自组织协同。在互联网公司，技术决策并非自上而下、一声令下就能立刻执行。要推动更换 CPU 架构，必须向业务方讲清楚：相较 x86 的优劣在哪里、业务能获得什么收益、面临哪些挑战与工作量、稳定性如何保障。芯片厂商提供的报告不足以让业务方信服，只有事先做足功课，才能让业务方有信心参与尝试。这便是大型组织的协同难题：小公司十人二十人、业务简单，可以直接采用厂商的生态组件；大公司则不然，而这恰恰是落地时最真实的困难。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">下面这张图，示意了更换底层 CPU 架构所涉及的各类业务与问题——从应用软件、系统软件，到硬件、平台自动化管理、测试与流程等各个环节的适配。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">另一张图则简要勾勒了新 CPU 架构上线的完整历程：硬件交付、业务移植、性能优化，直至最终上线；在极致优化之后，才步入“用好”阶段。这也是业务上线的一条大致逻辑。</p>
+<figure data-page-node-id="PTKLZu8hCzhnKNkTU8xA7o" style="box-sizing:border-box;margin:24px 0 34px">
+    <div data-page-node-id="A9zAtSRiYZ8uGAzCQpWylG" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto">
+    <svg data-page-node-id="Fp4FBQioQCFrrD8FgVs037" viewBox="0 42 724 258" style="box-sizing:border-box;display:block;margin:0 auto;max-width:100%;height:auto;width:100%">
+      <!-- 背景 -->
+      <rect data-page-node-id="AcQ7TzdymJF0v04mkMj4MG" x="0" y="42" width="724" height="258" rx="0" fill="#ffffff" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="A81EdE47TG3plHJ03IxfFU" x="4" y="66.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">业务</text>
+      <text data-page-node-id="1lgGC5X4y91bu5vItl5QE4" x="4" y="101.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">云产品</text>
+      <text data-page-node-id="uZGRIcGG4KEDIZNrS3RJpy" x="4" y="139.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">云平台</text>
+      <text data-page-node-id="iFNppdh3wrjClFhQrKeqtM" x="4" y="172.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">基础库</text>
+      <text data-page-node-id="WQexEd7nEgjA9rUIsvQKDc" x="4" y="203.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">操作系统</text>
+      <text data-page-node-id="gaC14mXPKXV40zeXTjZr0c" x="4" y="237.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">硬件适配</text>
+      <text data-page-node-id="fVZrh0pIkk9lQclRmJQrSa" x="4" y="261.0" text-anchor="start" fill="#4a4a4a" font-size="10" font-weight="700" style="box-sizing:border-box">硬件设施</text>
+      <!-- 业务层：购物 / 交易 / 混合云 / 公有云 / 物流 / 地图 / 视频 -->
+      <rect data-page-node-id="DGI3mYZZz052SKLGZHIAHZ" x="48" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="EZmp848h0ArHAPgk8Ym5rk" x="83" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">购物</text>
+      <rect data-page-node-id="urEymP9j86Px1iJhmBTW5F" x="127" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="8yvfIstWNJVqKsY7X7b8HP" x="162" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">交易</text>
+      <rect data-page-node-id="DDBga7Sn2qZTLrv5xLzF6Z" x="206" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="xx6ekZBpurE3e4yRAbpH98" x="241" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">混合云</text>
+      <rect data-page-node-id="cKfFvltBgFNiZpNSxqXOe5" x="285" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="GmSvBc6GqEi2fVGgCH9Rq8" x="320" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">公有云</text>
+      <rect data-page-node-id="kj18HA0IyhEbe9zyAxOxGJ" x="364" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="qdZiu0GLHQuzyxyUL2NgJM" x="399" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">物流</text>
+      <rect data-page-node-id="C3tFYBHKiey8dCsFeshMrq" x="443" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="G0IBLEYkBQcahKqqKaIyXO" x="478" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">地图</text>
+      <rect data-page-node-id="OWVKZOcqXQcWg6WFmxCJRh" x="522" y="46" width="70" height="28" rx="3" fill="#6b6b6b" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="KG5AS46kCFqWb97qqG6RyS" x="557" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">视频</text>
+      <!-- 云产品层：云主机 / 存储 / 中间件 / 大数据 / 数据库 / 安全 -->
+      <rect data-page-node-id="rl3azSDvMFEwSsF1eCSOza" x="48" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="ZrwmzyOPlHkudTFo4JhJ14" x="77" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">云主机</text>
+      <rect data-page-node-id="hKjXOAKcuiFBl4FOwdRNPX" x="110" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="wTKgxmbBIl5VPw4erXqEB2" x="139" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">存储</text>
+      <rect data-page-node-id="wDnRsFTh5ID11A1XLQSDkp" x="172" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="GDcP52zExGJAoEv9haYTGo" x="201" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">中间件</text>
+      <rect data-page-node-id="sUCl2JWjygjAV1WbhQZbPX" x="234" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="abhd4lLE6jFOF5fgLHeTs2" x="263" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">大数据</text>
+      <rect data-page-node-id="fZlSeUHjVysvZY4kVZeOq4" x="296" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="vwo0YOF5EJVOH2sTFCfSih" x="325" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">数据库</text>
+      <rect data-page-node-id="1bjwNnyDAIUI4iEFRYdlPL" x="358" y="78" width="58" height="38" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="iBQ3lVCoTki6gE2sb3Fw6V" x="387" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">安全</text>
+      <!-- 右侧：性能优化 / 可靠性 / 管控运维 -->
+      <rect data-page-node-id="dtNwLoPLWi3d8vEnOTTkpY" x="420" y="82" width="56" height="100" rx="2" fill="#eef3f9" stroke="#9fb6cf" stroke-width="1" style="box-sizing:border-box"></rect>
+      <rect data-page-node-id="oyy0MgOnCtLbhs8Tf5xJRE" x="420" y="82" width="56" height="14" rx="2" fill="#274a78" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="YwwGthqcSQDmdNwBHnWHTv" x="448" y="92" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" style="box-sizing:border-box">性能优化</text>
+      <text data-page-node-id="PXpzPdIRtwcu8WmH7w0VzF" x="448" y="112" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">业务性能测评</text>
+      <text data-page-node-id="PdG9mYGGqZJiIssIQDxT05" x="448" y="127" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">规格基线化</text>
+      <text data-page-node-id="GB5FpaSSLHLKHjVNzQxf81" x="448" y="142" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">性能问题分析</text>
+      <text data-page-node-id="aLZdEGPoqptZBDqzG7nlre" x="448" y="157" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">CPU 微架构</text>
+      <text data-page-node-id="ZBw2Zl4DpNr4nlfhFKRBYb" x="448" y="172" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">性能基线</text>
+      <rect data-page-node-id="BPQdRxoSv1tO4oQxTfNWH7" x="478" y="82" width="56" height="100" rx="2" fill="#eef3f9" stroke="#9fb6cf" stroke-width="1" style="box-sizing:border-box"></rect>
+      <rect data-page-node-id="ttD6ysXWdDglrY4TkVtfs3" x="478" y="82" width="56" height="14" rx="2" fill="#274a78" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="E96jShFezYkZiczZw9CPCE" x="506" y="92" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" style="box-sizing:border-box">可靠性</text>
+      <text data-page-node-id="VqbJpBzovmNd6MLcQVk4H7" x="506" y="112" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">全链路压测</text>
+      <text data-page-node-id="scNABwlAwtB72ge72Alagk" x="506" y="127" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">稳定性测试</text>
+      <text data-page-node-id="BWCziDspAoVTAdZgGHx26M" x="506" y="142" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">故障注入</text>
+      <text data-page-node-id="T2Gh4WBFUQkAp0xmvnDBx1" x="506" y="157" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">RAS 特性</text>
+      <text data-page-node-id="OtdXxxtme7rZksL1MDHZbD" x="506" y="172" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">故障诊断</text>
+      <rect data-page-node-id="gp8vbQIDfvTXfb7GqOyY0z" x="536" y="82" width="56" height="100" rx="2" fill="#eef3f9" stroke="#9fb6cf" stroke-width="1" style="box-sizing:border-box"></rect>
+      <rect data-page-node-id="WrtKkNit9sOyKt1gr7idNl" x="536" y="82" width="56" height="14" rx="2" fill="#274a78" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="sUMHMhcRNhZ9qXSE7ZLPwl" x="564" y="92" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" style="box-sizing:border-box">管控/运维</text>
+      <text data-page-node-id="MRMf9DGfHDHc8gKmoNYRXD" x="564" y="112" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">调参 API</text>
+      <text data-page-node-id="CP2lqEclnT3quiIr2GrEff" x="564" y="127" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">flush</text>
+      <text data-page-node-id="VKoBRuS6NC2jvBdoFr9tQm" x="564" y="142" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">部署</text>
+      <text data-page-node-id="xeHneoyEmZHKHxeO7f6WqQ" x="564" y="157" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">Discovery</text>
+      <text data-page-node-id="PJGoGcuv1CIPcAAhYK0tH4" x="564" y="172" text-anchor="middle" fill="#23456e" font-size="8" font-weight="500" style="box-sizing:border-box">Command</text>
+      <!-- 右侧：软件生态 -->
+      <rect data-page-node-id="933CA2y5ARmSSHbPE9N91z" x="596" y="46" width="104" height="136" rx="2" fill="#274a78" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="GX1CwxHHy7koAjvOj7X7ce" x="648.0" y="98" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" style="box-sizing:border-box">软件生态</text>
+      <!-- 云平台层：调度平台 / 云原生 / 容器 / 虚拟化 -->
+      <rect data-page-node-id="efjztepXQ7rvQ4xq48bG41" x="48" y="120" width="89" height="30" rx="3" fill="#3a8f45" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="MDqeuxV9GL0gGwzaPJdy1Q" x="93" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" style="box-sizing:border-box">调度平台</text>
+      <rect data-page-node-id="wIdakDlHvxUrnIGNNgZ8LS" x="141" y="120" width="89" height="30" rx="3" fill="#3a8f45" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="QEg12p2bQgUpmfJAOdcOe3" x="186" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" style="box-sizing:border-box">云原生</text>
+      <rect data-page-node-id="ycepJ8Expox5yO34rHl8SD" x="234" y="120" width="89" height="30" rx="3" fill="#3a8f45" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="pM1hKePmyRqzTkzScFa0F7" x="279" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" style="box-sizing:border-box">容器</text>
+      <rect data-page-node-id="40cAOYpM0pSumUMv8ZTrLv" x="327" y="120" width="89" height="30" rx="3" fill="#3a8f45" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="xOkSdfnsp32csnaE2Bq6Qg" x="372" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" style="box-sizing:border-box">虚拟化</text>
+      <!-- 基础库层：GCC / LLVM / JVM / SPDK / DPDK / RDMA / ARM 应用库 -->
+      <rect data-page-node-id="JgiI8GlKGdNUwJ4SC5ZEVx" x="48" y="154" width="52" height="28" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="0ZFjz7ai2Ofqx1rJzNn7rr" x="74" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">GCC</text>
+      <rect data-page-node-id="sKjoCE3Qj0aJ8DlhmBSjw9" x="104" y="154" width="52" height="28" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="RZ0e5XNGVnrzbFXmELCUOs" x="130" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">LLVM</text>
+      <rect data-page-node-id="dGMm0uuGAuWeqY76EyVPWX" x="160" y="154" width="52" height="28" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="Qu4Nd6XfIVUo6PDRpmVDZy" x="186" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">JVM</text>
+      <rect data-page-node-id="MHh0FD3jLodCbSbMet4fci" x="216" y="154" width="68" height="28" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="0jMJ1WJV9HgRYXYYisrEm3" x="250" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">SPDK/DPDK</text>
+      <rect data-page-node-id="qsXkgjuUAUvbqk34zH2lUY" x="288" y="154" width="52" height="28" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="1HDAUDVQONFug2viz0EArE" x="314" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">RDMA</text>
+      <rect x="344" y="154" width="72" height="28" rx="2" fill="#1e4e9c"/>
+      <text x="380" y="172" text-anchor="middle" fill="#fff" font-size="10" font-weight="600">ARM库</text>
+      <!-- 操作系统层：自研 ARM OS -->
+      <rect data-page-node-id="1rtLf4Vb5UJDInDwINk3bl" x="48" y="186" width="544" height="26" rx="3" fill="#2f7d3a" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="2o6TtgAQcnyk6PX1JoXOxM" x="320" y="202" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" style="box-sizing:border-box">自研 ARM OS</text>
+      <!-- 硬件适配层：固件定制 / 驱动开发 / 适配 / 移植 -->
+      <rect data-page-node-id="fiE3wFaRVTJrBc2STvwKh6" x="48" y="216" width="128" height="24" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="8lcRcAouXAOXvI1IMOK6L9" x="54" y="232" text-anchor="start" fill="#fff" font-size="10.5" font-weight="700" style="box-sizing:border-box">固件定制</text>
+      <text data-page-node-id="1EMOfyIzg1vcL7ddjTBzt2" x="106" y="232" text-anchor="start" fill="#dce6f2" font-size="7.5" font-weight="400" style="box-sizing:border-box">OS / BIOS 适配优化</text>
+      <rect data-page-node-id="BJgOb6zCz2p58hDenuMtR6" x="182" y="216" width="128" height="24" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="OGUmReM1anvJzC4LHfHw9e" x="188" y="232" text-anchor="start" fill="#fff" font-size="10.5" font-weight="700" style="box-sizing:border-box">驱动开发</text>
+      <text data-page-node-id="jnkSXi0HGHtTkEQoyms3wd" x="240" y="232" text-anchor="start" fill="#dce6f2" font-size="7.5" font-weight="400" style="box-sizing:border-box">软件性能调优</text>
+      <rect data-page-node-id="tU2hOc11iy7KzkZ8K9FX3k" x="316" y="216" width="128" height="24" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="lyb1YCcVdTGr2x0O2lTfTo" x="322" y="232" text-anchor="start" fill="#fff" font-size="10.5" font-weight="700" style="box-sizing:border-box">适配</text>
+      <text data-page-node-id="LSttPqHZB1mGF8BQJUajLf" x="355" y="232" text-anchor="start" fill="#dce6f2" font-size="7.5" font-weight="400" style="box-sizing:border-box">自研 + 国产硬件</text>
+      <rect data-page-node-id="Oozr1Z0cPf6tGMSxHR4Zah" x="450" y="216" width="142" height="24" rx="3" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="yHFOtKLfNAexFrdf1StJ6U" x="456" y="232" text-anchor="start" fill="#fff" font-size="10.5" font-weight="700" style="box-sizing:border-box">移植</text>
+      <text data-page-node-id="4ZkBEoNAg6DI7LIYxeyHBe" x="489" y="232" text-anchor="start" fill="#dce6f2" font-size="7.5" font-weight="400" style="box-sizing:border-box">公共组件</text>
+      <!-- 硬件设施层：鲲鹏 / 飞腾 / 网卡 / SSD 等 -->
+      <rect x="48.0" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="68.8" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">鲲鹏</text>
+      <rect x="93.7" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="114.5" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">飞腾</text>
+      <rect x="139.3" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="160.2" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">其他</text>
+      <rect x="185.0" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="205.8" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">网卡</text>
+      <rect x="230.7" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="251.5" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">SSD</text>
+      <rect x="276.3" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="297.2" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">SASRAID</text>
+      <rect x="322.0" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="342.8" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">加解密</text>
+      <rect x="367.7" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="388.5" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">GPU</text>
+      <rect x="413.3" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="434.2" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">硬件加速</text>
+      <rect x="459.0" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="479.8" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">DPU</text>
+      <rect x="504.7" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="525.5" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">自研部件</text>
+      <rect x="550.3" y="244" width="41.7" height="24" rx="2" fill="#1e4e9c"/>
+      <text x="571.2" y="260" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">国产部件</text>
+      <!-- 右侧：硬件生态 / 机型定义 / 行业规范 / 需求定义 -->
+      <rect data-page-node-id="tJ1kQAropRlINGet1GYB1V" x="596" y="186" width="50" height="39" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="1wmPLfRhkEiReHZb7Eva5s" x="621" y="209" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">硬件生态</text>
+      <rect data-page-node-id="ptS6yK6QF5aLA8M27zPkK5" x="650" y="186" width="50" height="39" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="XDfbBvtzhtFDl93Wfm442b" x="675" y="209" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">机型定义</text>
+      <rect data-page-node-id="W5FfmAVvYNPi741wKQG5sC" x="596" y="229" width="50" height="39" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="GyT3v9cjZWmFKQTyjvCZ35" x="621" y="255" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">行业规范</text>
+      <rect data-page-node-id="t08MAivautW2oS7GDKoXHo" x="650" y="229" width="50" height="39" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="PwkGMFJpqlRm0sbKXG1Ec6" x="675" y="255" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">需求定义</text>
+      <!-- 网络层：数据中心 · 网络 -->
+      <rect data-page-node-id="vzBRfzxp6q05kyjN5pw79Z" x="48" y="272" width="652" height="24" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+      <text data-page-node-id="DA3xFaB0h4T8sTpPJTwims" x="374" y="288" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" style="box-sizing:border-box">数据中心 · 网络</text>
+    
+
+</svg>
+  </div>
+</figure>
+
+<figure data-page-node-id="APp15RChZcAITE8yH6NEnu" style="box-sizing:border-box;margin:24px 0 34px">
+    <div data-page-node-id="xuVbndWmMpDC66sA4KWnO1" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto"><svg data-page-node-id="RJlNZQotPUaV1l75FD1E9g" viewBox="0 0 900 380" style="box-sizing:border-box;display:block;margin:0 auto;max-width:100%;height:auto;width:100%"><polygon data-page-node-id="m8vkIouyWjWhQ0zU1Hc85G" points="300,30 343.2,112 256.8,112" fill="#2f6b2f" style="box-sizing:border-box"></polygon><polygon data-page-node-id="DxA8mGAyIKmOA2BOj6GW6w" points="256.8,112 343.2,112 368.5,160 231.5,160" fill="#1e5aa8" style="box-sizing:border-box"></polygon><polygon data-page-node-id="2IyFQuwXL6rPs9ajVC2GNV" points="231.5,160 368.5,160 395.9,212 204.1,212" fill="#1e5aa8" style="box-sizing:border-box"></polygon><polygon data-page-node-id="SsJPJIqGkvmpldMoHy7LNM" points="204.1,212 395.9,212 423.2,264 176.8,264" fill="#1e5aa8" style="box-sizing:border-box"></polygon><polygon data-page-node-id="qFi9fOZFyCQrYvYoBGvB8s" points="176.8,264 423.2,264 452,318.6 148,318.6" fill="#1e5aa8" style="box-sizing:border-box"></polygon><line data-page-node-id="2Gef5NwUQjNeBY8liDXNJY" x1="256.8" y1="112" x2="343.2" y2="112" stroke="#ffffff" stroke-width="1.6" style="box-sizing:border-box"></line><line data-page-node-id="vCAr6DonafWYFLN7wYUdbL" x1="231.5" y1="160" x2="368.5" y2="160" stroke="#ffffff" stroke-width="1.6" style="box-sizing:border-box"></line><line data-page-node-id="CRLVJ3eHogODbFJFmyQUaT" x1="204.1" y1="212" x2="395.9" y2="212" stroke="#ffffff" stroke-width="1.6" style="box-sizing:border-box"></line><line data-page-node-id="etqUHbWAT9r7QCvHjlAf2a" x1="176.8" y1="264" x2="423.2" y2="264" stroke="#ffffff" stroke-width="1.6" style="box-sizing:border-box"></line><text data-page-node-id="JvWBmDvv2ub9XTG18t5OIu" x="300" y="82" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" style="box-sizing:border-box">硬核</text><text data-page-node-id="zKsJCX9tcmXYZ3oFNX2LuS" x="300" y="100" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" style="box-sizing:border-box">优化</text><text data-page-node-id="nbuNXx3FgOSsfM2LyOxfWq" x="300" y="142" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="box-sizing:border-box">业务上线</text><text data-page-node-id="DiZUgy5NrUp2SpG3XHTKfn" x="300" y="192" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="box-sizing:border-box">－ 性能优化</text><text data-page-node-id="3jytdKGgj01D8ic3My4zn8" x="300" y="244" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="box-sizing:border-box">－ 业务移植</text><text data-page-node-id="skmv2jBeHFP5xJ1uDsgXGL" x="300" y="297" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="box-sizing:border-box">－ 硬件交付</text><line data-page-node-id="3WbNoQLmCFc1pCO5kmWEQ6" x1="95" y1="258" x2="175" y2="106" stroke="#4a6fa5" stroke-width="1.8" style="box-sizing:border-box"></line><polygon data-page-node-id="2w3HQgRHisZZLD0zcMHjJD" points="175,106 173.845,118.945 164.995,114.295" fill="#4a6fa5" style="box-sizing:border-box"></polygon><text data-page-node-id="Stza6MTqAhClVh9w9NBUPC" x="95" y="276" text-anchor="middle" fill="#4a6fa5" font-size="14" font-weight="600" style="box-sizing:border-box">用起来</text><text data-page-node-id="J1wFMEEdkXZd8XLGSRFKCo" x="175" y="98" text-anchor="middle" fill="#4a6fa5" font-size="14" font-weight="600" style="box-sizing:border-box">好用</text><polygon data-page-node-id="vqFzCmIxNCUqfPWaD5iCTw" points="430,184 460,184 460,179 472,190 460,201 460,196 430,196" fill="#f5c400" style="box-sizing:border-box"></polygon><rect data-page-node-id="5CBXDwVQec9tuRlyF8yslU" x="559.2" y="70.6" width="214.4" height="249.6" rx="2" fill="#d8e7ad" style="box-sizing:border-box"></rect><text data-page-node-id="XZQBCG0yoWGlXlLF3AU4tr" x="570.4" y="91.4" text-anchor="start" fill="#1e5aa8" font-size="14.5" font-weight="700" style="box-sizing:border-box">1. ARM 上线全链路打通</text><text data-page-node-id="d5axF7al550MmXHQmjTB3T" x="570.4" y="112.2" text-anchor="start" fill="#333" font-size="14" font-weight="700" style="box-sizing:border-box">硬件：</text><text data-page-node-id="AYP1vvn6IE2MpHTmk6DuAv" x="576.8" y="131.4" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 硬件使能（DPU 适配等）</text><text data-page-node-id="lUgXOADh1wfhgoUNp4XfUD" x="576.8" y="149.8" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 稳定性</text><text data-page-node-id="22OWPAgOZ4R1JKPxYMYRYE" x="570.4" y="170.6" text-anchor="start" fill="#333" font-size="14" font-weight="700" style="box-sizing:border-box">适配：</text><text data-page-node-id="tlukxBHz4XlASjLw6IO8Fz" x="576.8" y="189.8" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ CPU 架构适配</text><text data-page-node-id="FrGnDHwf0aHMuzy0JCX3QI" x="576.8" y="208.2" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 基础生态使能</text><text data-page-node-id="GSW0Fe8wbQYmSJhpmMtvXn" x="570.4" y="229" text-anchor="start" fill="#333" font-size="14" font-weight="700" style="box-sizing:border-box">性能：</text><text data-page-node-id="cOKmISxQCIvvXtI5caa5QX" x="576.8" y="248.2" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 微架构性能优化</text><text data-page-node-id="zAtTUv3HbGoLWtwmrPC0U2" x="570.4" y="275.4" text-anchor="start" fill="#1e5aa8" font-size="14.5" font-weight="700" style="box-sizing:border-box">2. ARM 硬核优化</text><text data-page-node-id="eDTsN5dWAUBikGAI9Wetl2" x="576.8" y="294.6" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 现有 ARM 关键短板</text><text data-page-node-id="ajmLCUka1RYGHYXkEFqiYN" x="576.8" y="305.8" text-anchor="start" fill="#333" font-size="13" font-weight="500" style="box-sizing:border-box">✓ 业务软硬一体化</text></svg>
+  </div>
+</figure>
+
+
+<p style="box-sizing:border-box;margin:0 0 16px">前面两张图给出了全局：一张是更换 CPU 架构所牵动的整条技术栈，一张是从硬件交付到“用好”的递进历程。接下来，我就沿着这条路径逐层展开——硬件交付、业务移植、性能优化，每一层究竟要做什么样的工作、会遇到什么样的问题。之后再回过头来，对照 Intel x86，看看国产 ARM 在哪些地方仍有不足，形成一个更直观的判断。最后，还有一个不得不谈的话题：大厂造芯。</p>
+
+<h2 data-page-node-id="RxBVI4eeNxdqO5ex1ParIK" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="NuOw9KUIVxxxWVR9FTtYhF" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">关口一</span>基础硬件的稳定性保障</h2>
+<p data-page-node-id="dBsFBTL1Bq03EnN8nZ7OpF" style="box-sizing:border-box;margin:0 0 16px">一台新的 ARM 服务器，在硬件成熟度上和打磨了几十年的 X86 不在一个起点。批次差异、PCIe 链路、内存子系统、固件与 BMC——这些问题不会写进产品参数表，却会在真正压测、真正上量的那一刻一个个冒出来。我们的做法是把问题拦截在上线之前：从硬件使能、BIOS/BMC 适配，到专项测试、RAS 能力白盒对比，再到无业务与有业务的双重压测。目标只有一个——先让这台机器站稳。</p>
+
+<figure data-page-node-id="Hwh4E0ed8rVo3chSBTbWQE" style="box-sizing:border-box;margin:24px 0 34px">
+  <figcaption data-page-node-id="1cUM0YY21hlDetzOAG0GnV" style="box-sizing:border-box;display:flex;align-items:baseline;gap:12px;margin:0 0 12px"></figcaption>
+  <div data-page-node-id="m7vltudN4TYG5IeQ5mFLHS" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto">
+<div data-page-node-id="RUrIXgxZzVW3gMHEMYrhIV" class="ppt-in" style="box-sizing:border-box;min-width:0;width:100%;margin:0 auto">
+  
+  
+  
+  
+  <div class="ppt-stg" style="display:grid;grid-template-columns:165px 1fr 215px;gap:10px;align-items:center;margin:14px 0 10px">
+    <span style="color:#1e5a86;font-size:19px;font-weight:700;text-align:center;white-space:nowrap">基础软硬件使能</span>
+    <span style="color:#1e5a86;font-size:19px;font-weight:700;text-align:center;white-space:nowrap">稳定性</span>
+    <span style="color:#1e5a86;font-size:19px;font-weight:700;text-align:center;white-space:nowrap">问题拦截</span>
+  </div>
+  <div data-page-node-id="Kf0vw4qtimlEQ7mkc4dutd" style="box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;font-size:13px">
+    <div data-page-node-id="Wj7yY9UVmbvS7rnbQMOlxK" style="box-sizing:border-box;flex:0 0 165px">
+      <div data-page-node-id="IUnHBANcOEnzUO5YCS2hFy" class="outline" style="box-sizing:border-box;border:1px solid #b7c1cc;border-radius:4px;padding:10px 6px;background:#fafbfc;text-align:center;font-weight:700;font-size:13px">ARM 服务器<br data-page-node-id="iHakQRwq7eDXmDr3pkyv50" style="box-sizing:border-box"><br data-page-node-id="q3BhTLi3aCLBGpT5UYTDD1" style="box-sizing:border-box">DPU<br data-page-node-id="IUaNuGe9QC3PZDNTUCZw3K" style="box-sizing:border-box"><br data-page-node-id="Cy8b72i5u6XLU0vSqdcOk5" style="box-sizing:border-box">BIOS / BMC<br data-page-node-id="kOzdE8MxgPrTqGroyNaaiv" style="box-sizing:border-box"><br data-page-node-id="WvmmtD64dit0FFjNKoaHBB" style="box-sizing:border-box">硬件运管</div>
+      
+    </div>
+    <div data-page-node-id="sK7mzD4fsRwFhEQnECmooR" style="box-sizing:border-box;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div data-page-node-id="zLGQGxgEqJJE9I3yzmCp2z" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.35;width:170px">无业务 / 有业务压测</div>
+      <div data-page-node-id="2rXBEUd8n1kglV9bu4eiWY" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px;flex:1">
+        <div data-page-node-id="BXX9GEk7Crz9nFXSy9tCrc" style="box-sizing:border-box;flex:0 0 130px">
+          <div data-page-node-id="U2hD6Px4QjZH8uFU2QReEa" style="box-sizing:border-box;text-align:center;font-weight:700;color:#1e4e9c;font-size:12px;margin-bottom:3px">问题拦截</div>
+          <div data-page-node-id="bctxXRD8K5myw3eRioW14B" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:11.5px;line-height:1.35;margin:3px 0">规格基线化</div>
+          <div data-page-node-id="knvWrfuQNm7KRFme3ysCyd" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:11.5px;line-height:1.35;margin:3px 0">硬件强化测试</div>
+          <div data-page-node-id="636tTs8Qao2GYWEJfCyP9N" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:11.5px;line-height:1.35;margin:3px 0">DPU 专项测试</div>
+        </div>
+        <svg data-page-node-id="OXzOtUuZfmaW3eq3PRBs2i" viewBox="0 0 130 130" style="box-sizing:border-box;display:block;margin:0 auto;max-width:100%;height:auto;width:132px;flex:0 0 132px">
+          <circle data-page-node-id="Of5Fjvk0ZLWbAzjpPGLok6" cx="65" cy="65" r="54" fill="none" stroke="#9bb7d4" stroke-width="2" style="box-sizing:border-box"></circle>
+          <circle data-page-node-id="iYfMGPna5lbonotKVzVvXE" cx="65" cy="65" r="30" fill="#2e7d32" style="box-sizing:border-box"></circle><text data-page-node-id="tF0zjiEgX4you2tykWrWyS" x="65" y="62" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" style="box-sizing:border-box">稳定性</text>
+          <circle data-page-node-id="vRggy6oKhOJ82oM6VnpEOZ" cx="65" cy="14" r="15" fill="#2e7d32" style="box-sizing:border-box"></circle><text data-page-node-id="lygtN2ob09MKo56MWF9wRf" x="65" y="18" text-anchor="middle" fill="#fff" font-size="10" style="box-sizing:border-box">压测</text>
+          <circle data-page-node-id="PaMnGim98UxAC0dFFAEiBn" cx="18" cy="65" r="15" fill="#2e7d32" style="box-sizing:border-box"></circle><text data-page-node-id="3AxYvFpLvkHCSjEwLmcCxx" x="18" y="69" text-anchor="middle" fill="#fff" font-size="10" style="box-sizing:border-box">硬件</text>
+          <circle data-page-node-id="Ne0TLGctxhy2qPN4wF8LJC" cx="112" cy="65" r="15" fill="#2e7d32" style="box-sizing:border-box"></circle><text data-page-node-id="j7ZQOvH6QNFnaXCzcmZIzv" x="112" y="69" text-anchor="middle" fill="#fff" font-size="10" style="box-sizing:border-box">软件</text>
+          <circle data-page-node-id="aooAYod2rriArBNNogp1X5" cx="65" cy="116" r="15" fill="#2e7d32" style="box-sizing:border-box"></circle><text data-page-node-id="kuzi2z7ewkg2KDcAamK8PF" x="65" y="120" text-anchor="middle" fill="#fff" font-size="10" style="box-sizing:border-box">RAS</text>
+        </svg>
+        <div data-page-node-id="2sEWkAClVlFjnCIhvy3UKb" style="box-sizing:border-box;flex:0 0 175px">
+          <div data-page-node-id="Iy15N9F9IFlLVXnXkbsMIp" style="box-sizing:border-box;text-align:center;font-weight:700;color:#1e4e9c;font-size:12px;margin-bottom:3px">减少问题引入</div>
+          <div data-page-node-id="F2a1OaGLH7Md8OfmDPYceF" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:11px;line-height:1.35;margin:3px 0">版本严格一致</div>
+          <div data-page-node-id="mFq3sOnAorLjewhYMUmI5i" class="blk" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;border:1px solid #c9d1da;padding:5px 8px;text-align:center;font-weight:600;font-size:11px;line-height:1.35;margin:3px 0">软件组件分层自测</div>
+          <div data-page-node-id="s9gm4xat0jTdVKN1i9EUtt" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:10px;line-height:1.35;border:1px solid #c9d1da;margin:3px 0">ARM vs X86 RAS 能力对比</div>
+          <div data-page-node-id="wVepuVykDaqbdYnafrSqoX" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:10px;line-height:1.35;border:1px solid #c9d1da;margin:3px 0">硬件监控 / 故障诊断 / 隔离性能</div>
+          <div data-page-node-id="I6BBmKO0AjvvMkLci85RI7" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:10px;line-height:1.35;border:1px solid #c9d1da;margin:3px 0">故障快速感知 / 修复</div>
+        </div>
+      </div>
+    </div>
+    <div data-page-node-id="urGLejFoIFb0KReFUM0IVH" style="box-sizing:border-box;flex:0 0 215px;font-size:12px;line-height:1.75;border:2px solid #c0392b;border-radius:4px;padding:10px 12px;background:#fffafa">
+      PCIe lane 导致 DPU 不可用<br data-page-node-id="OK3prQfhS54EUIA5KQQOol" style="box-sizing:border-box">Core 硬件挂死问题<br data-page-node-id="UqfPr3gEDEDnPvE7ZosZ4g" style="box-sizing:border-box">TPM 卡死问题 -- 设备挂死<br data-page-node-id="UpzRnMbP7nQkNR7ttAbLVo" style="box-sizing:border-box">SMMU 导致性能跌落<br data-page-node-id="Y0xELaDrvQ81HTSQnd89pM" style="box-sizing:border-box">Socket 交织条带粒度问题<br data-page-node-id="yyQ4WTOBBS9M5R0ge5DkM0" style="box-sizing:border-box">批次服务器性能差异问题<br data-page-node-id="MdL94tgJ4Fz95FFX7tTnDO" style="box-sizing:border-box">PSU / BIOS / BMC 问题若干<br data-page-node-id="H4AbfTHoxQD2MP6Va5Dj1T" style="box-sizing:border-box">Va_list 不兼容问题<br data-page-node-id="TcZ6uAZkN2TqaNrj207fD4" style="box-sizing:border-box">……
+      <div data-page-node-id="v6jYCgkEsbSqIeFKgAoYHJ" style="box-sizing:border-box;color:#1e4e9c;font-weight:700;font-size:13px;margin-top:10px">业务大促硬件表现稳定</div>
+    </div>
+  </div>
+</div>
+</div>
+</figure>
+
+<h2 data-page-node-id="3KiVv7cMzrIQ9i70jua7SJ" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="mqa8ICHa2EEKux3svG5NQB" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">关口二</span>基础软件/中间件对ARM架构的适配</h2>
+<p data-page-node-id="RIUzEchDSMeotKvaKcN4ic" style="box-sizing:border-box;margin:0 0 16px">这是工作量最大、也最容易被外界低估的部分。<strong data-page-node-id="VlZiekOwKu0hJI6VLfuntB" style="box-sizing:border-box;font-weight:700;color:#16212e">几乎每一个基础软件都会在微架构这一层碰到问题</strong>：操作系统、虚拟化组件与 KVM，中间件，用户态的 DPDK、SPDK……它们环环相扣，任何一层没改到位，业务要么跑不起来，要么跑起来了却莫名地慢。这是个比较消耗人力的工程，因为供应商没有办法了解到我们的业务特点，所以也不可能提前预料到所有问题，只能是见招拆招，除了通用的排查整改之外，对于性能攸关的算子，甚至都要用ARM指令来写。对于一些典型的微架构层面的兼容问题，如下举例，可以感受一下到底是些什么样的问题，各式各样。根本上，还是ARM的软件生态打磨的还远不够好。</p>
+
+
+
+<figure data-page-node-id="ZZDdgygvyILRILGm8T7Ntg" style="box-sizing:border-box;margin:24px 0 34px">
+  
+  <div data-page-node-id="uYbH20tKvS7FGbKnnhUGjS" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto"><div data-page-node-id="EErJzxQmhOysIB9y0EQOB3" class="ppt-in" style="box-sizing:border-box;min-width:0;width:100%;margin:0 auto"><table data-page-node-id="jsXJ7mke23RmTUeCuUWaCn" class="tbl-cell" style="box-sizing:border-box;border-collapse:collapse;width:100%;font-size:12.5px;table-layout:fixed">
+        <colgroup data-page-node-id="GEdYAHgShfRxLvrJFCotZb" style="box-sizing:border-box"><col data-page-node-id="DaakkdvlDkBnN5VauAqgtl" style="box-sizing:border-box;width:20%"><col data-page-node-id="xGWkJ2sAELo3zSOenyHCyC" style="box-sizing:border-box;width:80%"></colgroup><tbody data-page-node-id="0O5WwIDiRD3sy9EZrOCjlm" style="box-sizing:border-box"><tr data-page-node-id="oTnbAL1sbvTk48iWHSO5On" style="box-sizing:border-box"><th data-page-node-id="Ga847lS7aZNJRhcLoxTJvs" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:left;font-weight:700">适配点</th><th data-page-node-id="sE5tSIIy4Lv1BnFI9Rw6gU" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:left;font-weight:700">说明</th></tr>
+        <tr data-page-node-id="dvNxgPCgZREF9AGQ19nbQx" style="box-sizing:border-box"><td data-page-node-id="uiseh8EY087c0jCMHTutj2" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">开源软件包</td><td data-page-node-id="ZecQ7Hl1kVtYPDQv2SswJv" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">相当一部分软件需要从源码构建</td></tr>
+        <tr data-page-node-id="UfEYWxXX6OlQvRxkWCOCBX" style="box-sizing:border-box"><td data-page-node-id="CBobwBaYQq0JLYF2mRKDm0" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">深度优化的软件包</td><td data-page-node-id="LdZeRmPrF5sCCRJ2eIwpix" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">主要使用 Intel SSE/AVX 指令集深度优化，需用 ARM NEON 指令重写</td></tr>
+        <tr data-page-node-id="LCNhBwbAGD8MfQBQFyVG2x" style="box-sizing:border-box"><td data-page-node-id="TQzQXCZDDbMUvaCSPrTF0y" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">编译参数</td><td data-page-node-id="ZQw1bn2pYqSSgwJRNETtxY" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">x86 特定 gcc 参数需去掉，增加 ARM 相关参数</td></tr>
+        <tr data-page-node-id="s3epIqfzY56CrCF6wEAEpQ" style="box-sizing:border-box"><td data-page-node-id="rFJNWKhqy8BJrEmyVi4LpA" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">汇编</td><td data-page-node-id="EMObERlbTC26TbuickRJ2T" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">特定汇编实现的原子操作、时间戳、内存屏障、CRC、字符串等</td></tr>
+        <tr data-page-node-id="lkBT7DMj6oDpDQKVfuLZ3a" style="box-sizing:border-box"><td data-page-node-id="nOfYqQzbQ0JfwOkxhSWDxK" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">系统调用</td><td data-page-node-id="HAGv3CuzWjcKqFNmFUh47i" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">ARM 上部分 syscall 缺失，比如 eventfd</td></tr>
+        <tr data-page-node-id="U40C5ZG4AFtQJ3twC69CJe" style="box-sizing:border-box"><td data-page-node-id="p2RaKVo48M30R8ewcQh5pm" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">库函数</td><td data-page-node-id="D9cdXiCdP2Hn3zbpEJfexS" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">ARM 上部分库函数语义或行为与 x86 不同，比如 sigaction、strlen</td></tr>
+        <tr data-page-node-id="T7zwxl0ChvZ8UU2UtqGE5a" style="box-sizing:border-box"><td data-page-node-id="4UzUPdbGf6Ck13OIBCP6EG" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">类型转换</td><td data-page-node-id="Qz4sEgPDWfgcxk619uIvJz" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">ARM 上 char 默认 unsigned，double → long 转换行为与 x86 不同</td></tr>
+        <tr data-page-node-id="QNjLUkrmHpzkqSSSy9yqs0" style="box-sizing:border-box"><td data-page-node-id="E67BYjmz5UmQx7IJBws6G2" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">编译工程</td><td data-page-node-id="Txujn1QELAxWyGbhLBdz08" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">库冗余、路径依赖、三方库、编码不规范等</td></tr>
+        <tr data-page-node-id="7tYbRQhPKonGrV6j4OFqsB" style="box-sizing:border-box"><td data-page-node-id="zCQangfwsqVznFqzT800Lk" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">内存序问题</td><td data-page-node-id="2xDNuOPX8sZHXEV3R0cv2S" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">不同于 x86 强序，ARM 架构下多线程访问同一地址时，在编译器 / 硬件重排下更易出问题</td></tr>
+      </tbody></table></div></div>
+</figure>
+
+<h2 data-page-node-id="K8y9wk0U1zh6OA5C8l2XtY" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="49Fl8V4lYCv5lZPB3wGQqP" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">关口三</span>针对ARM微架构的业务性能调优</h2>
+<p data-page-node-id="qvEcjipISAi7QPLq8etuyF" style="box-sizing:border-box;margin:0 0 16px">第一次把业务搬上 ARM，性能往往不理想。真正的功夫在热点函数、在 IO 模型、在 Cache 与内存序、在指令集替换与硬件能力的调用。以一款性能敏感的典型业务为例，优化后 IOPS 提升了 30%，与 X86 的差距缩小到 23%左右。</p>
+
+<figure data-page-node-id="gN4hpSsczzdh5VgexTSzp2" style="box-sizing:border-box;margin:24px 0 34px">
+  <figcaption data-page-node-id="bxPi6khE4NQHaQ33gS6iU8" style="box-sizing:border-box;display:flex;align-items:baseline;gap:12px;margin:0 0 12px"></figcaption>
+  <div data-page-node-id="NkQTWp6p0DPiGgSEkoFvJN" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto">
+<div data-page-node-id="kXdzUXZfFLJqlHs1KffQdj" class="ppt-in" style="box-sizing:border-box;min-width:0;width:100%;margin:0 auto">
+  
+  
+  
+  
+  <div data-page-node-id="bvaXz6qZ1s8YKL3FgcmD5c" style="box-sizing:border-box;display:flex;gap:18px;align-items:stretch;margin-top:16px">
+    <div data-page-node-id="LDs21uEFH5Gj6CzIYZCQW7" style="box-sizing:border-box;flex:0 0 175px;display:flex;flex-direction:column">
+      <div data-page-node-id="Ch1T2AE4tJnDW9oSt0yTUJ" class="cap-blue" style="box-sizing:border-box;color:#1e5a86;font-weight:700;font-size:15px;margin:0 0 8px;text-align:center">分析思路</div>
+      <div style="box-sizing:border-box;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px">
+      <div data-page-node-id="Q1b0iHK4NDKBzmfa3rQlgC" style="box-sizing:border-box;display:flex;align-items:center;gap:6px"><div data-page-node-id="T9MMdOVvgwPGdFO2YEBPP0" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.35;border:1px solid #c9d1da;flex:1">热点函数优化</div></div>
+      <div data-page-node-id="jF77n7CEzP9hJePA3upZRb" style="box-sizing:border-box;display:flex;align-items:center;gap:6px"><div data-page-node-id="yiyLuKAR2rPOezLmAzRdLE" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.35;border:1px solid #c9d1da;flex:1">系统层优化</div></div>
+      <div data-page-node-id="SW1KnzqVDBEO1D1GvuTwg4" style="box-sizing:border-box;display:flex;align-items:center;gap:6px"><div data-page-node-id="iQVHaoHkEQYPYYrp5zzlHE" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.35;border:1px solid #c9d1da;flex:1">IO 模型分析</div></div>
+      <div data-page-node-id="wkKRWxu81D4o5KZwawNZMl" style="box-sizing:border-box;display:flex;align-items:center;gap:6px"><div data-page-node-id="1ZTSHrTUiVfrWnp0VbQ8k7" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13px;line-height:1.35;border:1px solid #c9d1da;flex:1">硬件/微架构层优化</div></div>
+    </div>
+    </div>
+    <div data-page-node-id="dFpKBajcq91IxAtHkN48F5" style="box-sizing:border-box;flex:1;display:flex;flex-direction:column">
+      <div data-page-node-id="b6LQFK6G5BkNxh0Zd4o8wu" class="cap-blue" style="box-sizing:border-box;color:#1e5a86;font-weight:700;font-size:15px;margin:0 0 8px;text-align:center;padding-right:162px">优化措施</div>
+      <div data-page-node-id="QY29sBVbwlXKhNW1IE7Pay" style="box-sizing:border-box;display:flex;gap:8px;align-items:center;margin-top:8px">
+        <div data-page-node-id="AXcJkd3WO5poGRoFdFwir0" style="box-sizing:border-box;flex:1;border:1px solid #99a5b3;padding:10px;font-size:12px;line-height:1.7">
+          <div data-page-node-id="Xe68773WTFLYJ6KGhrAM1h" style="box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+            <div data-page-node-id="bfXs2o4TP1elv2Ej9Y1YOW" style="box-sizing:border-box">
+              Numa affinity、Cpu/qrr affinity<br data-page-node-id="HU9jX879rYqV26CW2pzkHJ" style="box-sizing:border-box">Hugepage(code/data/heap)/16KB pagesize<br data-page-node-id="u5xAp4QnbfxhgN1hLCwpmK" style="box-sizing:border-box">Cluster-aware scheduler<br data-page-node-id="yMp40PWbZNBgX2z1s1HBfi" style="box-sizing:border-box">GCC 9.2、Glibc 2.30、PGO<br data-page-node-id="6DHkTYHvlXFDTJF1cNZplW" style="box-sizing:border-box">3rd lib upgrade<br data-page-node-id="GlXR8NGpRT5YQ1RJplxeUv" style="box-sizing:border-box">Memcpy/memset…<br data-page-node-id="QoyzwGchoVHh5UyPEygxc4" style="box-sizing:border-box">LSE Atomic<br data-page-node-id="5E0xlhfaG1UPIyk7MrtGdB" style="box-sizing:border-box">CRC/AES/SHA/SM<br data-page-node-id="lfvoLoMLFGfa4nuaEMbZIX" style="box-sizing:border-box">NEON/SVE<br data-page-node-id="rxaNCv53nDIZZbYFAVb5PS" style="box-sizing:border-box">MCS spinlock<br data-page-node-id="HQJQHDl8RIEUf0NUASKZEi" style="box-sizing:border-box">SMMU non-strict Mode
+            </div>
+            <div data-page-node-id="4jiB03EVRMkXlGGnzaiNMf" style="box-sizing:border-box">
+              Avoid unaligned access<br data-page-node-id="Ok0qM353sdaJePyX7aZoYQ" style="box-sizing:border-box">Cache Mode：shared vs partition<br data-page-node-id="EVLDkyo4Axr9CIeAtmFQMn" style="box-sizing:border-box">Cacheline align 128byte<br data-page-node-id="R8Fu9GiUwyztpvP1vAIvps" style="box-sizing:border-box">Stream write<br data-page-node-id="o1UPBwqbD2zZ2uIfeFHEgQ" style="box-sizing:border-box">DIO/Cache stashing<br data-page-node-id="OkIdgrcIXVfxi4U8gctBjK" style="box-sizing:border-box">HW/SW Prefetch<br data-page-node-id="nVxAOL0d4PgJEmNFS1Ocnu" style="box-sizing:border-box">Memory interleaving<br data-page-node-id="eXwpbq7jMfBPkDw7gWPvdm" style="box-sizing:border-box">DDR Freq<br data-page-node-id="HZxV7MyWXfYShUMzmXKfHF" style="box-sizing:border-box">DDR refresh rate<br data-page-node-id="JQG2Fg0jYtnCJPmdwOvkD5" style="box-sizing:border-box">PCIe Maxpayload Size<br data-page-node-id="jVXVu6NwaVDSqaLTjinuXL" style="box-sizing:border-box">Nvme/rdma queue size
+            </div>
+          </div>
+        </div>
+        <div style="box-sizing:border-box;flex:0 0 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+        <div data-page-node-id="XpCT7Py0TV8IHGHLJCbPkc" style="box-sizing:border-box;font-size:26px;text-align:center;color:#f0ad00;font-weight:700">➜</div>
+        <div data-page-node-id="wlDb5Z4mbMMBdsFaBAXerF" style="box-sizing:border-box;width:100%;color:#2e7d32;font-weight:700;font-size:14px;line-height:2;text-align:center">
+          利用硬件能力<br data-page-node-id="EoAJVOaDBvaFU5CnG2MYcU" style="box-sizing:border-box">规避硬件短板<br data-page-node-id="GaFqKGlcSwou6SEpqGITxJ" style="box-sizing:border-box">升级软件组件<br data-page-node-id="o7o1dzsmLSGtjwDWCrGJat" style="box-sizing:border-box">调优硬件参数
+        </div>
+      </div>
+      </div>
+    </div>
+    <div data-page-node-id="LXvYCZMhBsAvMeGxnjlBHq" style="box-sizing:border-box;flex:0 0 210px;display:flex;flex-direction:column">
+      <div data-page-node-id="eNsGDW9y0SCvmEWStCD2Gs" class="cap-blue" style="box-sizing:border-box;color:#1e5a86;font-weight:700;font-size:15px;margin:0 0 8px;text-align:center">优化效果</div>
+      <div data-page-node-id="vQn2CAkEtp5P0aKnOoKIXT" style="box-sizing:border-box;flex:1;display:flex;flex-direction:column;justify-content:center;border:2px solid #c0392b;border-radius:4px;padding:12px;font-size:12px;line-height:1.7;margin-top:8px;background:#fffafa">
+        <div data-page-node-id="mcfJGvovGo1THvwcFMGVTZ" style="box-sizing:border-box;color:#1e4e9c;font-weight:700">● 业务 IOPS 提升 30%，与 x86 的差距缩小到 23%</div>
+        
+        <div data-page-node-id="5V35TPdBqccQPRwrqV81Hm" style="box-sizing:border-box;margin-top:8px">● 完善 ARM 调优工具：ARM PMU Metric 公式校正</div>
+        <div data-page-node-id="W06D7pkFiezriS5D7jksch" style="box-sizing:border-box;margin-top:8px">● 输出 ARM 性能优化措施集，方法可复用</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+  
+  
+</figure>
+
+<h2 data-page-node-id="GstnNORntcvRJNXxhiFOlo" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="SHst2BvyWYrK6dPeu9b9b8" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">关口四</span>回头看架构本身</h2>
+<p data-page-node-id="D2BluHDGlUHxrpBBkIslnb" style="box-sizing:border-box;margin:0 0 16px">当业务真正跑起来，ARM 相对 X86 的差异和短板才会完整地暴露出来：QoS、内存交织、高速 IO、多核扩展、PMU 的可观测性……这些既是这次上线过程中踩过的坑，也是下一步要补的课。</p>
+
+<figure data-page-node-id="SNFGAZMS13Zs2GkEGhCnBQ" style="box-sizing:border-box;margin:24px 0 34px">
+    <div data-page-node-id="RcNa5sp4VtrXWwtKMwtGdA" class="fig ppt" style="box-sizing:border-box;background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 24px;overflow-x:auto">
+<div data-page-node-id="AsoEzbWKw9jTGJ3tbFbIA2" class="ppt-in" style="box-sizing:border-box;min-width:0;width:100%;margin:0 auto;display:flex;gap:12px;align-items:flex-start">
+  <div data-page-node-id="5ftBL0Cb2ysXDqgRsBqctP" class="outline" style="box-sizing:border-box;border:1px solid #b7c1cc;border-radius:4px;padding:8px;background:#fafbfc;flex:0 0 300px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;align-content:stretch;min-height:100%">
+    <div data-page-node-id="f5bzncYpoO18MSEfbc88rh" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#1e4e9c;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">Core<small data-page-node-id="ixkFiUmI9wgK6JqerWVIu0" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">NEON/SVE、LSE、特殊指令、流水线</small></div>
+    <div data-page-node-id="FYGKi4Fxio2J1xDlIBsSbD" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#1e4e9c;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">核间互联<small data-page-node-id="hssnCYBIONRyN93Dgmn8Fy" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">Cache 一致性、锁、扩展性、HT</small></div>
+    <div data-page-node-id="5JAg8nEabhdTgilNBA3moy" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#1e4e9c;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">片间互联<small data-page-node-id="iNJLHfgBaruGehqEc2rRjZ" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">CCIX/CXL</small></div>
+    <div data-page-node-id="kxCy4dzKspnBxKzFyqmk5T" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#b3402f;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">高速 IO<small data-page-node-id="62ZwaMeHtPaYx6UhRYVdAV" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">Stashing、PCIe、P2P</small></div>
+    <div data-page-node-id="w7B0TsqPsAA8kMTeyh7qGG" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35;border:1px solid #c9d1da">硬件加速<small data-page-node-id="tMdHE5uIsxdRdVSm4O002z" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px">加解密、CRC、EC、GPU/AI</small></div>
+    <div data-page-node-id="C8seLhaM2RHJM8kHXSfLlk" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#b3402f;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">访存<small data-page-node-id="X1UnRDSh1NikJTbcan3sdR" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">Cache、预取、交换、stream</small></div>
+    <div data-page-node-id="RMi8Llfn2DyMnQsb2E1Mu7" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35;border:1px solid #c9d1da">安全<small data-page-node-id="tN6Rbq3dQVQFhMds9iHCb3" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px">Trustzone、SE、TPM/TCM</small></div>
+    <div data-page-node-id="aX5RAqngJ37zIXi5AxkDRH" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35;border:1px solid #c9d1da">虚拟化<small data-page-node-id="FSKqutFNBWbRwYNE2JEDJq" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px">SMMU 虚拟化卸载</small></div>
+    <div data-page-node-id="8QJdUWJxSo6UBEsCck9GYd" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#b3402f;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">QoS<small data-page-node-id="apX6Ha0RsynkFBDjQBOMPm" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">MPAM 总线</small></div>
+    <div data-page-node-id="y8159AnNP7kE3R1UFNVfDb" class="blk gray" style="box-sizing:border-box;background:#eceff3;color:#2c3b4d;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35;border:1px solid #c9d1da">RAS</div>
+    <div data-page-node-id="4q7EpjC03V3wNdtFB5CdE4" class="blk y" style="box-sizing:border-box;background:#f5d76e;color:#b3402f;border-radius:2px;padding:5px 8px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.35">Profiling<small data-page-node-id="pLtCpsNVuyRI5Ca8n9fpOO" style="box-sizing:border-box;display:block;font-weight:400;font-size:10px;line-height:1.3;margin-top:2px;color:#333">PMU、PSE</small></div>
+  </div>
+  <table data-page-node-id="SVZcG9aArjjqBdPn9VNJ23" class="tbl-cell" style="box-sizing:border-box;border-collapse:collapse;width:100%;font-size:12px;flex:1">
+    <colgroup data-page-node-id="zezCsZUhcq3GwomTnuiIF8" style="box-sizing:border-box"><col data-page-node-id="u2wV9YzSp3MKqqSDybFLv1" style="box-sizing:border-box;width:10%"><col data-page-node-id="VJwAdoiY0N9pL45sdSLaJv" style="box-sizing:border-box;width:64.4%"><col data-page-node-id="4aJCRz8lb56rWtt9NUXD9k" style="box-sizing:border-box;width:17.6%"><col data-page-node-id="6QLpW5NwxqvSLDj1iBFgJv" style="box-sizing:border-box;width:8%"></colgroup><tbody data-page-node-id="A58PVGwwdqQq3ScRlJ1fFj" style="box-sizing:border-box"><tr data-page-node-id="GiH6lTUzJTwUb8K4XPLcFM" style="box-sizing:border-box"><th data-page-node-id="F6XlCmxoKvABepIgZ51IgU" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:center;font-weight:700;width:58px">分类</th><th data-page-node-id="hUsOU0RbxK3rKkaaMrmkm1" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:center;font-weight:700">软硬一体化问题 / 优化点</th><th data-page-node-id="dm9HmXvl0Rsg06r1vPQo3l" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:center;font-weight:700;width:88px">影响</th><th data-page-node-id="90IWO8TRDp7THFpIwaLLPM" style="box-sizing:border-box;background:#1e4e9c;color:#fff;padding:5px 6px;text-align:center;font-weight:700;width:32px">等级</th></tr>
+    <tr data-page-node-id="PaNesEcAAK2SrqfdfVGllm" style="box-sizing:border-box"><td data-page-node-id="sSTROkBar7EItXWY0gGKqP" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">QoS</td><td data-page-node-id="viSBMixosC1tDYPnLpe0oa" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">现有 ARM 平台均支持 Cache / DDR-BW 的 QoS 功能，阿里部署场景严重依赖该功能实现在线离线混部的资源隔离（x86 RDT）</td><td data-page-node-id="0c38ldnstTjHYCuUwN4Gfm" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">混部场景</td><td data-page-node-id="ZBhBCGCeyIIJ4QwuqoHunn" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center">高</td></tr>
+    <tr data-page-node-id="7fH2lo7iFQ7JYn1BPMcsD3" style="box-sizing:border-box"><td data-page-node-id="exbgCZR2lzEKlTOFmHQ1WH" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">内存交织</td><td data-page-node-id="yD80ySseiHN4wpDElHEku2" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">当前不支持 socket interleaving，且硬件实现上最小仅能做到 4KB 的跨片条带粒度，会导致部分业务访存无法均匀分布在 2 个 Socket 上，访存带宽 / 延迟表现与 x86 有显著差距（x86 最小可做到 64byte 条带粒度）</td><td data-page-node-id="bC4uVQp0uNiwgC0gCZTn7n" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">NUMA OFF 场景下性能不均、性能抖动</td><td data-page-node-id="vkmdkcljBlbKr94YJjB0b8" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center;background:#fbeef0">高</td></tr>
+    <tr data-page-node-id="VbBNZ0OFN1qYXTmFv3T2I9" style="box-sizing:border-box"><td data-page-node-id="K2EPFpKRxo2EI0tgX3S0Yt" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">高性能存储</td><td data-page-node-id="wg1BgKe85XbnUOqYGqur1u" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">DDIO 是 x86 上提升 IO 性能的关键技术之一，在 ARM 上对等的功能效果很差（或缺失），并且 DevDMA 对 L3 Cache 的利用支持很有限</td><td data-page-node-id="W718Jc5WzSoZxLCuSlsqkr" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">IO 性能影响 40%，性能抖动</td><td data-page-node-id="8yr4l1hhSSnqQ54tB7mi6I" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center">高</td></tr>
+    <tr data-page-node-id="Y2zDihvNrJ5ieKs1MJiOqH" style="box-sizing:border-box"><td data-page-node-id="qE3TmBMVSAyFLZqISVt0Am" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">多核扩展</td><td data-page-node-id="LyNM7qmBeYa5GWy1RvHMLK" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">多线程扩展度差异（0.7 vs 0.85 vs 0.48），跨片延迟大（210ns vs 150ns），需要业务并行策略 + NUMA aware</td><td data-page-node-id="mz3uKXGWpFa1jujXQ6slxu" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">扩展性、业务架构</td><td data-page-node-id="eLFO9mAzOGKcGrkKVcoL4j" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center;background:#fbeef0">中</td></tr>
+    <tr data-page-node-id="tpvEBIeU6aywBaGsSXNHdw" style="box-sizing:border-box"><td data-page-node-id="uzfABZPUJ2He9pDZh85GHh" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">访存</td><td data-page-node-id="AjI6jo3u5sNT92qApqDFWx" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">L3 Cache 当前不支持高级的 Share Mode，相比 Partition Mode 差异 5%（基于业务实测）；导致一致性实现开销大，主从 NUMA 间访问延迟差异 2 倍；当前 L3 Cache 也无有效途径做访存 QoS</td><td data-page-node-id="c8hOO1MU6KL1wosyVfuFFx" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">性能影响 10%、影响能力 2%（x86 不存在该问题）</td><td data-page-node-id="DuP9sNV3O3EbUmh9jdMuLx" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center">高</td></tr>
+    <tr data-page-node-id="5PEG1ZC3KBX3mQeQMPW1gv" style="box-sizing:border-box"><td data-page-node-id="gykM4ebBXkJp49wdpxXWFX" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">指令</td><td data-page-node-id="GHEMMhm41CzPc7N0XBZ2TS" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">硬件预取算法过于激进，部分业务会导致严重访存放大（Migrate 在 ARM 上需要关闭预取，在 x86 不需要）</td><td data-page-node-id="Wm3rcF7zIErUutMQtf5qO5" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">访存压力</td><td data-page-node-id="NAXLCGqgtRQ5kpDLtGjs8w" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center;background:#fbeef0">中</td></tr>
+    <tr data-page-node-id="vK50PUeyOIdVTPHKrPQ2hT" style="box-sizing:border-box"><td data-page-node-id="N4y3GXAQrWlVCTtf1YbCGE" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">指令</td><td data-page-node-id="f6KEkiQMEGKOAyQXKDfz4F" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">Stream Write 导致 L1D Cache access 访问次数增加（部分场景下增加 2 倍）</td><td data-page-node-id="W137vmjWB3DRH8rESoHwjK" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">性能</td><td data-page-node-id="cDDRwtWjXXTqK3uva76GQt" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center">中</td></tr>
+    <tr data-page-node-id="3qrIl6h39WroqLYCQU8mJl" style="box-sizing:border-box"><td data-page-node-id="emsSQisp8OeTxgzHaFe2sV" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">指令</td><td data-page-node-id="E3kF5PfesUQTqLDTwHDgSd" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">指令带宽、CPU Pipeline 指令带宽差于 x86</td><td data-page-node-id="XHa0FLQApE75eIFgOLk1CM" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">性能</td><td data-page-node-id="zk6GYUTrCaOhryA6e4NN6n" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center;background:#fbeef0">中</td></tr>
+    <tr data-page-node-id="xiOCx9uyGEmNOy1wq0pukm" style="box-sizing:border-box"><td data-page-node-id="hsl3Q0hW4nk1dbFAKLZRDA" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">加速器</td><td data-page-node-id="E7Wu51bSPY4kyJCcfeTAva" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">解 / 压缩、加解密、EC，硬件队列管理、ARM + FPGA 可编程定义硬件</td><td data-page-node-id="mxDxLNdJeuoeGCqCIynCeU" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">性能、架构</td><td data-page-node-id="7WvOABAJ4defonlYl3ukLb" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center">高</td></tr>
+    <tr data-page-node-id="A0NRwwO6A24ChpKQuvJHCx" style="box-sizing:border-box"><td data-page-node-id="8F67dKdoElRq89W5kQdfQ4" rowspan="3" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">PMU</td><td data-page-node-id="xHsDuJPad9PA3Wep3NiI4t" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">Cache Miss 不支持细粒度统计，比如软件访存指令导致的 Cache Miss、CPU Prefetch 导致的 Cache Miss、StreamWrite 导致的 Miss；Line Fill Buffer Hit 的 Cache Miss 也无法区分</td><td data-page-node-id="GwdQxFWo7hfGobeTFG2J3c" rowspan="3" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">调优效率</td><td data-page-node-id="PSUJ9WZGZBqnaSYh0nZmEq" rowspan="3" class="lvl" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;color:#b3402f;font-weight:700;text-align:center;background:#fbeef0">高</td></tr>
+    <tr data-page-node-id="Con2hHYW4QIjLuRBt4MVnu" style="box-sizing:border-box"><td data-page-node-id="Zl0skTuW4WMgD6kDNetDol" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top">Uncore 部分事件缺失严重，比如切片访存带宽统计等</td></tr>
+    <tr data-page-node-id="j216cSOdWWWQvR1MSN960S" style="box-sizing:border-box"><td data-page-node-id="GVFLnyF8XC5TF0Ciq0lguR" style="box-sizing:border-box;border:1px solid #ccd3dc;padding:4px 6px;vertical-align:top;background:#fbeef0">Perf 中呈现的指标与 x86 同名但不同含义，误导性强</td></tr>
+  </tbody></table>
+</div>
+</div>
+</figure>
+
+<h2 data-page-node-id="Al8TjBy0iA1WkzzCEmwNGS" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="UAlSsVrYXuAZp3swYXgfMQ" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">造芯</span>关于造芯：软件为什么不可或缺</h2>
+<p data-page-node-id="ucWdzb61MghnHbnBTR57OC" style="box-sizing:border-box;margin:0 0 16px">走完前面这几段经历，再回到芯片本身。无论是大厂自研、初创公司自研，还是既有厂商继续迭代，芯片设计的重要性自不待言。但我想讲的是另一个常常被低估的角色：软件。在"自主可控"这件事上，芯片是底座，而从长远看，软件的重要性甚至不亚于芯片本身的技术。</p>
+<p data-page-node-id="CZ87WeAQvriVbGfga0SXCv" style="box-sizing:border-box;margin:0 0 16px">原因有两层。其一，软件与业务人员离真实的业务诉求最近：他们清楚业务痛点在哪里、短板在哪里，也清楚软件究竟是怎么被使用的、哪些是核心需求，乃至未来需求会如何演进。这些判断，对一颗芯片该做成什么样、优先解决什么问题，至关重要。其二，在芯片研发过程中，软件能做的事情远比外界想象的更多——从微架构层面的编程，到对业务核心逻辑的提炼，形成贴近真实负载的基准用例。传统的 SPEC 标准早已不足以刻画当下复杂业务，尤其在大厂的业务场景下，更需要从真实业务中提炼测试集，而不是依赖现成的基准。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">还有一点毋庸置疑：芯片只是底座，基础软件要与之协同。它与操作系统如何配合、与虚拟化如何配合、与用户层软件如何配合，都是协同设计的问题。绝不是先把硬件做完、再交给软件去适配——那样做必然事倍功半。软件与业务在这条链路里，并非简单的配合角色；在的不同阶段、不同环节，各自的重要性各有侧重，但软件的价值，无论如何都不该被低估。</p>
+<ol data-page-node-id="bdc2Pv2eRPpYTfmMjAZKKF" class="steplist" style="box-sizing:border-box;counter-reset:st;list-style:none;padding:0;margin:18px 0">
+<li data-page-node-id="AgO24ZmVXqgHe06Hg2qUPl" style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8;padding-left:44px"><b data-page-node-id="DlyaW30aaDi1xgNzXx3DTH" style="box-sizing:border-box;color:#1e5a86">微架构层面的编程。</b>针对微架构改动开展相应编程，逐项考察指令效率、带宽、访存、缓存命中及互联性能等——这正是图 7 里那些参数的用武之地，此项工作已在推进之中。</li>
+<li data-page-node-id="RxYMtPo238vBEl2tvzUQcC" style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8;padding-left:44px"><b data-page-node-id="D9eFp8JQ98957WCPsk3Xaw" style="box-sizing:border-box;color:#1e5a86">提炼典型业务测试用例。</b>除微架构层的小型应用外，还须综合构建代表典型业务场景的负载，用它来评测真实性能；只靠微基准，看不出业务真正的问题。</li>
+<li data-page-node-id="9sNDy0GOGBBY64ApMwtQCD" style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8;padding-left:44px"><b data-page-node-id="L1aWHEL9UDVQbzVFU7MSCI" style="box-sizing:border-box;color:#1e5a86">配套工具与适配。</b>研制性能检查工具，完成操作系统、虚拟化及典型专业能力的软件功能适配；把能力沉淀为工具与规范，后续产品才能复用。</li>
+</ol>
+<p style="box-sizing:border-box;margin:0 0 16px">软件在造芯这件事上的重要性毋庸置疑，尤其在通用桌面 CPU 上更是如此。接下来信创云电脑的落地过程，会让我们更深刻地体会到：PC 软件生态对信创而言，是一道多么严峻的门槛。</p>
+
+<h2 id="exp3" style="box-sizing:border-box;background:#16212e;color:#fff;font-size:22px;line-height:1.5;padding:24px 28px;border-radius:10px;margin:56px 0 22px;scroll-margin-top:16px"><span style="box-sizing:border-box;display:block;font-size:12px;letter-spacing:3px;color:#b9c6d4;margin-bottom:8px;font-weight:600">PART 03 · 经历三</span>信创云电脑：桌面生态，才是真正的硬骨头</h2>
+<p style="box-sizing:border-box;margin:0 0 16px">第三段经历是信创云电脑。技术栈是华为鲲鹏 920 服务器，加上信创的 U/K 服务器操作系统，再往上跑 U/K/Z 等桌面操作系统和上层应用。相比第二段主要在服务端，这一段要同时面对服务器和桌面两套 OS，也让我更直接地感受到，所谓信创的软件生态到底有多严峻。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">一方面，信创的 Host OS 和虚拟化适配依然不算好。这里头可能有工程管理的问题，也可能有应用场景特殊性的原因，但归根到底，是各部件供应商交付给客户的这套组合，会出现这样那样的问题。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">更严峻的是桌面 OS 的应用与外设生态。举个最简单的例子：当时微信还没有Linux原生支持（2024.11月才发布公测版），只能在模拟器里跑 Windows 版微信，经常出问题；钉钉跑起来也有各种异常，还有黑屏/卡顿的问题；就连 WPS 这样的基础办公软件，也会遇到一些问题。所以能明显感觉到虽然信创桌面系统也可以用，但是真的不好用，从Windows系统、甚至从MaC系统，转到信创桌面系统，会明显感觉到应用生态的断崖式跌落。</p>
+<p style="box-sizing:border-box;margin:0 0 16px">列一部分问题，大家可以感知一下：</p>
+<div style="box-sizing:border-box;overflow-x:auto"><table class="ref-tbl" style="box-sizing:border-box;width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;overflow:hidden;margin:18px 0;font-size:13px"><colgroup><col style="box-sizing:border-box;width:100px"><col style="box-sizing:border-box"><col style="box-sizing:border-box"></colgroup><thead style="box-sizing:border-box"><tr style="box-sizing:border-box"><th style="box-sizing:border-box;background:#1e5a86;color:#fff;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap">模块</th><th style="box-sizing:border-box;background:#1e5a86;color:#fff;text-align:left;padding:10px 12px;font-weight:600">问题现象</th><th style="box-sizing:border-box;background:#1e5a86;color:#fff;text-align:left;padding:10px 12px;font-weight:600">问题根因</th></tr></thead><tbody style="box-sizing:border-box">
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">虚拟化</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">浏览器白屏、概率性卡死、CPU 占用 100%</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">ARM 虚拟化环境下 stage1 PTE 的 AF 位与 stage2 只读权限冲突，异常回灌 KVM 后未被正确处理，线程反复触发异常</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">图形组件</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">桌面卡死、键鼠无响应</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">kwin 卡死同为 stage2 页表权限问题；OOM 误杀 kwin/xorg；qxl 驱动死锁</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">键盘鼠标</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">按键连续输出字符</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">高延时下 key up 事件丢失，xorg 无法处理</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">文件管理器</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">cifs、nfs 及 USB 重定向场景卡顿</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">cifs use-after-free/crash；nfs hard 挂载易卡死；netfilter 丢弃 SYN+ACK</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">音视频</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">会议音频变调、播放卡顿</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">ac97_clock 计算错误；pulseaudio underrun 源于生产者调度不足</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">依赖关系</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">apt upgrade 后图形依赖损坏</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">补丁与 deb 包释放流程缺乏约束</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top;white-space:nowrap">维测手段</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">资源不足导致卡顿或无法进入桌面</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">缺少资源预警与大文件治理</td></tr>
+<tr style="box-sizing:border-box"><td style="box-sizing:border-box;padding:9px 12px;border-bottom:0;vertical-align:top;white-space:nowrap">生态应用</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:0;vertical-align:top">微信内存高、WPS 卡顿、QQ 闪退</td><td style="box-sizing:border-box;padding:9px 12px;border-bottom:0;vertical-align:top">应用进程自身问题</td></tr>
+</tbody></table></div>
+<p style="box-sizing:border-box;margin:0 0 16px">所以在我看来，信创云电脑未来的优化，除了应用生态本身，还有三件很重要的事：</p>
+<ol class="steplist" style="box-sizing:border-box;counter-reset:st;list-style:none;padding:0;margin:18px 0">
+<li style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8"><b style="box-sizing:border-box;color:#1e5a86">提升运维能力。</b>面向 toC 的桌面系统，要做到接近 Windows 那样几乎不需要售后运维的水平，才谈得上真替真用。</li>
+<li style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8"><b style="box-sizing:border-box;color:#1e5a86">持续深入的软硬件协同垂直优化。</b>把国产硬件的长处发挥出来，把国产硬件的短板最大化规避。</li>
+<li style="box-sizing:border-box;position:relative;padding:12px 18px 12px 54px;margin:0 0 12px;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;line-height:1.8"><b style="box-sizing:border-box;color:#1e5a86">支持 3D 的 GPU 硬件加速。</b>一方面提升图形体验的流畅度，另一方面也能缓解信创 CPU 单核能力弱的短板。</li>
+</ol>
+
+<h2 id="thinking" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">思考</span>关于信创的几点思考</h2>
+<p style="box-sizing:border-box;margin:0 0 16px">三段经历走下来，有几点判断想诚实地说出来。这些是我亲历之后的感受，不是人云亦云；之所以写下来，是希望真正关心信创的人能看到现实差距。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">关于芯片。</strong>做芯片很难，把芯片做好更难。现在真正卡我们脖子的，是生产制造环节；但在芯片设计和工程能力上，我们和头部厂商依然有明显差距。这部分更多要靠时间打磨，还不能说到了“0 到 1”那种被卡死的程度，但确实需要时间。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">关于 OS。</strong>真正卡脖子的是终端 OS 和桌面 OS，而不是Server OS。终端方面，鸿蒙的出现提振了信心；但桌面 OS 的问题最严峻，尤其是和 Windows 生态相比。基于 Linux 底座构建国产桌面生态，困难是双重的：一是 Windows 上的软件极其繁杂，微软积累多年，信创 OS 不可能速成；二是 Linux 底座本身对桌面 toC 场景的考量不足——在 Windows 上装个软件出了问题可以卸载，在 Linux 上装软件甚至可能把系统搞坏，这样的架构本身就很难适配toC用户。类似的问题还有很多。当然，有了AI这个大杀器，是否可以缓解生态问题，值得期待。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">更深层的问题。</strong>国内做信创芯片的厂家很多，做 OS 的也不少，但这么多年下来，还没有哪一家能对标一流水准，甚至都还不是时间问题，是几乎看不到希望。这背后的原因是什么？什么样的组织文化，才能真正做好“基础设施”？华为、DeepSeek，还有苹果，都值得认真研究。</p>
+<p style="box-sizing:border-box;margin:0 0 16px"><strong style="box-sizing:border-box;color:#16212e">关于未来。</strong>谁在真正推动历史前进，谁又拿着牌照坐享其成？最终花落谁家，拭目以待。</p>
+
+<h2 id="appendix" data-page-node-id="WvanBuRIMMvulgj3S4Rahs" style="box-sizing:border-box;font-size:23px;margin:52px 0 14px;line-height:1.45;border-left:5px solid #b3402f;padding-left:16px"><span data-page-node-id="WjpS4RzwfCVkSQU1wDvUd1" class="n" style="box-sizing:border-box;color:#b3402f;font-size:13px;letter-spacing:1px;display:block;margin-bottom:3px;font-weight:600">附录</span>指令集不是关键，微架构才是</h2>
+<p data-page-node-id="00iGkyJYZNZp9xVLERT80X" style="box-sizing:border-box;margin:0 0 16px">一个绕不开的问题：ARM 与 x86 的性能差异，究竟来自指令集，还是来自微架构？</p>
+
+<div data-page-node-id="3qhhz6LS1eDg9S4yvRR0AK" class="concl" style="box-sizing:border-box;background:#16212e;color:#fff;border-radius:8px;padding:20px 24px;margin:24px 0 30px;font-size:17px;line-height:1.8"><b data-page-node-id="SzU3M4MW0gzZmASjDOUALL" style="box-sizing:border-box;color:#f0c987">核心结论：</b>影响性能的主要因素是<b data-page-node-id="8V37fCbBRmkaBDIXgT8M9I" style="box-sizing:border-box;color:#f0c987">微架构</b>，而非指令集（ISA）。CISC 与 RISC 的界限在当前成熟处理器设计中已日益模糊，两大阵营相互取长补短；"RISC 指令少所以执行快"是一个已经过时的认知。</div>
+
+<h3 data-page-node-id="TPCb77ziQECoRKYN2amyzs" style="box-sizing:border-box;font-size:18px;margin:28px 0 10px;color:#1e5a86">一、指令集之争：一个正在消失的分界</h3>
+<p data-page-node-id="peKzV8fYx9PZpgA136Pohl" style="box-sizing:border-box;margin:0 0 16px">长期以来，业界习惯把 ARM 归为精简指令集（RISC）、x86 归为复杂指令集（CISC），并据此推论"ARM 指令精简，所以执行速度更快"。这一说法在 1980 年代芯片面积与设计复杂度是主要约束时确有其理，但在今天的处理器设计语境下已经过时。威斯康星大学 Madison 分校垂直研究组（Vertical Research Group）的两篇权威论文对此做了系统性的实测研究：</p>
+
+<div data-page-node-id="kdvNHYha9mdzXqcwOGipvE" class="quote" style="box-sizing:border-box;background:#e9f0f7;border-left:4px solid #1e5a86;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.8">"The ISA being RISC or CISC seems irrelevant."（ISA 是 RISC 还是 CISC，似乎无关紧要。）
+<span data-page-node-id="ru9yBVlkBrwUQb12XUshVt" class="src" style="box-sizing:border-box;font-size:12px;color:#6b7785;margin-top:8px;border-top:0;padding-top:0;display:block">—— Emily Blem, Jaikrishnan Menon, Thiruvengadam Vijayaraghavan, Karthikeyan Sankaralingam，《ISA Wars: Understanding the Relevance of ISA being RISC or CISC to Performance, Power, and Energy on Modern Architectures》，ACM Transactions on Computer Systems, 33(1), Article 3, 2015</span></div>
+
+<div data-page-node-id="1YDZHl3p2veIIdx03pWonM" class="quote" style="box-sizing:border-box;background:#e9f0f7;border-left:4px solid #1e5a86;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.8">"Instruction count and mix are ISA-independent to first order. Performance differences are generated by ISA-independent microarchitecture differences. The energy consumption is again ISA-independent. ISA differences have implementation implications, but modern microarchitecture techniques render them moot; one ISA is not fundamentally more efficient."<br data-page-node-id="O38BYwAnrsHurbacjtpBkE" style="box-sizing:border-box">（指令数量与指令组合在一阶近似上与 ISA 无关；性能差异源自与 ISA 无关的微架构差异；能耗同样与 ISA 无关；ISA 差异虽对实现有影响，但现代微架构技术已使其变得无关紧要，没有哪一种 ISA 天生更高效。）
+<span data-page-node-id="QA9kcmXGxgxJHGyMtVaFda" class="src" style="box-sizing:border-box;font-size:12px;color:#6b7785;margin-top:8px;border-top:0;padding-top:0;display:block">—— 同上，Key Findings。该研究覆盖 7 个平台、3 种 ISA（MIPS、ARM、x86），横跨移动、桌面与服务器负载</span></div>
+
+<div data-page-node-id="MbJXCZMzfLTAZxFKPzn4iD" class="quote" style="box-sizing:border-box;background:#e9f0f7;border-left:4px solid #1e5a86;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.8">"Microarchitectural effects dominate performance, power, and energy impacts. The overall implication of this work is that the ISA being RISC or CISC is largely irrelevant for today's mature microprocessor design world."<br data-page-node-id="CyYdnaSdFaetuOqxzgNDZd" style="box-sizing:border-box">（微架构效应主导了性能、功耗与能耗；本研究总体结论是，对于当今成熟的微处理器设计而言，ISA 是 RISC 还是 CISC 在很大程度上无关紧要。）
+<span data-page-node-id="snzNcE8R8D4MuGBH7WGpcl" class="src" style="box-sizing:border-box;font-size:12px;color:#6b7785;margin-top:8px;border-top:0;padding-top:0;display:block">—— 同组作者的会议论文《Power Struggles: Revisiting the RISC vs. CISC Debate on Contemporary ARM and x86 Architectures》，HPCA 2013</span></div>
+
+<h3 data-page-node-id="W4UBa7pwrpBdktCHVuv4wD" style="box-sizing:border-box;font-size:18px;margin:28px 0 10px;color:#1e5a86">两大阵营的相互融合</h3>
+<p data-page-node-id="vddXy4QdY1OTSsF3TfpuVl" style="box-sizing:border-box;margin:0 0 16px">论文中的对比表格清楚呈现了这种趋同：ARM 侧采用了 Thumb-2 等更丰富的指令编码，而 x86 侧则把复杂指令拆解为类 RISC 的微操作（micro-ops），并引入 μ-op 缓存来摊薄解码开销。研究者指出：</p>
+<div data-page-node-id="PEJQfvi9r516OX4IYrIewr" class="quote" style="box-sizing:border-box;background:#e9f0f7;border-left:4px solid #1e5a86;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.8">Convergence Trends（趋同趋势）：μ-op cache minimizes decoding overheads；CISC insts split into RISC-like micro-ops；modern compilers pick mostly RISC instructions；μ-op counts similar for ARM and x86；x86 and ARM μ-op latencies similar。<br data-page-node-id="9JKB3OO0WxWY3u8Ls7ZSEt" style="box-sizing:border-box">（μ-op 缓存最小化解码开销；CISC 指令被拆为类 RISC 微操作；现代编译器主要挑选类 RISC 指令；ARM 与 x86 的微操作数相近，微操作延迟也相近。）
+<span data-page-node-id="HUE4yTYqDFSF5CwaRyNPaI" class="src" style="box-sizing:border-box;font-size:12px;color:#6b7785;margin-top:8px;border-top:0;padding-top:0;display:block">—— 《Power Struggles》，HPCA 2013，Table 1 "Summary of RISC and CISC Trends"</span></div>
+<p data-page-node-id="Aqsgo5GahXykhYDWgVpGo3" style="box-sizing:border-box;margin:0 0 16px">同一段源码编译后，ARM 与 x86 生成的指令数量基本相当，ARM 并未因为"RISC"就产生更多指令。这直接推翻了"精简指令集 = 更少指令 = 更快"的直觉推论。</p>
+
+<h3 data-page-node-id="xxUzV6dL9t5pfajZtvPxJi" style="box-sizing:border-box;font-size:18px;margin:28px 0 10px;color:#1e5a86">二、真正影响性能的：微架构设计参数</h3>
+<p data-page-node-id="CwhvQnDUUoM9mhsOqC94LG" style="box-sizing:border-box;margin:0 0 16px">既然指令集不是主因，那么是什么在决定性能？答案在微架构——即指令在处理器内部如何被硬布线与调度执行的层面。下面这张图，把我们实际工作中归纳的、对性能产生显著影响的规格参数摊开来看：</p>
+<figure data-page-node-id="qSi2fxHNxsCjrGbLeonfDD" style="box-sizing:border-box;margin:24px 0 34px">
+    <div data-page-node-id="FGCXvgUEmBY3yEeUNbcLDr" class="fig" style="box-sizing:border-box;background:#ffffff;border:1px solid #e2e6ea;border-radius:10px;padding:14px;overflow-x:auto"><div data-page-node-id="sDIWDA5BNSjqRaZnZ7l44r" class="figcaption-note" style="box-sizing:border-box;font-size:13px;color:#6b7785;margin-top:10px">把指令集之外的因素摊开看，真正决定性能的是这张图里的每一项——流水线前端、执行资源、缓存层次、一致性协议与片间互联。它们正是"微架构编程"要逐项考察的对象。</div>
+<svg data-page-node-id="LEpcQ0hWnHat31zknGoQS9" viewBox="0 0 900 500" pingfang="" sc","microsoft="" yahei",sans-serif"="" style="box-sizing:border-box;display:block;margin:0 auto;max-width:100%;height:auto;font-family:">
+<rect data-page-node-id="PU3uZJW4A7r6g9gw4hhONQ" width="900" height="500" fill="#fff" style="box-sizing:border-box"></rect>
+<defs><marker id="blueArrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="#1e4e9c"/></marker><marker id="blueArrowOpen" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#1e4e9c" stroke-width="1"/></marker>
+<marker id="redArrowOpen" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#b3402f" stroke-width="1"/></marker>
+<marker id="redArrowOpenStart" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#b3402f" stroke-width="1"/></marker></defs>
+<text data-page-node-id="tGyYkxWeEH04ZH2aGix4NR" x="16" y="18" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">Pipeline Metrics:</text>
+<text data-page-node-id="Nf0X4s3c04lnBdFRA1AsNf" x="16" y="33" font-size="9.5" fill="#333" style="box-sizing:border-box">Cpu freq</text>
+<text data-page-node-id="qEnHIZNcF3RwU1IwmLqftb" x="16" y="46" font-size="9.5" fill="#333" style="box-sizing:border-box">IPC</text>
+<text data-page-node-id="Y6seTzxIkOvdJQv9lCoe3Z" x="16" y="59" font-size="9.5" fill="#333" style="box-sizing:border-box">BP Miss ratio/penalty</text>
+<text data-page-node-id="2cxA1QdMVnYcp0mT4TqkyC" x="16" y="72" font-size="9.5" fill="#333" style="box-sizing:border-box">Flops</text>
+<text data-page-node-id="tKzuBcqs5MrjP1xn32zFKA" x="16" y="85" font-size="9.5" fill="#333" style="box-sizing:border-box">Vector</text>
+<text data-page-node-id="eVRd8sTgchdhPTNNrvfXiw" x="16" y="98" font-size="9.5" fill="#1e4e9c" font-weight="600" style="box-sizing:border-box">Mixed ins pattern</text>
+
+<text data-page-node-id="SXobJ0F3UEGt0Ja3vQl99C" x="250" y="18" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">Special Inst Metric:</text>
+<text data-page-node-id="CaHnnwyxgodMmVj8RulPPK" x="250" y="33" font-size="9.5" fill="#333" style="box-sizing:border-box">Atomic</text>
+<text data-page-node-id="XUcFhO0FFCbtQbvDIb6NtE" x="250" y="46" font-size="9.5" fill="#333" style="box-sizing:border-box">Barrier</text>
+<text data-page-node-id="ATJk3LuWrU1ODGpVu7cBWO" x="250" y="59" font-size="9.5" fill="#333" style="box-sizing:border-box">AES/SHA/CRC</text>
+
+<text data-page-node-id="JFHJmOBRMw9EV65JXsedtX" x="470" y="18" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">Memory access Metrics:</text>
+<text data-page-node-id="FVIXB3j4LYllOtl100PZBp" x="470" y="33" font-size="9.5" fill="#333" style="box-sizing:border-box">prefetcher, whitebox compare, miss ratio gain</text>
+<text data-page-node-id="6NRjBfLd1teHwPLdliCtCj" x="470" y="46" font-size="9.5" fill="#333" style="box-sizing:border-box">Cache miss ratio</text>
+<text data-page-node-id="HBMOsO5EKNoYeNkPLTBg0W" x="470" y="59" font-size="9.5" fill="#1e4e9c" font-weight="600" style="box-sizing:border-box">Mem access pattern: n-store, n-load, mixed ld/st</text>
+
+<rect data-page-node-id="wOC8n3gcV1xN7mDrVUnpsP" x="14" y="112" width="620" height="288" rx="4" fill="none" stroke="#555" stroke-width="1.4" style="box-sizing:border-box"></rect>
+<text data-page-node-id="Q5q1mCLqAAq19QXzbObQsw" x="24" y="130" font-size="12" font-weight="700" fill="#333" style="box-sizing:border-box">Node/DIE</text>
+<rect data-page-node-id="l0tc2QbDbzGM9qmF7A13E1" x="60" y="140" width="42" height="17" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="W1PD2oT3vbF17z2BYWZFCw" x="81.0" y="152" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600" style="box-sizing:border-box">ALU</text><rect data-page-node-id="C3pmAErATSFlRpnmSVZZGw" x="108" y="140" width="52" height="17" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="nfM2vp28OGq4RxvxNKsFyn" x="134.0" y="152" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600" style="box-sizing:border-box">MAC/DIV</text><rect data-page-node-id="YNvGAv3xruN99hZwMVUi0W" x="166" y="140" width="48" height="17" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="MqTqjTiMl4G8zk0pSObEBC" x="190.0" y="152" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600" style="box-sizing:border-box">Branch</text><rect data-page-node-id="3dRqSXrocSZf3CA8xlKwp7" x="220" y="140" width="52" height="17" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="BFKrdoAR1VWCA94AXarMLv" x="246.0" y="152" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600" style="box-sizing:border-box">SIMD/FP</text>
+<rect data-page-node-id="w2HB4FwrB4XIwgAJzcHxwX" x="278" y="132" width="56" height="36" rx="2" fill="#f5d76e" stroke="#d4b84a" stroke-width="0.8" style="box-sizing:border-box"></rect><text data-page-node-id="VePMATEBr0SEjexL9DHiNT" x="306" y="144" text-anchor="middle" fill="#333" font-size="7.5" font-weight="600" style="box-sizing:border-box">特殊指令</text><text x="306" y="154" text-anchor="middle" fill="#333" font-size="7" style="box-sizing:border-box">hint: Atomic</text><text x="306" y="164" text-anchor="middle" fill="#333" font-size="7" style="box-sizing:border-box">AES/SHA CRC</text><rect data-page-node-id="9Q8H6SaiVetgAbTJZgT86n" x="352" y="140" width="62" height="17" rx="2" fill="#eadcf2" stroke="#b79acb" stroke-width="1" style="box-sizing:border-box"></rect><text data-page-node-id="n6FnxsZMmcSCviuFNJ4wdk" x="383.0" y="152" text-anchor="middle" fill="#333" font-size="9.5" font-weight="600" style="box-sizing:border-box">load/store</text>
+
+<rect data-page-node-id="u59UB7ka6c6HSjH1MBB7dw" x="30" y="166" width="440" height="136" rx="3" fill="none" stroke="#777" stroke-width="1.2" style="box-sizing:border-box"></rect>
+<text data-page-node-id="lLioRAdzmBcGUcWKePLAdr" x="38" y="182" font-size="11" font-weight="700" fill="#333" style="box-sizing:border-box">Core/HT</text>
+<rect data-page-node-id="OqndAwoBpHtH9EzXsq465p" x="40" y="190" width="100" height="106" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect>
+<text data-page-node-id="mUHkZKX38e1Wf7F188mS2s" x="90.0" y="202" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">inst fetch/decode bw</text>
+<text data-page-node-id="WXZinYXsCDcICdSs5YYrDj" x="90.0" y="219" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">Decode Queue</text>
+<text data-page-node-id="b7oypszjeW7XnoKVZP3WAM" x="90.0" y="236" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">ROB</text>
+<text data-page-node-id="1ElYYrJTxboIGakeOFlxh0" x="90.0" y="253" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">PORT</text>
+<text data-page-node-id="keZyfidZR2NbfWEPu699a1" x="90.0" y="270" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">Issue Queue</text>
+<text data-page-node-id="uZ6OxMX6gNboGFAihBGEkC" x="90.0" y="287" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">Register File</text>
+<rect data-page-node-id="xa0KOT1BiKBJrpePVBGZK5" x="142" y="196" width="68" height="20" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="2ZdYaTkYUGyGOs5qfiNmto" x="176.0" y="209" text-anchor="middle" fill="#fff" font-size="9" font-weight="600" style="box-sizing:border-box">BPU Algo</text><rect data-page-node-id="G3tZ8sAPNrFQjlcmmMHHP9" x="218" y="192" width="44" height="28" rx="2" fill="#1e4e9c" style="box-sizing:border-box"></rect><text data-page-node-id="Y0CoaRRHuJZwBUXqcCFFzT" x="240.0" y="204" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600" style="box-sizing:border-box">Vector</text><text x="240.0" y="215" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600" style="box-sizing:border-box">width</text>
+<rect data-page-node-id="PWu4SUw64nIDPawYOz1hYC" x="280" y="192" width="180" height="88" rx="3" fill="#eadcf2" stroke="#b79acb" stroke-width="1" style="box-sizing:border-box"></rect>
+<text data-page-node-id="OyeaJzSH751cbqB6goyFEC" x="370" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="#6a4a86" style="box-sizing:border-box">L1/L2 Cache LLC</text>
+<text data-page-node-id="0Wiycb16FGbAe3vYKeCEMT" x="370" y="218" text-anchor="middle" font-size="8.5" fill="#333" style="box-sizing:border-box">Prefetch Algo</text>
+<text data-page-node-id="7Jr1Y0v41sTv1BeIrKmAte" x="370" y="230" text-anchor="middle" font-size="9" fill="#333" style="box-sizing:border-box">Stream</text>
+<text data-page-node-id="b0DPQCGCyjE15Je8wFFRua" x="370" y="245" text-anchor="middle" font-size="8.5" fill="#333" style="box-sizing:border-box">LB/SB</text><text x="370" y="257" text-anchor="middle" font-size="8.5" fill="#333" style="box-sizing:border-box">LineFillBuffer</text><text x="370" y="269" text-anchor="middle" font-size="8.5" fill="#333" style="box-sizing:border-box">L1/L2 TLB</text>
+
+<rect data-page-node-id="fvEfXjbDGex5MOHDpGAk4i" x="518" y="170" width="104" height="138" rx="3" fill="#9aa3ad" opacity="0.55" style="box-sizing:border-box"></rect>
+<text data-page-node-id="OPF92Mi2Z0DOuG745BoxN5" x="570" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#333" style="box-sizing:border-box">Cores</text>
+<rect data-page-node-id="hj57rFlSHEEyMaR2YP81Ij" x="636" y="228" width="44" height="17" rx="2" fill="#2e7d32" style="box-sizing:border-box"></rect>
+<text data-page-node-id="IqsKuxNsg775HaAOc977r7" x="658" y="240" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="600" style="box-sizing:border-box">CCIX</text>
+<path d="M370 302 L370 331 L570 331 L570 308" stroke="#b3402f" stroke-width="1.2" fill="none" marker-start="url(#redArrowOpenStart)" marker-end="url(#redArrowOpen)" style="box-sizing:border-box"></path>
+<rect x="390" y="310" width="145" height="16" rx="2" fill="#2e7d32" style="box-sizing:border-box"></rect>
+<text x="462" y="321" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="600" style="box-sizing:border-box">CMN, MESH, MOESI</text>
+
+<rect data-page-node-id="T7Pm4eEu04yUDu5MdVQNyP" x="34" y="336" width="588" height="20" rx="2" fill="#eadcf2" stroke="#b79acb" stroke-width="1" style="box-sizing:border-box"></rect>
+<text data-page-node-id="HLmPHuDGbr1Y3XE4Akz3po" x="328" y="350" text-anchor="middle" font-size="10" font-weight="700" fill="#6a4a86" style="box-sizing:border-box">Last level Cache</text>
+<rect data-page-node-id="iAwBnx2j9E3Jm4PF3znfdS" x="34" y="362" width="108" height="17" rx="2" fill="#b3402f" style="box-sizing:border-box"></rect><text data-page-node-id="WNqafR2bYstm5793uzKwTC" x="88.0" y="374" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600" style="box-sizing:border-box">PCIe: DDIO, P2P</text>
+<rect data-page-node-id="42q15nzVaLaO25S0Aj2oh9" x="148" y="362" width="118" height="17" rx="2" fill="#2e7d32" style="box-sizing:border-box"></rect><text data-page-node-id="maqijHzBFLvLGSI40JoNqp" x="207.0" y="374" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600" style="box-sizing:border-box">加速器: 加解密/压缩/EC</text>
+<rect data-page-node-id="FlaI7PN8H46JnNSUm78hAC" x="272" y="362" width="186" height="17" rx="2" fill="#8e6bab" style="box-sizing:border-box"></rect><text data-page-node-id="5LrJQ7D12fxJNRDJchvf1z" x="365.0" y="374" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="600" style="box-sizing:border-box">DDR: Channel, NUMA, interleaving</text>
+<rect data-page-node-id="UItxhKkYQY7BARCwHlmuaI" x="464" y="362" width="60" height="17" rx="2" fill="#b3402f" style="box-sizing:border-box"></rect><text data-page-node-id="GQ9E2ypqacuMUsickFvqhZ" x="494.0" y="374" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="600" style="box-sizing:border-box">SMMU</text>
+
+<rect data-page-node-id="tWOEB43qTmIALsN5JODtHi" x="684" y="112" width="102" height="288" rx="4" fill="none" stroke="#555" stroke-width="1.4" style="box-sizing:border-box"></rect>
+<text data-page-node-id="M9VEcrNDmXRRlZNOz0X2Dy" x="694" y="130" font-size="11" font-weight="700" fill="#333" style="box-sizing:border-box">Node/DIE</text>
+<path data-page-node-id="FiX81SU9LZpSn0X20FBEhp" d="M634 258 L684 258" stroke="#1e4e9c" stroke-width="1.2" fill="none" marker-end="url(#blueArrow)" style="box-sizing:border-box"></path>
+
+<text data-page-node-id="nxuBtENqO6LUU8tCEGt8ME" x="16" y="428" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">IO Metrics:</text>
+<text data-page-node-id="x6ORFLy2Cs4cqBLqUoCtAj" x="16" y="443" font-size="9.5" fill="#333" style="box-sizing:border-box">DPDK/RDMA bw/lat with data touch</text>
+<text data-page-node-id="3MefXkSx6fVwcpqq8bKXAe" x="16" y="456" font-size="9.5" fill="#333" style="box-sizing:border-box">SPDK bw/lat with data touch</text>
+<text data-page-node-id="flEsZcgCfaaMPniZqato06" x="350" y="428" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">Accelerator Metrics:</text>
+<text data-page-node-id="3ajR4B46J3hLEsUDf3qdDY" x="350" y="443" font-size="9.5" fill="#333" style="box-sizing:border-box">Case by case</text>
+<text data-page-node-id="jaGPSbsNVXZ02fm0nNUn1M" x="600" y="428" font-size="12" font-weight="700" fill="#1e4e9c" style="box-sizing:border-box">Inter-Connect Metrics:</text>
+<text data-page-node-id="75UdTgEJEOvMIB5wKKfqxM" x="600" y="443" font-size="9.5" fill="#333" style="box-sizing:border-box">Cache Coherence bench</text>
+<text data-page-node-id="CZbtZ6bW2gxrTJFVPtfU7M" x="600" y="456" font-size="9.5" fill="#333" style="box-sizing:border-box">Spinlock</text>
+<text data-page-node-id="Kyr57LAFm7vuttwmtC5xdb" x="600" y="469" font-size="9.5" fill="#333" style="box-sizing:border-box">Inter-socket bw/lat</text>
+<text data-page-node-id="Kyr57LAFm7vuttwmtC5xdb2" x="600" y="482" font-size="9.5" fill="#333" style="box-sizing:border-box">Rd/Wrlock</text>
+<path d="M100 100 L130 138" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+<path d="M295 62 L306 130" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+<path d="M520 62 L392 138" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+<path d="M60 426 L88 379" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+<path d="M350 426 L207 379" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+<path d="M590 426 L462 326" stroke="#1e4e9c" stroke-width="0.9" stroke-dasharray="4 3" fill="none" marker-end="url(#blueArrowOpen)"></path>
+
+</svg>
+  </div>
+</figure>
+
+<p data-page-node-id="Iw8ITjCCh9iTf35HwmiY2z" style="box-sizing:border-box;margin:0 0 16px">这些参数可以归为几类：<strong data-page-node-id="0VOvDJn5dnEvvZQCre4ebq" style="box-sizing:border-box;font-weight:700;color:#16212e">前端供给能力</strong>（取指、解码、发射带宽，分支预测）、<strong data-page-node-id="xJ0hVNnjgwr1tuMEP1MbB3" style="box-sizing:border-box;font-weight:700;color:#16212e">乱序执行引擎</strong>（OOO、重排序缓冲区 ROB、各类端口 Port）、<strong data-page-node-id="shyH6xE7tEZEDFCQbSSx7R" style="box-sizing:border-box;font-weight:700;color:#16212e">存储子系统</strong>（Load/Store 队列 LB/SB、Line Fill Buffer、各级缓存）。它们共同决定了指令能否被"喂饱"、能否并行执行、以及数据能否及时到位——这才是性能差异的真正来源。</p>
+
+<h3 data-page-node-id="XG9i7xNkv9zj69ZmDTtO6g" style="box-sizing:border-box;font-size:18px;margin:28px 0 10px;color:#1e5a86">三、系统级因素：缓存一致性与互联总线</h3>
+<p data-page-node-id="urXH8GrDj10sCk63lxJI1k" style="box-sizing:border-box;margin:0 0 16px">在单核参数之外，多路服务器与多核扩展场景下，还有两类系统级因素对性能影响极大，且恰是 ARM 与 x86 工程实现差异最集中的地方：</p>
+<p data-page-node-id="kjTVwHfapu4CPygoJSY4FT" style="box-sizing:border-box;margin:0 0 16px"><strong data-page-node-id="3HCHs3e5AKfIMAHKjYfmrR" style="box-sizing:border-box;font-weight:700;color:#16212e">缓存一致性协议。</strong>x86 采用较强的内存一致性模型（x86-TSO），硬件自动维护多数一致性细节，缓存控制器使用 MESIF 等协议优化共享读；ARM 传统上采用较弱的内存模型，需由开发者显式插入内存屏障（DMB/DSB 指令）保证顺序，近年则在服务器端引入 CHI（Coherent Hub Interface）等一致性协议予以增强。模型强弱的差异，会直接转化为软件侧的内存屏障开销与调优难度。</p>
+<p data-page-node-id="EGf82uu1HG2Nfux1gmCBDj" style="box-sizing:border-box;margin:0 0 16px"><strong data-page-node-id="KlbTNTuSAw6XRUy2QJpK0F" style="box-sizing:border-box;font-weight:700;color:#16212e">互联总线与 NUMA 拓扑。</strong>多芯片、多核扩展依赖片间互联：x86 阵营以 UPI 等总线构建一致性域，ARM 阵营则有 CCIX、CXL 与 CMN 等方案。互联的带宽、延迟与拓扑（是否均匀、跨节点跳数）决定了跨核、跨片访存的实际代价。这也是我们实际工作中观察到的问题来源：不同批次的服务器性能差异、Socket 交织条带粒度问题、跨片访问延迟等，都指向互联与一致性这一层，而非指令集本身。</p>
+
+
+<div data-page-node-id="A344AeZ1sTLLWwhk48RveM" class="ref-tbl-wrap" style="box-sizing:border-box">
+<table data-page-node-id="o7L6JQ5vBihYdC27E6gLQs" class="ref-tbl" style="box-sizing:border-box;width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e6ea;border-radius:8px;overflow:hidden;margin:18px 0;font-size:13px"><thead data-page-node-id="BtYf8rMLlHUeZMuvL4mJ0s" style="box-sizing:border-box"><tr data-page-node-id="wkuHazr9vcKTCOf9RLsXp4" style="box-sizing:border-box"><th data-page-node-id="N1tY36dHeByNSC6rcT82fI" style="box-sizing:border-box;background:#1e5a86;color:#fff;text-align:left;padding:10px 12px;font-weight:600">参考资料</th></tr></thead><tbody data-page-node-id="eAV29PmiwsNWmXrZvIpniv" style="box-sizing:border-box">
+<tr data-page-node-id="YYTSBt7I71LhWWUO0fT7Sn" style="box-sizing:border-box"><td data-page-node-id="5DrINOIo6VMxyiu8jdc1lE" style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">1. Emily Blem, Jaikrishnan Menon, Thiruvengadam Vijayaraghavan, Karthikeyan Sankaralingam. "ISA Wars: Understanding the Relevance of ISA being RISC or CISC to Performance, Power, and Energy on Modern Architectures." ACM Transactions on Computer Systems, 33(1), Article 3, March 2015. DOI: 10.1145/2699682</td></tr>
+<tr data-page-node-id="00P1v25wBUWbbnbGQ7Bf46" style="box-sizing:border-box"><td data-page-node-id="iARDliWGHtmxRnPH8twJPW" style="box-sizing:border-box;padding:9px 12px;border-bottom:1px solid #e2e6ea;vertical-align:top">2. Emily Blem, Jaikrishnan Menon, Karthikeyan Sankaralingam. "Power Struggles: Revisiting the RISC vs. CISC Debate on Contemporary ARM and x86 Architectures." HPCA, 2013.</td></tr>
+<tr data-page-node-id="LjZfy9ZBxCOgIcTTv7A7KQ" style="box-sizing:border-box"><td data-page-node-id="F4aWMlzVYFieGHwxCbJFlD" style="box-sizing:border-box;padding:9px 12px;border-bottom:0;vertical-align:top">3. Dileep Bhandarkar, Douglas W. Clark. "Performance from Architecture: Comparing a RISC and a CISC with Similar Hardware Organization." ASPLOS, 1991.（早期研究，结论与当代研究相反，用于说明时代背景的差异）</td></tr>
+</tbody></table>
+</div>
+
+
+
+</div>
+</div>
+
+
+</body></html>

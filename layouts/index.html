@@ -4,6 +4,7 @@
   {{- if eq .name "email" }}{{ $email = .url }}{{ end }}
 {{- end }}
 {{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $posts = where $posts "Params.hideInHome" "!=" true }}
 {{- $posts = sort $posts "Date" "desc" }}
 {{- $posts = first 6 $posts }}
 <div class="homepage">
