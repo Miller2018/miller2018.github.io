@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="服务器 OS 深度调研 2026：云厂商 HostOS/GuestOS 的核心需求、Rocky Linux/AlmaLinux 平替基线差距、华为 openEuler/HCE、阿里 Anolis/ACL、腾讯 TencentOS/OpenCloudOS 的真实增强、未来 AI 原生与超节点趋势。">
+<meta name="color-scheme" content="light">
+<title>OS系列（三）：服务器OS的现状与趋势</title>
+<style>
+:root{
+  --bg:#f2f5f7;
+  --paper:#ffffff;
+  --ink:#0b1220;
+  --muted:#5b6b7c;
+  --muted-2:#6b7b8a;
+  --line:#dce4ea;
+  --line-soft:#edf2f5;
+  --teal:#0f766e;
+  --teal-2:#14b8a6;
+  --teal-soft:#ccfbf1;
+  --teal-pale:#f0fdfa;
+  --amber:#b45309;
+  --amber-2:#f59e0b;
+  --amber-soft:#fef3c7;
+  --amber-pale:#fffbeb;
+  --rose:#be123c;
+  --rose-soft:#ffe4e6;
+  --rose-pale:#fff1f2;
+  --blue:#1d4ed8;
+  --blue-soft:#dbeafe;
+  --blue-pale:#eff6ff;
+  --violet:#6d28d9;
+  --violet-soft:#ede9fe;
+  --navy:#07111f;
+  --navy-2:#0b1f2a;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 8px 24px rgba(15,23,42,.055);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.12);
+  --max:1480px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 460px at 92% -8%,rgba(20,184,166,.10),transparent 62%),
+    radial-gradient(760px 520px at -12% 18%,rgba(245,158,11,.07),transparent 62%),
+    radial-gradient(700px 500px at 50% 110%,rgba(29,78,216,.05),transparent 62%);
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.9em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;color:#334155;white-space:nowrap}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip-link:focus{top:12px}
+
+/* topbar + progress */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-2),var(--amber-2));z-index:80;box-shadow:0 0 12px rgba(20,184,166,.45)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,228,234,.85)}
+.site-home{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap;transition:.2s}
+.site-home:hover{border-color:#99f6e4;background:var(--teal-pale);color:var(--teal);text-decoration:none}
+.site-home-arrow{font-size:14px;line-height:1}
+.topbar-inner{max-width:var(--max);margin:0 auto;height:62px;padding:0 22px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#0e7490);position:relative;box-shadow:0 6px 16px rgba(15,118,110,.28);flex:0 0 auto}
+.brand-mark::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;border-radius:3px;background:#ccfbf1;box-shadow:0 6px 0 rgba(204,251,241,.65),0 12px 0 rgba(204,251,241,.35)}
+.brand small{display:block;font-size:9.5px;color:var(--muted);font-weight:650;letter-spacing:.09em;line-height:1.25}
+.topnav{display:flex;gap:2px;overflow:auto;scrollbar-width:none;min-width:0}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:6px 9px;border-radius:999px;color:#475569;font-size:12px;white-space:nowrap;font-weight:650}
+.topnav a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.topnav a.active{background:var(--teal-soft);color:var(--teal)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;transition:.2s}
+.btn:hover{border-color:#cbd5e1;background:#f8fafc;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#115e59}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mobile-nav{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 7px;font-size:10.5px;color:#334155;max-width:116px;flex:0 0 auto}
+
+/* layout */
+.layout{max-width:var(--max);margin:0 auto;padding:24px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:30px}
+.sidebar{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 108px);overflow:auto;padding-right:5px;scrollbar-width:thin}
+.toc-card{background:rgba(255,255,255,.74);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+.toc-title{font-size:10.5px;font-weight:850;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin:0 0 9px 8px}
+.toc{display:flex;flex-direction:column;gap:1px}
+.toc a{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:8px;color:#475569;font-size:12px;line-height:1.45;font-weight:650}
+.toc a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.toc a.active{background:var(--teal-soft);color:var(--teal)}
+.toc .n{width:22px;font-size:9.5px;color:#94a3b8;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.toc a.active .n{color:var(--teal)}
+.toc a.sub{padding:4px 8px 4px 30px;font-size:11px;font-weight:500;color:#64748b}
+.toc a.sub .n{width:28px;font-size:9px}
+.sidebar-note{margin-top:11px;padding:13px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#115e59);color:#ccfbf1;font-size:11.5px;line-height:1.65}
+.sidebar-note b{display:block;color:#fff;margin-bottom:3px}
+.sidebar-note.amber{background:linear-gradient(135deg,#b45309,#92400e);color:#fffbeb}
+.sidebar-note.blue{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#eff6ff}
+main{min-width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#07111f 0%,#0a2024 50%,#103832 100%);color:#e6fffb;padding:46px 48px;display:grid;grid-template-columns:1.18fr .82fr;gap:38px;box-shadow:var(--shadow-lg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);-webkit-mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-170px;top:-230px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.34),transparent 66%);filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#5eead4}
+.eyebrow::before{content:"";width:26px;height:1px;background:#5eead4;opacity:.7}
+.hero h1{font-size:clamp(32px,4.1vw,56px);line-height:1.08;margin:13px 0 16px;letter-spacing:-.035em;font-weight:850}
+.hero h1 span{color:#5eead4}
+.hero-lead{color:#b9d8d3;font-size:15px;max-width:660px;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.hero-tag{border:1px solid rgba(94,234,212,.26);background:rgba(15,118,110,.24);color:#ccfbf1;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:650}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:24px}
+.hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:11px 12px;backdrop-filter:blur(6px)}
+.hero-stat b{display:block;font-size:20px;line-height:1.15;color:#fff;letter-spacing:-.02em}
+.hero-stat small{display:block;font-size:10.5px;color:#9fc6c0;margin-top:4px;line-height:1.45}
+.hero-side{display:flex;flex-direction:column;gap:11px;justify-content:center}
+.hero-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;backdrop-filter:blur(8px)}
+.hero-panel h3{margin:0 0 7px;font-size:12px;color:#5eead4;letter-spacing:.08em;text-transform:uppercase}
+.hero-panel p{margin:0;font-size:12px;color:#c7e4df;line-height:1.65}
+.hero-panel .mini{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.hero-panel .mini span{font-size:10.5px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 7px;color:#d8f3ef}
+
+/* section */
+.section{margin-top:54px;scroll-margin-top:84px}
+.section-head{display:flex;align-items:flex-end;gap:14px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-num{font-size:12px;font-weight:850;letter-spacing:.12em;color:var(--teal);background:var(--teal-pale);border:1px solid var(--teal-soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.section-head h2{margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.025em}
+.section-head p{margin:0 0 2px auto;color:var(--muted);font-size:12.5px;max-width:440px;text-align:right}
+.section > p{max-width:920px}
+h3{font-size:19px;line-height:1.35;margin:30px 0 10px;letter-spacing:-.015em}
+h4{font-size:15px;margin:20px 0 7px;color:#1e293b}
+p{margin:0 0 12px}
+.lead{font-size:16px;color:#334155;line-height:1.85}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:10.5px}
+.center{text-align:center}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+
+/* cards + grids */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card.tight{padding:16px}
+.card h3,.card h4{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.03em;color:var(--teal)}
+.kpi small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}
+.kpi .tag{margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.tag.teal{background:var(--teal-pale);color:var(--teal);border-color:var(--teal-soft)}
+.tag.amber{background:var(--amber-pale);color:var(--amber);border-color:var(--amber-soft)}
+.tag.rose{background:var(--rose-pale);color:var(--rose);border-color:var(--rose-soft)}
+.tag.blue{background:var(--blue-pale);color:var(--blue);border-color:var(--blue-soft)}
+.tag.gray{background:#f8fafc;color:#475569;border-color:var(--line)}
+.tag.violet{background:var(--violet-soft);color:var(--violet);border-color:#ddd6fe}
+
+/* callout */
+.callout{position:relative;border:1px solid var(--line);border-left:4px solid var(--teal);background:linear-gradient(180deg,#fff,#fbfefd);border-radius:0 14px 14px 0;padding:14px 16px;margin:14px 0;font-size:13.5px;color:#334155}
+.callout b{color:var(--ink)}
+.callout.amber{border-left-color:var(--amber-2);background:linear-gradient(180deg,#fff,#fffdf7)}
+.callout.rose{border-left-color:var(--rose);background:linear-gradient(180deg,#fff,#fff8f9)}
+.callout.blue{border-left-color:var(--blue);background:linear-gradient(180deg,#fff,#f8fbff)}
+.callout p:last-child{margin-bottom:0}
+.quote{background:linear-gradient(135deg,#0f172a,#0b2b2a);color:#d1fae5;border-radius:16px;padding:18px 20px;font-size:14.5px;line-height:1.8;margin:18px 0;box-shadow:var(--shadow)}
+.quote b{color:#5eead4}
+.quote p:last-child{margin-bottom:0}
+
+/* tables */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;min-width:640px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:left}
+th{background:#f7fafb;color:#334155;font-weight:800;font-size:11.5px;letter-spacing:.02em;position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fbfdfd}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+.table-note{font-size:11px;color:var(--muted);margin:6px 2px 0}
+.table-wrap.compact table{font-size:11.8px}
+.table-wrap.compact th,.table-wrap.compact td{padding:7px 9px}
+
+/* score bars */
+.score-list{display:flex;flex-direction:column;gap:8px}
+.score-row{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center}
+.score-label{font-size:11.5px;color:#475569;font-weight:650}
+.score-label small{display:block;color:var(--muted-2);font-weight:500;font-size:9.5px}
+.score-track{height:10px;background:#eef3f5;border-radius:999px;overflow:hidden}
+.score-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--teal-2));min-width:2px}
+.score-fill.amber{background:linear-gradient(90deg,var(--amber),var(--amber-2))}
+.score-fill.rose{background:linear-gradient(90deg,var(--rose),#fb7185)}
+.score-fill.blue{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.score-val{font-size:11px;font-weight:800;color:#334155;text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.dot.teal{background:var(--teal-2)}.dot.amber{background:var(--amber-2)}.dot.rose{background:#fb7185}.dot.blue{background:#60a5fa}.dot.gray{background:#cbd5e1}
+
+/* heatmap */
+.heat{width:100%;border-collapse:separate;border-spacing:4px;min-width:620px}
+.heat th{background:transparent;border:none;font-size:10.5px;color:var(--muted);text-align:center;position:static}
+.heat td{border:none;border-radius:7px;text-align:center;padding:7px 5px;font-size:10.5px;font-weight:750;line-height:1.25}
+.heat td.rowh{background:#f8fafc;text-align:left;font-size:10.5px;color:#475569;font-weight:700;white-space:nowrap}
+.h5{background:#0f766e;color:#fff}.h4{background:#5eead4;color:#064e3b}.h3{background:#fde68a;color:#78350f}.h2{background:#fdba74;color:#7c2d12}.h1{background:#fecdd3;color:#881337}.h0{background:#f1f5f9;color:#94a3b8}
+
+/* timeline */
+.timeline{position:relative;margin:16px 0 6px;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--teal-2),var(--amber-2),var(--rose))}
+.tl-item{position:relative;margin:0 0 14px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--teal-2);box-shadow:0 0 0 3px #fff}
+.tl-item.amber::before{border-color:var(--amber-2)}
+.tl-item.rose::before{border-color:var(--rose)}
+.tl-item.gray::before{border-color:#cbd5e1}
+.tl-date{font-size:10.5px;font-weight:850;letter-spacing:.06em;color:var(--teal);text-transform:uppercase}
+.tl-item.amber .tl-date{color:var(--amber)}
+.tl-item.rose .tl-date{color:var(--rose)}
+.tl-item.gray .tl-date{color:var(--muted-2)}
+.tl-body{font-size:12.5px;color:#334155;margin-top:2px}
+.tl-body b{color:var(--ink)}
+
+/* layer stack */
+.stack{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.layer .lname{font-size:11px;font-weight:850;color:var(--teal);letter-spacing:.04em}
+.layer .ldesc{font-size:12px;color:#475569}
+.layer.l1{background:linear-gradient(90deg,#f0fdfa,#fff)}
+.layer.l2{background:linear-gradient(90deg,#eff6ff,#fff)}
+.layer.l3{background:linear-gradient(90deg,#fffbeb,#fff)}
+.layer.l4{background:linear-gradient(90deg,#faf5ff,#fff)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:750;transition:.2s}
+.tab-btn:hover{border-color:#cbd5e1;background:#f8fafc}
+.tab-btn[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.18)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* details */
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0;margin:9px 0;overflow:hidden}
+details summary{cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:750;color:#334155;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";width:18px;height:18px;border-radius:6px;background:var(--teal-pale);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-weight:850;font-size:13px;flex:0 0 auto}
+details[open] summary::before{content:"−"}
+details .details-body{padding:0 14px 13px 40px;font-size:12.5px;color:#475569}
+details .details-body p:last-child{margin-bottom:0}
+
+/* verdict */
+.verdict{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.verdict.pass{background:#dcfce7;color:#166534}
+.verdict.warn{background:#fef3c7;color:#92400e}
+.verdict.fail{background:#ffe4e6;color:#9f1239}
+.verdict.na{background:#f1f5f9;color:#64748b}
+
+/* chart */
+.chart-card{background:linear-gradient(180deg,#fff,#fbfdfd);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px}
+.chart-title h3{margin:0;font-size:15px}
+.chart-title span{font-size:10.5px;color:var(--muted-2)}
+.chart-sub{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+.bar-chart{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:70px 1fr 84px;gap:10px;align-items:center}
+.bar-label{font-size:11px;font-weight:750;color:#475569}
+.bar-track{height:26px;background:#f1f5f9;border-radius:7px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--teal),var(--teal-2));display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:10px;font-weight:800;min-width:36px}
+.bar-fill.amber{background:linear-gradient(90deg,var(--amber),var(--amber-2))}
+.bar-fill.blue{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.bar-value{font-size:11px;font-weight:800;color:#334155;text-align:right;font-variant-numeric:tabular-nums}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{--p:35;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--teal-2) calc(var(--p)*1%),#e2e8f0 0);position:relative;flex:0 0 auto}
+.donut::after{content:"";position:absolute;inset:16px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.donut-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+.donut-label b{font-size:22px;letter-spacing:-.03em;color:var(--teal)}
+.donut-label small{font-size:9.5px;color:var(--muted)}
+.donut-legend{display:flex;flex-direction:column;gap:7px;font-size:11.5px;color:#475569}
+.donut-legend b{color:var(--ink)}
+.donut-legend .sw{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
+
+/* vendor head */
+.vendor-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.vendor-logo{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;letter-spacing:-.04em;flex:0 0 auto}
+.vendor-logo.hw{background:linear-gradient(135deg,#be123c,#9f1239)}
+.vendor-logo.ali{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.vendor-logo.tx{background:linear-gradient(135deg,#1d4ed8,#1e40af)}
+.vendor-logo.rhel{background:linear-gradient(135deg,#b91c1c,#7f1d1d)}
+.vendor-head h3{margin:0;font-size:20px}
+.vendor-head .sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.vendor-meta{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+
+/* misc */
+.list-clean{margin:8px 0 12px;padding-left:19px}
+.list-clean li{margin:5px 0}
+.list-clean li::marker{color:var(--teal)}
+.checklist{margin:10px 0;padding:0;list-style:none;display:grid;gap:7px}
+.checklist li{position:relative;padding-left:24px;font-size:12.5px;color:#334155}
+.checklist li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:5px;border:1.5px solid var(--teal-2);background:var(--teal-pale)}
+.checklist li::after{content:"";position:absolute;left:4px;top:7px;width:4px;height:7px;border:solid var(--teal);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.checklist.cross li::before{border-color:var(--rose);background:var(--rose-pale)}
+.checklist.cross li::after{left:4px;top:6px;width:7px;height:2px;border:none;background:var(--rose);transform:rotate(45deg);box-shadow:0 0 0 0 transparent}
+.checklist.cross li::before{background:var(--rose-pale)}
+.footer{margin:60px 0 30px;padding:24px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.75}
+.footer b{color:#334155}
+.backtop{position:fixed;right:18px;bottom:18px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#334155;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:#f8fafc}
+.backtop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ref{font-size:9.5px;vertical-align:super;color:var(--teal);font-weight:800;margin-left:1px}
+.source-list{font-size:11.5px;line-height:1.65;color:#475569}
+.source-list li{margin:4px 0;word-break:break-word}
+.source-list a{color:var(--teal)}
+.hr{height:1px;background:var(--line);margin:20px 0;border:0}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.two-col{columns:2;column-gap:24px}
+.two-col li{break-inside:avoid}
+.nowrap{white-space:nowrap}
+.tip{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+
+/* responsive */
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr;padding:18px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:1fr;padding:38px}
+  .hero-side{display:grid;grid-template-columns:repeat(2,1fr)}
+  .topnav{display:none}
+  .mobile-nav{display:block}
+}
+@media (max-width:820px){
+  .hero{padding:30px 24px;border-radius:22px}
+  .hero h1{font-size:34px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .section-head{flex-wrap:wrap;align-items:flex-start}
+  .section-head p{margin:0;text-align:left;max-width:none}
+  .two-col{columns:1}
+  .score-row{grid-template-columns:120px 1fr 34px}
+  .bar-row{grid-template-columns:58px 1fr 70px}
+  .layer{grid-template-columns:86px 1fr}
+  .card{padding:16px}
+  .table-wrap table{min-width:560px}
+}
+@media (max-width:520px){
+  .topbar-inner{padding:0 14px;gap:8px}
+  .mobile-nav{width:72px;max-width:72px;font-size:10px;padding:5px 2px}
+  .site-home{padding:6px 9px}
+  .site-home-text{display:none}
+  .top-actions{gap:5px}
+  .top-actions .btn{font-size:0;gap:0;padding:6px 8px}
+  .top-actions .btn svg{width:15px;height:15px}
+  .brand small{display:none}
+  .hero{padding:26px 18px}
+  .hero h1{font-size:29px}
+  .hero-side{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hero-stat b{font-size:17px}
+  .section{margin-top:40px}
+  .section-head h2{font-size:23px}
+  .kpi b{font-size:20px}
+  .footer{margin-top:40px}
+}
+@media print{
+  @page{size:A4;margin:11mm 10mm}
+  body{background:#fff;font-size:10.5px;line-height:1.6}
+  body::before,.progress,.topbar,.sidebar,.backtop,.tabs,.btn,.mobile-nav{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .hero{grid-template-columns:1.18fr .82fr!important;box-shadow:none;border-radius:0;padding:22px 24px!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .hero h1{font-size:34px}
+  .hero-lead{font-size:11.5px}
+  .hero-stats{grid-template-columns:repeat(4,1fr)!important;gap:6px}
+  .hero-stat b{font-size:15px}
+  .hero-side{gap:7px}
+  .hero-panel{padding:10px}
+  .hero-panel p{font-size:10px}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .section{margin-top:26px;break-before:auto}
+  .section-head{margin-bottom:10px;padding-bottom:8px}
+  .section-head h2{font-size:20px}
+  .card,.chart-card{padding:12px!important;break-inside:avoid;box-shadow:none}
+  .kpi{padding:10px;break-inside:avoid;box-shadow:none}
+  .kpi b{font-size:18px}
+  h3{font-size:15px;margin:18px 0 7px;break-after:avoid}
+  h4{font-size:12px;break-after:avoid}
+  p{margin-bottom:7px}
+  .table-wrap{box-shadow:none;break-inside:auto}
+  table{font-size:9px;min-width:0!important}
+  th,td{padding:5px 6px}
+  tr{break-inside:avoid}
+  .heat{min-width:0!important}
+  .heat td{padding:4px 3px;font-size:9px}
+  .score-row{grid-template-columns:110px 1fr 34px}
+  .timeline{margin:8px 0 2px}
+  .tl-item{margin-bottom:7px}
+  .footer{margin-top:26px}
+  a{color:#0f766e}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="site-home" href="/" title="返回首页 · Miller's Notes" aria-label="返回首页 · Miller's Notes">
+      <span class="site-home-arrow" aria-hidden="true">←</span><span class="site-home-text">返回首页 · Miller's Notes</span>
+    </a>
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>服务器 OS 2026<small>OS 系列 · 03</small></span>
+    </a>
+    <nav class="topnav" aria-label="章节导航">
+      <a href="#summary">摘要</a>
+      <a href="#market">需求</a>
+      <a href="#rocky">平替基线</a>
+      <a href="#vendors">厂商</a>
+      <a href="#tech">技术</a>
+      <a href="#trends">趋势</a>
+      <a href="#choice">选型</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <select class="mobile-nav" id="mobileNav" aria-label="跳转章节">
+      <option value="#summary">摘要</option>
+      <option value="#market">01 需求</option>
+      <option value="#rocky">02 平替基线</option>
+      <option value="#vendors">03 厂商</option>
+      <option value="#tech">04 技术</option>
+      <option value="#trends">05 趋势</option>
+      <option value="#choice">06 选型</option>
+      <option value="#sources">附录</option>
+    </select>
+    <div class="top-actions">
+      <button class="btn" id="copyLink" type="button" title="复制本页链接">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>
+        链接
+      </button>
+      <button class="btn primary" id="printBtn" type="button" title="打印或导出 PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        打印
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="sidebar" aria-label="目录">
+    <div class="toc-card">
+      <p class="toc-title">阅读路径</p>
+      <nav class="toc">
+        <a href="#summary"><span class="n">00</span>摘要与结论</a>
+        <a href="#market"><span class="n">01</span>市场与需求</a>
+        <a href="#m1" class="sub"><span class="n">1.1</span>四层市场</a>
+        <a href="#m2" class="sub"><span class="n">1.2</span>市场空间</a>
+        <a href="#m3" class="sub"><span class="n">1.3</span>需求地图</a>
+        <a href="#m4" class="sub"><span class="n">1.4</span>谁在买</a>
+        <a href="#m5" class="sub"><span class="n">1.5</span>优先级</a>
+        <a href="#rocky"><span class="n">02</span>RHEL 平替基线</a>
+        <a href="#c1" class="sub"><span class="n">2.1</span>时间线</a>
+        <a href="#c2" class="sub"><span class="n">2.2</span>能力评分</a>
+        <a href="#c3" class="sub"><span class="n">2.3</span>做对了什么</a>
+        <a href="#c4" class="sub"><span class="n">2.4</span>十二个缺口</a>
+        <a href="#c5" class="sub"><span class="n">2.5</span>判决</a>
+        <a href="#vendors"><span class="n">03</span>国产增强</a>
+        <a href="#v1" class="sub"><span class="n">3.1</span>华为 openEuler</a>
+        <a href="#v2" class="sub"><span class="n">3.2</span>阿里 Anolis</a>
+        <a href="#v3" class="sub"><span class="n">3.3</span>腾讯 OpenCloudOS</a>
+        <a href="#v4" class="sub"><span class="n">3.4</span>横向对比</a>
+        <a href="#v5" class="sub"><span class="n">3.5</span>真增量 vs 营销</a>
+        <a href="#v6" class="sub"><span class="n">3.6</span>其他玩家</a>
+        <a href="#tech"><span class="n">04</span>HostOS/GuestOS</a>
+        <a href="#t1" class="sub"><span class="n">4.1</span>HostOS 十项</a>
+        <a href="#t2" class="sub"><span class="n">4.2</span>GuestOS 十项</a>
+        <a href="#t3" class="sub"><span class="n">4.3</span>为什么自建</a>
+        <a href="#t4" class="sub"><span class="n">4.4</span>自建边界</a>
+        <a href="#trends"><span class="n">05</span>趋势与方向</a>
+        <a href="#tr1" class="sub"><span class="n">5.1</span>AI 原生</a>
+        <a href="#tr2" class="sub"><span class="n">5.2</span>超节点</a>
+        <a href="#tr3" class="sub"><span class="n">5.3</span>云原生融合</a>
+        <a href="#tr4" class="sub"><span class="n">5.4</span>安全与供应链</a>
+        <a href="#tr5" class="sub"><span class="n">5.5</span>多架构</a>
+        <a href="#tr6" class="sub"><span class="n">5.6</span>生命周期</a>
+        <a href="#tr7" class="sub"><span class="n">5.7</span>商业模式</a>
+        <a href="#tr8" class="sub"><span class="n">5.8</span>不可变镜像</a>
+        <a href="#tr9" class="sub"><span class="n">5.9</span>软硬协同/DPU</a>
+        <a href="#tr10" class="sub"><span class="n">5.10</span>潜在需求</a>
+        <a href="#tr11" class="sub"><span class="n">5.11</span>2027–2029</a>
+        <a href="#tr12" class="sub"><span class="n">5.12</span>十个判断</a>
+        <a href="#choice"><span class="n">06</span>选型与行动</a>
+        <a href="#ch1" class="sub"><span class="n">6.1</span>决策树</a>
+        <a href="#ch2" class="sub"><span class="n">6.2</span>POC 清单</a>
+        <a href="#ch3" class="sub"><span class="n">6.3</span>建设建议</a>
+        <a href="#ch4" class="sub"><span class="n">6.4</span>90 天计划</a>
+        <a href="#sources"><span class="n">附录</span>来源与口径</a>
+      </nav>
+    </div>
+    <div class="sidebar-note">
+      <b>先看结论</b>
+      服务器 OS 卖的不是“内核拷贝”，<br>是十年责任、兼容、性能与合规。
+    </div>
+    <div class="sidebar-note amber">
+      <b>数据口径</b>
+      截至 2026-12-03；官方页面优先；<br>厂商 benchmark 与第三方测算分开标注。
+    </div>
+    <div class="sidebar-note blue">
+      <b>三个问题</b>
+      需求是什么？平替够不够？<br>云厂商到底增强了什么？
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-label="报告封面">
+      <div>
+        <div class="eyebrow">OS 系列 · 第三篇 · 细分场景</div>
+        <h1>服务器OS的<span>现状与趋势</span></h1>
+        <p class="hero-lead">以 Rocky Linux / AlmaLinux 为 RHEL 平替基线，回答三个问题：服务器 OS 的核心需求是什么；直接用平替版够不够；华为 openEuler、阿里 Anolis、腾讯 OpenCloudOS 到底增强了什么，下一步往哪走。</p>
+        <div class="hero-tags">
+          <span class="hero-tag">HostOS / GuestOS</span>
+          <span class="hero-tag">CentOS EOL / Rocky 平替</span>
+          <span class="hero-tag">openEuler / HCE</span>
+          <span class="hero-tag">Anolis / ACL</span>
+          <span class="hero-tag">TencentOS / OpenCloudOS</span>
+          <span class="hero-tag">AI-native OS</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>167.6 亿美元</b><small>2025 全球服务器 OS 软件收入（第三方测算）</small></div>
+          <div class="hero-stat"><b>35% → 51.3%</b><small>Linux 服务器 OS 价值份额，2025 → 2034</small></div>
+          <div class="hero-stat"><b>2029 / 2032 / 2035</b><small>Rocky/Alma 8/9/10 安全支持终点（对齐 RHEL）</small></div>
+          <div class="hero-stat"><b>2033–2038</b><small>国产云 OS 的 10–13 年生命周期上限</small></div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-panel">
+          <h3>这份报告怎么读</h3>
+          <p>第 0 章给 12 条结论；第 1 章拆需求；第 2 章说明为何不列 CentOS、并给 Rocky/Alma 判决；第 3 章做三家厂商的“真增量”对比；第 4 章拆 HostOS/GuestOS；第 5 章看 2027–2029；第 6 章给选型与 POC 清单。</p>
+          <div class="mini"><span>适合 CTO / 架构师</span><span>适合 OS 产品经理</span><span>适合云平台运维</span></div>
+        </div>
+        <div class="hero-panel">
+          <h3>一句话结论</h3>
+          <p>Rocky/Alma 能让业务“稳定跑起来”，但无法让云厂商“长期负责”。云厂商服务器 OS 的竞争，已经从“兼容 RHEL/CentOS”转向“<b>AI 运行时 + 超节点 + 认证 + 服务</b>”。</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="summary">
+      <div class="section-head">
+        <span class="sec-num">00</span>
+        <h2>摘要：12 条结论，先把话说透</h2>
+        <p>如果只读一页，读这里。每条结论都能在后文找到证据与边界。</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card tight">
+          <div class="pill-row"><span class="tag teal">市场</span><span class="tag gray">01</span></div>
+          <h4>服务器 OS 不是“一个 Linux”，而是四层产品</h4>
+          <p class="small">HostOS、GuestOS 镜像、容器节点 OS、行业云 OS。四层的买家、KPI、技术栈和付费方式完全不同。把它们混在一起谈“国产 OS 行不行”，一定会得出错误结论。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag teal">需求</span><span class="tag gray">02</span></div>
+          <h4>买 OS 本质是买“不确定性兜底”</h4>
+          <p class="small">需求排序不是“性能第一”，而是：<b>生命周期/责任 &gt; 兼容 &gt; 稳定/RAS &gt; 性能/密度 &gt; 安全合规 &gt; 多算力 &gt; 云原生/AI &gt; 成本</b>。性能是入场券，责任才是溢价。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag teal">市场</span><span class="tag gray">03</span></div>
+          <h4>167.6 亿美元，但 Linux 只拿走 35% 的价值</h4>
+          <p class="small">2025 年全球服务器 OS 约 167.6 亿美元，2034 年约 292.9 亿美元（CAGR 6.4%）。Linux 价值份额约 35%，2034 年升至 51.3%。<b>Linux 赢了工作负载，还没按工作负载比例赢到收入。</b></p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag amber">平替</span><span class="tag gray">04</span></div>
+          <h4>CentOS 已 EOL；平替是 Rocky Linux 与 AlmaLinux</h4>
+          <p class="small">CentOS Linux 7 EOL 2024-06-30、8 EOL 2021-12-31；Stream 是 RHEL 的<b>上游/中游</b>，不是稳定 LTS。真正接管的是 Rocky/Alma：8/9/10 安全支持到 2029/2032/2035。本章不再用 CentOS 做基线。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag amber">判决</span><span class="tag gray">05</span></div>
+          <h4>Rocky/Alma 能满足 70% 的“跑起来”，不能满足 30% 的“长期负责”</h4>
+          <p class="small">免费、兼容、10 年生命周期、生态大，是它的优点；缺内核热补丁、CVE SLA、新硬件使能、云集成、合规认证、多架构、AI 栈、原厂支持与赔偿。对核心业务，这 30% 是致命的。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag amber">HostOS</span><span class="tag gray">06</span></div>
+          <h4>HostOS 的门槛比 GuestOS 高一个数量级</h4>
+          <p class="small">HostOS 要管虚拟化、热迁移、SR-IOV/DPU、内存 QoS、RAS、固件、多租户隔离。Rocky/Alma 直接做 HostOS，基本不合格；GuestOS 在通用 x86、短期、非关键场景可作过渡。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag rose">华为</span><span class="tag gray">07</span></div>
+          <h4>华为：全栈垂直优化 + 多样性算力 + 超节点 + AI 全栈</h4>
+          <p class="small">HCE 基于 openEuler，典型应用 +10%、Web 部署 +95%、混部 CPU 利用率 40% / QoS ≤5%、最小 OS 30MB、内存占用 −85%；openEuler 26.09 双内核 6.6+6.18，押注 Agent KV Cache、NPU 切分、灵衢超节点。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag rose">阿里</span><span class="tag gray">08</span></div>
+          <h4>阿里：CentOS 兼容 + 云上规模 + 热补丁 + 多架构 + Agentic OS</h4>
+          <p class="small">Anolis 23.5 / 8.10 / 7 三线；ACL 2/3/4，免费 10 年、Pro 13 年（240 元/月）；qboot 单实例 11 秒、500 台 P90 20 秒；ANCK 有 per-memcg pagecache_limit、Lua-LSM、Group Balancer 等公开代码。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag rose">腾讯</span><span class="tag gray">09</span></div>
+          <h4>腾讯：10+3 生命周期 + 免费 + 热补丁 + 游戏/社交规模验证</h4>
+          <p class="small">TencentOS Server 2.4/3/4，TOS4 内核 6.6.117，生命周期 10+3 年；OpenCloudOS 9 支持到 2033，OC9.6 内核 6.6.119；社区 31 家理事、500+ 伙伴、1000 万节点、600+ 适配产品（社区口径）。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag blue">对比</span><span class="tag gray">10</span></div>
+          <h4>三家的共同点多于差异，差异在“底座、治理、收费”</h4>
+          <p class="small">共同点：CentOS 迁移、10 年生命周期、热补丁、多架构、云原生、AI、安全合规、自研内核。差异：鲲鹏 vs 一云多芯 vs 游戏/社交；基金会 vs 理事会 vs 社区；云资源 vs Pro 镜像 vs OSV。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag violet">趋势</span><span class="tag gray">11</span></div>
+          <h4>未来三年八条主线</h4>
+          <p class="small"><b>AI 原生</b>（KV Cache / 模型加载 / NPU 切分 / Agent 沙箱）、<b>超节点/内存池化</b>（灵衢 / CXL / UB）、<b>云原生融合</b>（混部 / QoS / SLI / 不可变）、<b>机密计算与供应链安全</b>、<b>多架构</b>（ARM / RISC-V / LoongArch）、<b>不可变镜像</b>（bootc / Image Mode / KubeOS）、<b>软硬协同/DPU</b>、<b>可度量的责任</b>（CVE 时延 / 迁移失败率 / AI SLA）。</p>
+        </div>
+        <div class="card tight">
+          <div class="pill-row"><span class="tag violet">建议</span><span class="tag gray">12</span></div>
+          <h4>服务器 OS：不要做“第 4 个平替克隆”</h4>
+          <p class="small">选一个公共底座 + 一个高价值场景（AI 推理 / Agent 沙箱 / 行业云 HostOS）；必须补齐 10 年生命周期、CVE SLA、热补丁、认证、迁移、AI 栈；护城河是<b>认证 + 场景性能 + 服务</b>，不是 patch 数量。</p>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p><b>一句话：</b>Rocky/Alma 把“通用 Linux 平替”做到了极致，但服务器 OS 的竞争维度早已不是“能不能装、能不能跑”，而是“<b>十年后谁负责、新硬件谁使能、AI 运行时谁优化、出事谁赔偿</b>”。</p>
+      </div>
+
+      <h3>三个问题的短答案</h3>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag teal">Q1</span>
+          <h4>服务器 OS 的核心需求是什么？</h4>
+          <p class="small">十层：生存、兼容、性能、稳定/RAS、安全合规、云原生、多算力、AI、成本、服务。对云厂商，HostOS 还要加虚拟化、热迁移、DPU、内存 QoS、机柜级资源管理；对租户，GuestOS 还要加启动速度、镜像大小、cloud-init、许可证。</p>
+          <p class="small"><a href="#m3">→ 需求地图</a></p>
+        </div>
+        <div class="card">
+          <span class="tag amber">Q2</span>
+          <h4>直接用平替版（Rocky/Alma）够不够？</h4>
+          <p class="small"><b>看场景。</b>开发/测试/短期/通用 x86：够用；核心 DB/交易、长期 5 年+、信创、多架构、AI、HostOS：不够。平替版补上了 10 年周期，但缺的是“责任层”——热补丁、SLA、认证、赔偿，不是“功能”。</p>
+          <p class="small"><a href="#c5">→ 平替判决</a></p>
+        </div>
+        <div class="card">
+          <span class="tag rose">Q3</span>
+          <h4>国产厂商增强了什么？</h4>
+          <p class="small">三家都做了：CentOS 迁移、10 年生命周期、热补丁、多架构、云原生、AI、安全合规、自研内核。真正的增量在：华为的超节点/AI 全栈、阿里的云上规模/Agentic OS、腾讯的游戏/社交验证 + OpenCloudOS 社区。</p>
+          <p class="small"><a href="#v4">→ 横向对比</a></p>
+        </div>
+      </div>
+
+      <div class="callout blue">
+        <b>阅读口径：</b>本报告把“官方页面能验证的产品能力”与“公开源码树能定位的代码级增强”分开写。厂商 benchmark 标注为“厂商口径”，第三方市场测算标注为“第三方口径”，作者评分标注为“作者模型”。不把发布会 PPT 当成内核事实，也不把“兼容 RHEL/CentOS”当成“所有版本都兼容”。移动端表格可左右滑动查看全部列。
+      </div>
+    </section>
+
+    <section class="section" id="market">
+      <div class="section-head">
+        <span class="sec-num">01</span>
+        <h2>市场与需求：服务器 OS 到底在卖什么</h2>
+        <p>先拆市场边界，再拆需求。否则“国产 OS 替代”会变成一个无法验收的口号。</p>
+      </div>
+
+      <h3 id="m1">1.1 四层市场：HostOS、GuestOS、节点 OS、行业云 OS</h3>
+      <p class="lead">“服务器 OS”是一个被过度合并的词。公有云里至少同时跑着四种 OS，它们的买家、形态、KPI 和付费方式完全不同。</p>
+
+      <div class="stack">
+        <div class="layer l1"><div class="lname">HostOS</div><div class="ldesc"><b>云厂商内部。</b>跑在物理机上，管理 VM 生命周期、虚拟交换、存储、设备直通、热迁移、DPU。不外卖，成本计入云资源。KPI：密度、稳定、热迁移、硬件使能、故障隔离。</div></div>
+        <div class="layer l2"><div class="lname">GuestOS</div><div class="ldesc"><b>云租户。</b>ECS/VM 镜像，强调启动速度、兼容性、驱动、cloud-init、许可证、支持。KPI：开机时间、兼容、价格、漏洞响应。</div></div>
+        <div class="layer l3"><div class="lname">节点 OS</div><div class="ldesc"><b>容器/K8s 节点。</b>不可变、最小化、安全容器、镜像加速、自动升级。KPI：节点启动、容器密度、隔离、升级不中断。</div></div>
+        <div class="layer l4"><div class="lname">行业云 OS</div><div class="ldesc"><b>私有云/信创。</b>合规、多架构、ISV 认证、长期支持、项目交付。KPI：目录/测评、案例、服务、生态。</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层</th><th>谁买</th><th>形态</th><th>核心 KPI</th><th>典型产品</th><th>怎么收费</th></tr></thead>
+          <tbody>
+            <tr><td><b>HostOS</b></td><td>云厂商自己</td><td>物理机上的宿主系统</td><td>密度、热迁移、RAS、DPU、硬件使能</td><td>华为擎天 HostOS、阿里云 HostOS、腾讯云 HostOS（均不单独售卖）</td><td>计入云资源成本，不单独计价</td></tr>
+            <tr><td><b>GuestOS</b></td><td>云租户</td><td>ECS/VM 镜像</td><td>启动、兼容、驱动、价格、支持</td><td>Alibaba Cloud Linux、Huawei Cloud EulerOS、TencentOS Server、Amazon Linux</td><td>免费镜像；Pro/商业版按小时/月收费</td></tr>
+            <tr><td><b>节点 OS</b></td><td>平台/容器团队</td><td>K8s 节点、容器宿主</td><td>密度、隔离、镜像、升级</td><td>OpenCloudOS、Bottlerocket、Flatcar、Azure Linux</td><td>免费/订阅/云服务</td></tr>
+            <tr><td><b>行业云 OS</b></td><td>企业/政府</td><td>私有云、信创云、边缘云</td><td>合规、认证、服务、多架构</td><td>麒麟、统信、openEuler OSV、Anolis 商业版</td><td>订阅 + 项目 + 支持</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">说明：HostOS 是“云厂商的操作系统”，GuestOS 是“云上的操作系统”。很多争论把二者混为一谈，导致用“平替版能装”去证明“HostOS 能用”。</p>
+
+      <div class="callout">
+        <b>关键区分：</b>GuestOS 的失败模式是“这台 VM 起不来/不兼容”；HostOS 的失败模式是“整台物理机上的几十台 VM 一起抖动/热迁移失败/DPU 掉链子”。后者的爆炸半径大一个数量级，所以 HostOS 对内核、驱动、固件、RAS 的要求远高于 GuestOS。
+      </div>
+
+      <h3 id="m2">1.2 市场空间：167.6 亿美元与“35% 的悖论”</h3>
+      <p>第三方测算（Growth Market Reports，2025）给出的全球服务器 OS 口径：2025 年 <b>167.6 亿美元</b>，2034 年 <b>292.9 亿美元</b>，CAGR <b>6.4%</b>；2025 年 Windows Server 约 <b>52%</b> 价值份额，Linux 约 <b>35%</b>，Unix/其他约 13%；Linux 价值份额预计 2034 年升至 <b>51.3%</b>。区域上北美约 43%，亚太是增速最快的区域（约 8.1% CAGR）。</p>
+
+      <div class="grid2">
+        <div class="chart-card">
+          <div class="chart-title"><h3>全球服务器 OS 软件收入</h3><span>十亿美元</span></div>
+          <p class="chart-sub">2025 → 2034，CAGR 6.4%；口径为软件/订阅/支持，不含云资源。</p>
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">2025</div><div class="bar-track"><div class="bar-fill" style="width:57%">16.76</div></div><div class="bar-value">$16.76B</div></div>
+            <div class="bar-row"><div class="bar-label">2034</div><div class="bar-track"><div class="bar-fill blue" style="width:100%">29.29</div></div><div class="bar-value">$29.29B</div></div>
+          </div>
+          <div class="legend"><span><i class="dot teal"></i>2025</span><span><i class="dot blue"></i>2034</span></div>
+          <p class="tip">来源：Growth Market Reports（2025），转引自本系列第二篇；四舍五入到小数点后两位。</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><h3>Linux 的价值份额</h3><span>按收入，非装机量</span></div>
+          <p class="chart-sub">Linux 跑在绝大多数服务器上，但收入份额长期低于装机份额。</p>
+          <div class="donut-wrap">
+            <div class="donut" style="--p:35"><div class="donut-label"><b>35%</b><small>2025 Linux</small></div></div>
+            <div class="donut-legend">
+              <div><span class="sw" style="background:#14b8a6"></span>Linux <b>35%</b>（约 $5.87B）</div>
+              <div><span class="sw" style="background:#cbd5e1"></span>Windows Server <b>52%</b></div>
+              <div><span class="sw" style="background:#e2e8f0"></span>Unix / 其他 <b>13%</b></div>
+              <div class="muted">2034 年 Linux 预计升至 <b>51.3%</b>，首次过半。</div>
+            </div>
+          </div>
+          <p class="tip">“35% 悖论”：Linux 赢了工作负载，却没有按工作负载比例赢到收入；收入集中在订阅、支持、认证、合规、云计量与 OEM。</p>
+        </div>
+      </div>
+
+      <h4>中国市场：存量替代 + 增量 AI，价格战与信创并存</h4>
+      <p>中国服务器 OS 市场没有全球那么“订阅化”。它由三股力量叠加：<b>CentOS 7/8 存量替代</b>、<b>信创/国产化</b>、<b>AI 算力建设</b>。公开口径差异很大：有的只算 OS 订阅/支持，有的把云资源、项目集成、信创整机一起算进去。因此本报告不把“中国市场规模”作为一个精确数字使用，而是给出量级与结构。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>口径</th><th>2025 量级</th><th>说明</th><th>可信度</th></tr></thead>
+          <tbody>
+            <tr><td>全球服务器 OS 软件收入</td><td class="num">167.6 亿美元</td><td>第三方测算，含订阅/支持/软件</td><td><span class="verdict warn">中</span></td></tr>
+            <tr><td>中国服务器 OS 市场</td><td class="num">约 60–80 亿元</td><td>作者估算，非官方口径；IDC/赛迪等口径混用，含订阅/支持/项目，差异来自边界</td><td><span class="verdict warn">中低</span></td></tr>
+            <tr><td>openEuler 中国新增装机份额</td><td class="num">约 50%</td><td>厂商引用 IDC 口径；2023 年约 36.8%，2024 年升至约 50%</td><td><span class="verdict warn">待复核</span></td></tr>
+            <tr><td>CentOS 存量替换需求</td><td class="num">数百万台</td><td>作者估算；CentOS 7 EOL 2024-06-30；金融/运营商/政企存量最大</td><td><span class="verdict pass">高</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">建议企业在内部立项时，用自己的“台数 × 单台年费/支持费 × 迁移工时”建 TCO 模型，不要直接引用行业总盘。行业总盘只用于判断趋势和预算量级。</p>
+
+      <div class="callout amber">
+        <b>“35% 悖论”对服务器 OS 的启示：</b>不要指望“卖内核拷贝”赚钱。服务器 OS 的收费点只有四个：<b>订阅/支持</b>（RHEL）、<b>合规/认证</b>（等保、信创、FIPS）、<b>云资源/性能</b>（ACL/HCE/TOS 免费，云资源收费）、<b>项目/服务</b>（OSV、集成商）。服务器 OS 若找不到这四个收费点之一，最终只能沦为成本中心。
+      </div>
+
+      <h3 id="m3">1.3 需求地图：10 层需求，一张表看清“必须”与“想要”</h3>
+      <p>下面这张表是后文评分与厂商对比的“尺子”。每一层都给出：具体需求、谁最在意、不满足的后果。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层</th><th>具体需求</th><th>谁最在意</th><th>不满足的后果</th><th>优先级</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 生存</b></td><td>安装/启动、包管理、基础命令、稳定运行、文档</td><td>所有人</td><td>根本不能用</td><td><span class="tag rose">Must</span></td></tr>
+            <tr><td><b>2 生命周期</b></td><td>10 年+ 支持、EOL 政策、CVE 回填、版本升级路径</td><td>CIO/CISO/架构师</td><td>五年后被迫二次迁移；审计不合规</td><td><span class="tag rose">Must</span></td></tr>
+            <tr><td><b>3 兼容</b></td><td>CentOS/RHEL ABI、ISV 认证、数据库/中间件、驱动</td><td>企业架构/应用团队</td><td>迁移改造不可控；核心应用不支持</td><td><span class="tag rose">Must</span></td></tr>
+            <tr><td><b>4 性能/密度</b></td><td>启动速度、网络 PPS、存储 IOPS、调度、NUMA、内存带宽</td><td>云厂商/互联网/金融</td><td>单机密度下降；SLA 成本上升</td><td><span class="tag amber">Should</span></td></tr>
+            <tr><td><b>5 稳定/RAS</b></td><td>kdump、crash 分析、热补丁、故障隔离、固件升级、热插拔</td><td>运营商/金融/云厂商</td><td>一次宕机损失远超 OS 授权费</td><td><span class="tag rose">Must</span></td></tr>
+            <tr><td><b>6 安全合规</b></td><td>CVE、SBOM、Secure Boot、等保、国密、机密计算、CC/FIPS</td><td>CISO/政府/金融</td><td>过不了测评；无法进入信创目录</td><td><span class="tag rose">Must</span></td></tr>
+            <tr><td><b>7 云原生</b></td><td>容器运行时、K8s、沙箱、镜像加速、eBPF、混部 QoS</td><td>平台/容器团队</td><td>节点密度低；升级抖动；隔离不足</td><td><span class="tag amber">Should</span></td></tr>
+            <tr><td><b>8 多算力</b></td><td>x86/ARM/RISC-V/LoongArch/SW64、GPU/NPU/DPU 驱动</td><td>信创/云厂商/AI 团队</td><td>新芯片上不了；供应链单一</td><td><span class="tag amber">Should</span></td></tr>
+            <tr><td><b>9 AI</b></td><td>CUDA/CANN、PyTorch、KV Cache、模型加载、NPU 切分、Agent 沙箱</td><td>AI 平台/推理团队</td><td>GPU/NPU 利用率低；推理成本高</td><td><span class="tag violet">Diff</span></td></tr>
+            <tr><td><b>10 成本/服务</b></td><td>License、密度、功耗、迁移工时、24×7、SLA、赔偿、培训</td><td>采购/CFO/运维</td><td>TCO 失控；出事没人负责</td><td><span class="tag amber">Should</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid3">
+        <div class="card tight">
+          <span class="tag rose">Must</span>
+          <h4>没有就出局</h4>
+          <p class="small">生命周期、CVE、兼容、稳定/RAS、安全合规、支持。这些是“资格线”，不是“加分项”。CentOS 7/8 在生命周期、CVE、RAS、支持上已经出局。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">Should</span>
+          <h4>决定 TCO 与体验</h4>
+          <p class="small">性能/密度、云原生、多算力、成本。它们决定“同样的业务，谁的单位成本更低”。云厂商的规模经济主要来自这一层。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag violet">Differentiator</span>
+          <h4>决定溢价与未来</h4>
+          <p class="small">AI、超节点、机密计算、场景调优。它们还不是所有企业的 Must，但会在 2027–2029 变成新的 Must。服务器 OS 的差异化应该押在这里。</p>
+        </div>
+      </div>
+
+      <h3 id="m4">1.4 谁在买：六种买家，六套决策逻辑</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>公有云厂商</h4>
+          <p class="small"><b>买的是“规模经济”。</b>HostOS 自研，GuestOS 免费，靠云资源赚钱。决策标准：单核成本、密度、热迁移、硬件使能、故障率。OS 团队通常不背收入，背的是“每万核故障时长”和“新机型上线速度”。</p>
+        </div>
+        <div class="card">
+          <h4>大型企业/金融/运营商</h4>
+          <p class="small"><b>买的是“责任”。</b>愿意为 10 年生命周期、24×7、ISV 认证、等保、赔偿条款付溢价。决策链长：架构、安全、采购、业务、审计。POC 周期 3–6 个月，迁移窗口以季度计。</p>
+        </div>
+        <div class="card">
+          <h4>中小企业/互联网</h4>
+          <p class="small"><b>买的是“省事+便宜”。</b>优先云市场镜像、免费 OS、按量付费；对 10 年生命周期不敏感，对启动速度、价格、文档敏感。CentOS/Stream/Ubuntu 仍有大量存量。</p>
+        </div>
+        <div class="card">
+          <h4>信创/政府/国企</h4>
+          <p class="small"><b>买的是“合规+目录”。</b>先看安全可靠测评、信创目录、等保、国密、案例；再看性能。OSV（麒麟、统信、麒麟信安、浪潮等）是主要交付方，云厂商社区版通常不是直接投标主体。</p>
+        </div>
+        <div class="card">
+          <h4>开发者/初创</h4>
+          <p class="small"><b>买的是“低摩擦”。</b>容器镜像、包管理、文档、社区响应。他们是未来企业采购的“种子”，但短期付费意愿低。云厂商用免费镜像 + 开发者社区做漏斗。</p>
+        </div>
+        <div class="card">
+          <h4>OSV/集成商</h4>
+          <p class="small"><b>买的是“可交付”。</b>需要社区版稳定、认证可复用、工具链完整、支持可转售。openEuler 的 OSV 网络、Anolis 的 15 家商业发行版，本质是“把社区版变成可交付产品”的分销网络。</p>
+        </div>
+      </div>
+
+      <h3 id="m5">1.5 需求优先级：Must / Should / Differentiator</h3>
+      <p>把 10 层需求压缩成三层，可以得到一个简单的选型原则：<b>先用 Must 筛掉不合格的，再用 Should 算 TCO，最后用 Differentiator 选未来。</b></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层级</th><th>需求</th><th>验收方式</th><th>典型失败案例</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag rose">Must</span></td><td>10 年生命周期、CVE 24–72h、CentOS/RHEL 兼容、热补丁、kdump、等保/国密、24×7 支持</td><td>合同/SLA、CVE 公告、兼容性报告、POC 故障注入</td><td>CentOS 7 在 2024-06-30 后无官方补丁；核心 DB 厂商不支持新 OS 版本</td></tr>
+            <tr><td><span class="tag amber">Should</span></td><td>启动速度、网络/存储性能、混部 QoS、多架构、容器密度、迁移工具</td><td>可复现 benchmark、P90/P99、3 年 TCO</td><td>扩容时 500 台实例启动 10 分钟；混部后延迟 P99 翻倍</td></tr>
+            <tr><td><span class="tag violet">Differentiator</span></td><td>AI 栈、KV Cache、NPU 切分、超节点、机密计算、场景调优</td><td>真实模型/真实流量、端到端时延与成本</td><td>“支持 GPU”但驱动/CUDA/CANN 版本不匹配；推理吞吐低于预期 30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>一个反直觉的结论：</b>在企业采购中，“性能提升 10%”通常打不过“生命周期多 5 年 + 出事有人赔”。因为性能收益归业务，宕机责任归 IT。服务器 OS 的溢价，首先来自“责任转移”，其次才是“性能”。
+      </div>
+    </section>
+    <section class="section" id="rocky">
+      <div class="section-head">
+        <span class="sec-num">02</span>
+        <h2>RHEL 平替基线：Rocky Linux / AlmaLinux 够不够用</h2>
+        <p>先把"为什么是它们"、能力边界和判决说清楚，再谈云 OS。否则"平替能不能上生产"会变成立场之争。</p>
+      </div>
+
+      <div class="callout rose">
+        <b>为什么本章不再列 CentOS 做基线？</b>CentOS Linux 7 已于 <b>2024-06-30</b> EOL、CentOS Linux 8 已于 <b>2021-12-31</b> EOL，官方不再提供安全更新、功能更新或错误修复；CentOS Stream 是 RHEL 的<b>上游/中游持续交付分支</b>（continuously delivered, midstream），不是带 10 年 ABI 承诺的稳定 LTS。红帽官方明确：第三方提供的 CentOS 支持"都是分叉"，缺乏红帽的向后移植、质量工程、强化、支持与安全分析。因此 2026 年讨论"服务器 OS 基线"，对象已不是 CentOS，而是接管其位置的 RHEL 下游重建版——<b>Rocky Linux 与 AlmaLinux</b>。本章改用它们做基线，并把 CentOS 作为迁移来源保留在必要处。CentOS 7/8 的 EOL 事实与设计遗产，见 <a href="#tr6">5.6 生命周期与迁移</a> 与附录 C。
+      </div>
+
+      <h3 id="c1">2.1 为什么是 Rocky / Alma：接管者的身份与时间线</h3>
+      <p>CentOS 停服后，两个社区承接了"RHEL 下游 1:1 二进制兼容"的位置。二者都不是新内核，而是 RHEL 源代码的下游重建，价值在<b>稳定、免费、长周期</b>——也仅止于此。</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>Rocky Linux</h4>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-date">2020-12-08</div><div class="tl-body"><b>起因。</b>CentOS 创始人 Gregory Kurtzer 在红帽宣布 CentOS Linux 转 Stream 后，发起新项目，名称致敬早期共同创始人 Rocky McGaugh。</div></div>
+            <div class="tl-item"><div class="tl-date">2021-06-21</div><div class="tl-body"><b>Rocky Linux 8.4 "Green Obsidian" 稳定版发布。</b></div></div>
+            <div class="tl-item"><div class="tl-date">2022-07-14</div><div class="tl-body"><b>Rocky Linux 9 发布。</b>安全支持到 2032-05-31。</div></div>
+            <div class="tl-item"><div class="tl-date">2025-06-11</div><div class="tl-body"><b>Rocky Linux 10 发布。</b>最新 10.3（2026-11-16）；安全支持到 2035-05-31。</div></div>
+          </div>
+          <p class="small">治理：Rocky Enterprise Software Foundation（RESF）。来源：Rocky Linux 官方 About 页与 endoflife.date（2026-11-17 更新）。</p>
+        </div>
+        <div class="card">
+          <h4>AlmaLinux</h4>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-date">2021-03-30</div><div class="tl-body"><b>AlmaLinux 8 发布。</b>由 CloudLinux 发起，后交由非营利 AlmaLinux OS Foundation 治理。</div></div>
+            <div class="tl-item"><div class="tl-date">2022-05-26</div><div class="tl-body"><b>AlmaLinux 9 发布。</b>安全支持到 2032-05-31。</div></div>
+            <div class="tl-item"><div class="tl-date">2025-05-27</div><div class="tl-body"><b>AlmaLinux 10 发布。</b>最新 10.3（2026-11-16）；安全支持到 2035-05-31。</div></div>
+            <div class="tl-item"><div class="tl-date">持续</div><div class="tl-body"><b>目标是 RHEL 发布后 1 个工作日内跟进更新</b>；在 RHEL 收紧源代码政策后，增加了硬件支持与架构等差异化。</div></div>
+          </div>
+          <p class="small">治理：社区选举董事会 + 工程指导委员会，永久免费。来源：endoflife.date（2026-11-17 更新）。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>产品</th><th>定位</th><th>发布</th><th>安全支持 EOL</th><th>适合</th><th>不适合</th></tr></thead>
+          <tbody>
+            <tr><td><b>Rocky Linux 8</b></td><td>RHEL 8 下游重建</td><td>2021-05-01</td><td class="nowrap"><b>2029-05-31</b></td><td>遗留 x86 业务、CentOS 8 原地迁移</td><td>新业务、AI/新硬件、长周期核心</td></tr>
+            <tr><td><b>Rocky Linux 9</b></td><td>RHEL 9 下游重建</td><td>2022-07-14</td><td class="nowrap">2032-05-31</td><td>通用 Linux 服务器、过渡基线</td><td>需要厂商 SLA/认证/赔偿的核心业务</td></tr>
+            <tr><td><b>Rocky Linux 10</b></td><td>RHEL 10 下游重建</td><td>2025-06-11</td><td class="nowrap">2035-05-31</td><td>新部署的通用基线、开发测试</td><td>AI/云深度优化、信创合规</td></tr>
+            <tr><td><b>AlmaLinux 8/9/10</b></td><td>RHEL 下游重建</td><td>2021 / 2022 / 2025</td><td class="nowrap">2029 / 2032 / 2035-05-31</td><td>同 Rocky，二选一即可</td><td>同 Rocky</td></tr>
+            <tr><td><b>CentOS Stream 9/10</b></td><td>RHEL 上游/中游</td><td>2021-09 / 2024-12</td><td class="nowrap">2027-05 / 2030-05</td><td>开发、CI、上游验证</td><td>核心生产、需 ABI 稳定 5 年+</td></tr>
+            <tr><td><b>RHEL 9/10</b></td><td>商业订阅</td><td>2022-05 / 2025-05</td><td class="nowrap">2032-05 / 2035-05（ELS 至 2039）</td><td>核心业务、ISV 认证、SLA</td><td>预算极低、无订阅意愿</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">数据：endoflife.date（2026-11-17 拉取）与 Rocky Linux 官方页面。Rocky/Alma 的 8/9/10 生命周期与对应 RHEL 主版本对齐。</p>
+
+      <div class="callout amber">
+        <b>与 RHEL 的三个关键差异（必须知道）：</b>① Rocky/Alma <b>不保留旧 point release</b>——新次版一发布，旧版立即 EOL，必须升级才能继续拿安全更新；RHEL 可通过 EUS 长期停在某个次版。② <b>不内置内核热补丁</b>（live kernel patching），需要 TuxCare 等第三方付费服务。③ <b>不提供 ELS 延长生命周期</b>，支持周期短于 RHEL 的 ELS。这三点决定了它们是"稳定基线"，但还不是"长期责任承诺"。来源：endoflife.date 的 Rocky/Alma 页面。
+      </div>
+
+      <h3 id="c2">2.2 20 项能力评分：平替补上了"稳定"，没补上"责任"和"云"</h3>
+      <p>下面用 20 项能力做对比。评分是 <b>0–5 的作者模型</b>，按"云上生产场景"加权；换到"开发测试"或"信创私有云"，排序会变。分数不是厂商评测，只用于暴露结构性差距。</p>
+
+      <div class="table-wrap compact">
+        <table class="heat">
+          <thead>
+            <tr><th style="text-align:left">能力（权重）</th><th>Rocky / Alma 8</th><th>Rocky / Alma 9</th><th>Rocky / Alma 10</th><th>Stream 9/10</th><th>RHEL 9/10</th><th>国产云 OS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowh">生命周期（8）</td><td class="h3">3</td><td class="h4">4</td><td class="h5">5</td><td class="h3">3</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">ABI / 兼容（8）</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h3">3</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">CVE / 安全更新（8）</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h3">3</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">内核热补丁（5）</td><td class="h1">1</td><td class="h1">1</td><td class="h1">1</td><td class="h1">1</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">新硬件使能（6）</td><td class="h2">2</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">云集成 / 镜像（6）</td><td class="h3">3</td><td class="h3">3</td><td class="h3">3</td><td class="h3">3</td><td class="h4">4</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">性能 / 密度（6）</td><td class="h3">3</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">RAS / 可运维（5）</td><td class="h2">2</td><td class="h2">2</td><td class="h3">3</td><td class="h3">3</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">安全合规（6）</td><td class="h2">2</td><td class="h2">2</td><td class="h3">3</td><td class="h3">3</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">多架构（5）</td><td class="h2">2</td><td class="h3">3</td><td class="h3">3</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">AI 栈（5）</td><td class="h1">1</td><td class="h1">1</td><td class="h2">2</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">云原生（5）</td><td class="h3">3</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">支持 / SLA（6）</td><td class="h2">2</td><td class="h2">2</td><td class="h2">2</td><td class="h1">1</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">认证生态（5）</td><td class="h2">2</td><td class="h2">2</td><td class="h2">2</td><td class="h1">1</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">迁移工具（4）</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h2">2</td><td class="h4">4</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">成本（4）</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h1">1</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">供应链 / SBOM（3）</td><td class="h2">2</td><td class="h2">2</td><td class="h3">3</td><td class="h2">2</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">可观测（3）</td><td class="h2">2</td><td class="h2">2</td><td class="h3">3</td><td class="h3">3</td><td class="h4">4</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">社区活跃（2）</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h3">3</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">文档 / 人才（2）</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td><td class="h5">5</td><td class="h4">4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">国产云 OS 取 HCE / ACL / TencentOS 的"云上场景"平均画像；它在私有云/信创/中立性上并非满分。评分依据：官方生命周期、公开源码、产品文档与可复现 benchmark；详见附录 A。</p>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="chart-card">
+          <div class="chart-title"><h3>云上生产场景综合分</h3><span>作者模型，0–100</span></div>
+          <p class="chart-sub">按上表权重加权；仅用于比较结构性差距，不作为采购评分。</p>
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">Rocky/Alma 8</div><div class="bar-track"><div class="bar-fill amber" style="width:52%">52</div></div><div class="bar-value">52</div></div>
+            <div class="bar-row"><div class="bar-label">Rocky/Alma 9</div><div class="bar-track"><div class="bar-fill amber" style="width:61%">61</div></div><div class="bar-value">61</div></div>
+            <div class="bar-row"><div class="bar-label">Rocky/Alma 10</div><div class="bar-track"><div class="bar-fill amber" style="width:69%">69</div></div><div class="bar-value">69</div></div>
+            <div class="bar-row"><div class="bar-label">Stream 9/10</div><div class="bar-track"><div class="bar-fill amber" style="width:59%">59</div></div><div class="bar-value">59</div></div>
+            <div class="bar-row"><div class="bar-label">RHEL 9/10</div><div class="bar-track"><div class="bar-fill" style="width:92%">92</div></div><div class="bar-value">92</div></div>
+            <div class="bar-row"><div class="bar-label">国产云 OS</div><div class="bar-track"><div class="bar-fill blue" style="width:95%">95</div></div><div class="bar-value">95</div></div>
+          </div>
+          <div class="legend"><span><i class="dot amber"></i>稳定基线，非长期责任</span><span><i class="dot teal"></i>生产可用（商业订阅）</span><span><i class="dot blue"></i>国产云 OS（云上画像）</span></div>
+        </div>
+        <div class="card">
+          <h4>怎么读这张图</h4>
+          <ul class="list-clean small">
+            <li><b>Rocky/Alma 补上了 CentOS 最大的短板：生命周期。</b>8/9/10 分别到 2029/2032/2035，可以放心做 5–10 年规划。</li>
+            <li><b>但它们没补上"责任"。</b>热补丁、SLA、赔偿、认证生态，仍是 1–2 分；Old point release 不保留，升级压力仍在。</li>
+            <li><b>RHEL 的 92 分，贵在"确定性"。</b>10 年生命周期 + EUS + ELS、认证、SLA、热补丁、跨版本回填，都是钱买来的。</li>
+            <li><b>国产云 OS 的 95 分，是"云上场景"的 95 分。</b>换到私有云/信创/全球合规，分数会下降；在 AI/密度/启动速度上可能超过 RHEL。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="c3">2.3 Rocky / Alma 做对了什么：别把优点一起扔掉</h3>
+      <div class="grid3">
+        <div class="card tight"><h4>免费 + RHEL 兼容</h4><p class="small">二进制级兼容让企业"零改造"迁移，应用、脚本、RPM、文档都能复用。这是接管 CentOS 的核心价值。</p></div>
+        <div class="card tight"><h4>稳定 + 可预期</h4><p class="small">跟随 RHEL 主版本生命周期，8/9/10 到 2029/2032/2035。包版本保守，适合"装上去就不动"的传统业务。</p></div>
+        <div class="card tight"><h4>生态 + 人才</h4><p class="small">yum/dnf、SELinux、firewalld、crypto-policies、LDAP/Kerberos 与 RHEL 一致；运维习惯与文档可以直接复用。</p></div>
+        <div class="card tight"><h4>云镜像普及</h4><p class="small">AWS、Azure、GCP、阿里云、华为云、腾讯云等主流云平台提供官方镜像；cloud-init/virtio 开箱即用。</p></div>
+        <div class="card tight"><h4>社区治理透明</h4><p class="small">RESF 与非营利 AlmaLinux OS Foundation 治理，构建、签名、仓库公开，企业可审计、可自建。</p></div>
+        <div class="card tight"><h4>迁移工具成熟</h4><p class="small">migrate2rocky、almalinux-deploy 支持 CentOS 7/8 原地迁移；ELevate 支持跨大版本升级到 9/10。</p></div>
+      </div>
+
+      <h3 id="c4">2.4 十二个缺口：平替解决了"稳定"，没解决"云上生产"</h3>
+      <p>下面 12 个缺口，按"对生产的影响"排序。每一条都给出"Rocky/Alma 的状态"和"国产云 OS 的做法"，方便对照。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>缺口</th><th>Rocky / Alma 的状态</th><th>国产云 OS 的做法</th><th>影响</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>生命周期</b></td><td>8/9/10 到 2029/2032/2035-05；但旧 point release 一出新即 EOL，无 ELS</td><td>10–13 年（ACL 10/Pro 13、TOS 10+3、OC9 到 2033、HCE 10 年）</td><td><span class="verdict warn">中高</span></td></tr>
+            <tr><td>2</td><td><b>CVE 响应 / 热补丁</b></td><td>跟随 RHEL 更新（Alma 目标 1 工作日内）；不内置热补丁，需 TuxCare 等第三方付费</td><td>24–72h 高危响应；内核热补丁（Livepatch/Hotpatch）不重启修复</td><td><span class="verdict fail">致命</span></td></tr>
+            <tr><td>3</td><td><b>新硬件使能</b></td><td>跟随 RHEL 内核（8:4.18 / 9:5.14 / 10:6.x），无 GPU/NPU/DPU 深度适配</td><td>6.6 LTS 基线；与芯片/整机厂商联合使能；多架构 BSP</td><td><span class="verdict fail">高</span></td></tr>
+            <tr><td>4</td><td><b>云集成 / 启动</b></td><td>cloud-init/virtio 通用可用，主流云有镜像；无启动/元数据/网络预配置优化</td><td>qboot/AliyunInit、最小镜像、P90 启动优化、元数据/网络预配置</td><td><span class="verdict warn">中高</span></td></tr>
+            <tr><td>5</td><td><b>RAS / 可运维</b></td><td>kdump/crash 可用，无厂商级故障管理、固件升级、热插拔验证</td><td>sysSentry、SysOM、kdump 增强、固件/驱动生命周期、故障注入</td><td><span class="verdict warn">中高</span></td></tr>
+            <tr><td>6</td><td><b>安全合规</b></td><td>可配等保/国密/Secure Boot，但无测评证书、无 SBOM、无厂商背书</td><td>等保 2.0 三级镜像、国密、CC EAL4+、机密计算、SBOM/签名</td><td><span class="verdict fail">高</span></td></tr>
+            <tr><td>7</td><td><b>多架构</b></td><td>x86_64/aarch64 为主；无 RISC-V/LoongArch/SW64 统一构建</td><td>x86/ARM/RISC-V/LoongArch/SW64 统一构建；国产芯片首发支持</td><td><span class="verdict fail">高</span></td></tr>
+            <tr><td>8</td><td><b>AI 栈</b></td><td>无 GPU/NPU 驱动认证、无 CUDA/CANN 验证、无 AI 容器镜像</td><td>GPU/NPU 开箱即用；CUDA/CANN/PyTorch 容器；KV Cache/模型加载优化</td><td><span class="verdict fail">高</span></td></tr>
+            <tr><td>9</td><td><b>认证 / ISV</b></td><td>RHEL 认证不自动转移；无自有 ISV 认证体系</td><td>数千款 ISV/DB/中间件认证；OSV/整机/云市场联动</td><td><span class="verdict fail">高</span></td></tr>
+            <tr><td>10</td><td><b>支持 / 赔偿</b></td><td>社区 + 第三方商业支持（CIQ/TuxCare/CloudLinux），无原厂 24×7 SLA/赔偿</td><td>24×7、SLA、专属服务、迁移支持、部分厂商提供赔偿条款</td><td><span class="verdict fail">致命</span></td></tr>
+            <tr><td>11</td><td><b>迁移工具</b></td><td>migrate2rocky、almalinux-deploy、ELevate 较成熟（优于 CentOS）</td><td>centos2anolis、migrate2tencentos、跨版本升级、回滚方案</td><td><span class="verdict pass">低</span></td></tr>
+            <tr><td>12</td><td><b>供应链 / 可观测</b></td><td>无厂商级 SBOM/签名保证；可观测工具需自建</td><td>SBOM、签名、CVE 公告、eBPF/telemetry、运维平台</td><td><span class="verdict warn">中</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="c5">2.5 判决：HostOS 不合格，GuestOS 可作过渡</h3>
+
+      <div class="grid2">
+        <div class="card" style="border-color:#fecdd3;background:linear-gradient(180deg,#fff,#fff8f9)">
+          <span class="verdict fail">HostOS 判决：不合格</span>
+          <h4 style="margin-top:8px">Rocky / Alma 不能直接做云厂商 HostOS</h4>
+          <p class="small">HostOS 要管几十台 VM 的生死：热迁移、SR-IOV、DPU、内存 QoS、vhost、VFIO、RAS、固件、热插拔、多租户隔离。平替版没有热补丁、没有厂商 RAS、没有 DPU/新 GPU 使能、没有热迁移规模化验证，任何一项都可能在规模化时变成"整机级故障"。</p>
+          <ul class="checklist cross small">
+            <li>没有内核热补丁（需第三方付费）</li>
+            <li>没有云厂商级热补丁与故障管理</li>
+            <li>没有 DPU/智能网卡/新 GPU 的使能</li>
+            <li>没有热迁移/内存 QoS 的规模化验证</li>
+            <li>没有 HostOS 级别的支持与赔偿</li>
+          </ul>
+          <p class="small"><b>结论：</b>HostOS 必须用云厂商自己的 OS，或至少用其商业发行版 + 深度定制。平替版只能做"内部测试环境"。</p>
+        </div>
+        <div class="card" style="border-color:#fde68a;background:linear-gradient(180deg,#fff,#fffdf7)">
+          <span class="verdict warn">GuestOS 判决：可作过渡</span>
+          <h4 style="margin-top:8px">Rocky / Alma 在 GuestOS 上"可用但别长期"</h4>
+          <p class="small">如果业务是通用 x86、无状态、短期、非合规、非 AI、可接受"出问题自己扛"，Rocky/Alma 9/10 是合理的过渡基线（比 CentOS 7/8 强在生命周期）。但一旦涉及核心 DB、交易、5 年+、等保、信创、多架构、GPU/NPU，它就从"够用"变成"技术债"。</p>
+          <ul class="checklist small">
+            <li>开发/测试/CI：推荐（优先 10）</li>
+            <li>无状态 Web/短期项目：可用，需自建补丁/监控</li>
+            <li>核心 DB/交易：不够（需 RHEL 或云 OS）</li>
+            <li>信创/多架构/AI：不够</li>
+            <li>5 年+ 生产：需评估 ELS/第三方支持</li>
+          </ul>
+          <p class="small"><b>结论：</b>平替版是合格的"稳定宿主"，不是"长期负责人"。用它争取迁移窗口，而不是终点。</p>
+        </div>
+      </div>
+
+      <h4>场景决策矩阵</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>场景</th><th>Rocky / Alma</th><th>Stream 9/10</th><th>RHEL</th><th>国产云 OS</th><th>建议</th></tr></thead>
+          <tbody>
+            <tr><td>开发 / 测试 / CI</td><td><span class="verdict pass">推荐</span></td><td><span class="verdict pass">可用</span></td><td><span class="verdict warn">贵</span></td><td><span class="verdict pass">可用</span></td><td>优先 Rocky/Alma 10 或云 OS 免费镜像；别把测试当生产。</td></tr>
+            <tr><td>无状态 Web / API</td><td><span class="verdict pass">可用</span></td><td><span class="verdict warn">可用</span></td><td><span class="verdict pass">推荐</span></td><td><span class="verdict pass">推荐</span></td><td>优先云 OS（启动快/免费）；核心入口用 RHEL/云 OS 商业版。</td></tr>
+            <tr><td>核心 DB / 交易</td><td><span class="verdict warn">谨慎</span></td><td><span class="verdict fail">不够</span></td><td><span class="verdict pass">首选</span></td><td><span class="verdict pass">可用</span></td><td>必须 10 年 + 热补丁 + ISV 认证；POC 故障注入。</td></tr>
+            <tr><td>大数据 / 容器平台</td><td><span class="verdict pass">可用</span></td><td><span class="verdict pass">可用</span></td><td><span class="verdict pass">可用</span></td><td><span class="verdict pass">推荐</span></td><td>看节点密度/混部 QoS/镜像加速；云 OS 更有优势。</td></tr>
+            <tr><td>AI 训练 / 推理</td><td><span class="verdict fail">不够</span></td><td><span class="verdict fail">不够</span></td><td><span class="verdict warn">可用</span></td><td><span class="verdict pass">推荐</span></td><td>看 GPU/NPU 驱动、CUDA/CANN、KV Cache、容器镜像。</td></tr>
+            <tr><td>信创 / 多架构</td><td><span class="verdict fail">不够</span></td><td><span class="verdict fail">不够</span></td><td><span class="verdict fail">不够</span></td><td><span class="verdict pass">推荐</span></td><td>看目录/测评/芯片适配/OSV 服务；麒麟/统信/openEuler OSV。</td></tr>
+            <tr><td>HostOS / 虚拟化底座</td><td><span class="verdict fail">不合格</span></td><td><span class="verdict fail">不合格</span></td><td><span class="verdict warn">可定制</span></td><td><span class="verdict pass">自研</span></td><td>云厂商自建 HostOS；不要用通用发行版直接上。</td></tr>
+            <tr><td>边缘 / 嵌入式</td><td><span class="verdict warn">有限</span></td><td><span class="verdict warn">有限</span></td><td><span class="verdict warn">有限</span></td><td><span class="verdict pass">推荐</span></td><td>看实时性、BSP、长期供货；openEuler Embedded/OC/Anolis。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quote">
+        <p><b>判决书：</b>Rocky/Alma 是一辆免费、可靠、配件齐全的新卡车，接过了 CentOS 的方向盘，还有 10 年质保承诺。但它没有 4S 店（原厂 SLA）、没有夜班救援（热补丁）、没有新零件（新硬件使能）。日常通勤够用；一旦要上高速（核心业务）、跑冷链（AI/合规）、进山区（信创/多架构），你就需要云 OS 或 RHEL。</p>
+      </div>
+    </section>
+    <section class="section" id="vendors">
+      <div class="section-head">
+        <span class="sec-num">03</span>
+        <h2>国产增强：华为、阿里、腾讯，分别把“云”做进了哪一层</h2>
+        <p>三家都不是“换个 Logo 的 CentOS”。它们把云厂商的规模、硬件、场景和运维经验，做进了内核、用户态、镜像、工具链和认证体系。</p>
+      </div>
+
+      <div class="callout">
+        <b>先给结论：</b>华为的增量在“<b>全栈垂直 + 多样性算力 + 超节点 + AI 全栈</b>”；阿里的增量在“<b>CentOS 兼容 + 云上规模 + 热补丁 + 多架构 + Agentic OS</b>”；腾讯的增量在“<b>10+3 生命周期 + 免费 + 游戏/社交规模验证 + OpenCloudOS 社区</b>”。三家都补齐了 CentOS 缺的“责任层”，但补法不同。
+      </div>
+
+      <!-- 3.1 HUAWEI -->
+      <h3 id="v1">3.1 华为：openEuler 社区 + HCE，把“软硬协同”做成护城河</h3>
+      <div class="vendor-head">
+        <div class="vendor-logo hw">HW</div>
+        <div><h3>Huawei Cloud EulerOS / openEuler</h3><div class="sub">基于 openEuler 构建 · 擎天平台垂直优化 · 鲲鹏/昇腾算力底座</div></div>
+        <div class="vendor-meta"><span class="tag rose">HostOS + GuestOS 协同</span><span class="tag gray">10 年支持</span><span class="tag gray">HCE 生态 12 家 OSV</span></div>
+      </div>
+
+      <p>华为是三家之中“垂直整合”最深的一家：从鲲鹏 CPU、昇腾 NPU、擎天 DPU/主板、云操作系统 HCE，到 openEuler 社区、编译器（毕昇 JDK、LLVM for openEuler）、虚拟化（StratoVirt）、容器（iSula）、调优（A-Tune）、故障管理（sysSentry），再到灵衢超节点和 AI 全栈。它卖的不是“一个 OS”，而是“<b>从芯片到云服务的整栈确定性</b>”。</p>
+
+      <div class="grid4">
+        <div class="kpi"><b>+10%</b><small>典型应用性能提升（厂商口径，同规格 ECS）</small><span class="tag teal">性能</span></div>
+        <div class="kpi"><b>+95%</b><small>Web 业务部署性能提升（厂商口径）</small><span class="tag teal">Web</span></div>
+        <div class="kpi"><b>40% / ≤5%</b><small>混部 CPU 利用率 / QoS 抖动上限（厂商口径）</small><span class="tag amber">混部</span></div>
+        <div class="kpi"><b>30MB</b><small>最小 OS 镜像；内存占用降低 85%（厂商口径）</small><span class="tag violet">轻量</span></div>
+      </div>
+
+      <h4>产品线与版本：社区版、云版、商业版三层</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层</th><th>产品</th><th>基线/版本</th><th>生命周期</th><th>定位</th></tr></thead>
+          <tbody>
+            <tr><td><b>社区</b></td><td>openEuler 24.03 LTS SP4</td><td>Linux 6.6 LTS；2026-06-30 发布</td><td>社区 LTS + SP（页面标注 Planned EOL 2027/03，商业版延保）</td><td>服务器、云、AI；社区创新与 OSV 基线</td></tr>
+            <tr><td><b>社区</b></td><td>openEuler 26.09</td><td>6.6 + 6.18 双内核；2026-09-30 发布</td><td>创新版本，Planned EOL 2027/03</td><td>AI/Agent、DevStation、新硬件验证</td></tr>
+            <tr><td><b>云</b></td><td>Huawei Cloud EulerOS（HCE）</td><td>基于 openEuler；GuestOS/HostOS 协同</td><td>按代际 10 年（厂商口径）</td><td>华为云 ECS/CCE/数据库/裸金属</td></tr>
+            <tr><td><b>商业</b></td><td>EulerOS / OSV 发行版</td><td>基于 openEuler；HCE 生态 12 家 OSV（麒麟、统信、麒麟信安、浪潮等）</td><td>5–10 年（按合同）</td><td>私有云、信创、行业云</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">openEuler 社区页面标注的 SP4 Planned EOL 可能指该 SP 的维护窗口，不等于整个 24.03 LTS 的最终生命周期；采购时要求 OSV/商业版出具“版本级”支持函。</p>
+
+      <h4>技术支柱：从内核到 AI 的“六层增强”</h4>
+      <div class="grid2">
+        <div class="card tight">
+          <span class="tag rose">1</span>
+          <h4>软硬协同：HostOS/GuestOS 一起优化</h4>
+          <p class="small">HCE 与华为云擎天平台联合优化，GuestOS 与 HostOS 协同调度；同等规格下典型应用 +10%，Web 部署 +95%。这类收益不是“换内核版本”能拿到的，需要虚拟化、网络、存储、调度、芯片一起调。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag rose">2</span>
+          <h4>多样性算力：鲲鹏/昇腾/ x86 统一</h4>
+          <p class="small">openEuler 支持 ARM、x86、RISC-V、LoongArch、PowerPC、SW-64；HCE 在鲲鹏/昇腾上做垂直优化，同时保留 x86 生态。对云厂商，这意味着“一云多芯”的 OS 底座。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag rose">3</span>
+          <h4>云原生：混部、轻量、批量弹缩</h4>
+          <p class="small">厂商口径：CPU 利用率 40%、QoS 抖动 ≤5%、3000 Pods/分钟、最小 OS 30MB、内存占用 −85%。这些指标对应的是“同样的物理机，能多卖多少容器”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag rose">4</span>
+          <h4>AI：XPU Turbo / GMem / ModelFS</h4>
+          <p class="small">openEuler 24.03 SP4 的 XPU Turbo 做单机多卡异构协同；GMem 做异构内存管理（HBM 超分/迁移）；ModelFS 做模型加载的页缓存优化；xSched 做 NPU 算力切分/抢占/时间片。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag rose">5</span>
+          <h4>超节点：灵衢（UB）与内存池化</h4>
+          <p class="small">openEuler 24.03 SP3 首个支持超节点，SP4 增强可靠性与易用性：UB 总线、内存池化、UB 设备虚拟化、快速热迁移、UBS Core 应用加速（厂商口径 30–50%）。OS 从“单机资源管理”走向“机柜级资源管理”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag rose">6</span>
+          <h4>安全：国密、等保、CC EAL4+、机密虚机</h4>
+          <p class="small">支持 SM2/3/4 等国密算法、等保 2.0、CC EAL4+ 认证能力、Secure Boot、可信启动、机密虚机；96%+ 核心模块自研（厂商口径）。对政企/金融，这些是“入场券”。</p>
+        </div>
+      </div>
+
+      <h4>openEuler 26.09 / 24.03 SP4 的“真增量”</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>能力</th><th>版本</th><th>具体做了什么</th><th>证据级别</th><th>对服务器 OS 的意义</th></tr></thead>
+          <tbody>
+            <tr><td><b>双内核</b></td><td>26.09</td><td>6.6 + 6.18；6.6 承载稳定/AI 特性，6.18 承载新硬件/新特性</td><td><span class="verdict pass">产品级</span></td><td>解决“稳定 vs 新硬件”的矛盾；但双内核也增加维护/认证复杂度</td></tr>
+            <tr><td><b>Agent KV Cache 协同</b></td><td>26.09</td><td>ram-a-kv：把 Agent 上下文映射到 KV Cache chunk，语义感知预取/驱逐、全局引用计数、LMCache-Ascend 后端</td><td><span class="verdict pass">产品级 + 文档</span></td><td>OS 开始管理“推理状态”，而不只是 CPU/内存/IO</td></tr>
+            <tr><td><b>NPU 算力切分</b></td><td>24.03 SP4</td><td>xSched：抢占、时间片、分组调度、带宽/显存控制；推理服务快恢（CRIU + NPU 驱动状态）</td><td><span class="verdict pass">产品级</span></td><td>多租户 GPU/NPU 共享的基础；决定推理成本</td></tr>
+            <tr><td><b>灵衢超节点</b></td><td>24.03 SP3/SP4</td><td>UB 总线、内存池化、UB 设备虚拟化、快速热迁移、可靠性/易用性增强</td><td><span class="verdict warn">产品级，待规模验证</span></td><td>OS 的调度域从单机扩展到机柜/集群</td></tr>
+            <tr><td><b>E2B 沙箱</b></td><td>24.03 SP4</td><td>基于 Firecracker microVM 的 Agent 沙箱，冷启动约 100ms（厂商口径）</td><td><span class="verdict pass">产品级</span></td><td>Agent 代码执行的隔离底座；比容器更强，比传统 VM 更轻</td></tr>
+            <tr><td><b>Xcall / 零拷贝</b></td><td>24.03 SP4</td><td>跨进程零拷贝、Xcall epoll、FUSE io_uring、IOInflight IO QoS</td><td><span class="verdict pass">代码级（公开树）</span></td><td>云原生/存储/网络路径的延迟与吞吐优化</td></tr>
+            <tr><td><b>64K 内核 / 多架构</b></td><td>24.03</td><td>ARM 64K 页内核、RISC-V、LoongArch、SW-64 支持</td><td><span class="verdict pass">产品级</span></td><td>ARM 服务器/国产芯片的页表/内存效率</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>展开：openEuler 的“代码级增强”清单（公开树可定位）</summary>
+        <div class="details-body">
+          <p>本系列第二篇已按文件/函数拆过一轮，这里只列与“服务器/云”最相关的模块：</p>
+          <ul class="list-clean">
+            <li><b>Xcall</b>：<code>arch/arm64/kernel/xcall.c</code> 等，把系统调用表按 mm 复制，实现进程级系统调用热替换/拦截，用于热补丁、沙箱、可观测。</li>
+            <li><b>零拷贝</b>：跨进程虚拟地址映射，兼容 PMD 大页/PTE 小页，用于节点内数据传输。</li>
+            <li><b>IOInflight</b>：IO QoS 控制器，面向混部场景限制 IO  inflight，避免“ noisy neighbor”。</li>
+            <li><b>pagecache_limit</b>：memcg 级页缓存限制，防止容器/租户把 page cache 打满。</li>
+            <li><b>64K 内核</b>：ARM64 64K 页，提升大内存/数据库场景的 TLB 效率。</li>
+            <li><b>NetKit / sched_ext</b>：新网络/调度框架的跟进与回填。</li>
+            <li><b>iSula / StratoVirt / A-Tune / secGear / NestOS</b>：容器、轻量虚拟化、AI 调优、机密计算、云底座 OS 的工具链。</li>
+          </ul>
+          <p class="tiny muted">说明：代码级增强不等于“默认开启/默认推荐”；部分特性需要特定内核配置、硬件或用户态配合。</p>
+        </div>
+      </details>
+
+      <div class="callout amber">
+        <b>华为的短板/边界：</b>强绑定鲲鹏/昇腾与华为云，x86/第三方云的“相对优势”不如阿里/腾讯明显；openEuler 社区版 SP 的维护窗口较短（页面标注 SP4 到 2027/03），企业长期支持要靠 OSV/商业版；超节点/灵衢是“体系化创新”，离开华为硬件后价值下降。选它，本质是选“华为全栈”，不是选“一个中立 OS”。
+      </div>
+
+      <!-- 3.2 ALIBABA -->
+      <h3 id="v2">3.2 阿里：Anolis + ACL，把“CentOS 兼容”做成云上规模</h3>
+      <div class="vendor-head">
+        <div class="vendor-logo ali">ALI</div>
+        <div><h3>Alibaba Cloud Linux / Anolis OS</h3><div class="sub">ANCK 自研内核 · CentOS 8 兼容 · 一云多芯 · Agentic OS</div></div>
+        <div class="vendor-meta"><span class="tag amber">10 年免费 / 13 年 Pro</span><span class="tag gray">15 家商业发行版</span><span class="tag gray">1000 万+ 装机</span></div>
+      </div>
+
+      <p>阿里是三家之中“<b>CentOS 兼容 + 云上规模</b>”做得最彻底的一家。Anolis OS 8.10 直接对标 RHEL 8/CentOS 8，提供 ANCK 与 RHCK 双内核；Anolis OS 23 则走独立演进路线，用 6.6 LTS + 自研 ANCK，面向云原生、AI、多架构。阿里云上的 Alibaba Cloud Linux（ACL）是 GuestOS 的主力镜像，免费、10 年支持，Pro 版 13 年、按实例收费。</p>
+
+      <div class="grid4">
+        <div class="kpi"><b>11s / 20s</b><small>单实例启动 / 500 台 P90 启动（qboot，厂商口径）</small><span class="tag teal">启动</span></div>
+        <div class="kpi"><b>10 / 13 年</b><small>ACL 免费 10 年；Pro 13 年（ACL 4 到 2038）</small><span class="tag amber">生命周期</span></div>
+        <div class="kpi"><b>240 元/月</b><small>ACL 4 Pro 包年包月单价；按量 0.5 元/小时</small><span class="tag violet">商业</span></div>
+        <div class="kpi"><b>1–768 vCPU</b><small>0.5–12,288 GiB 内存；含弹性裸金属</small><span class="tag blue">规模</span></div>
+      </div>
+
+      <h4>产品线与版本：三条 Anolis 线 + 三代 ACL</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>产品</th><th>基线</th><th>内核</th><th>生命周期</th><th>定位</th></tr></thead>
+          <tbody>
+            <tr><td><b>Anolis OS 23.5</b></td><td>独立演进（非 RHEL 克隆）</td><td>6.6.102-6（ANCK）</td><td>社区维护</td><td>x86/ARM/RISC-V/LoongArch；云原生/AI/新硬件</td></tr>
+            <tr><td><b>Anolis OS 8.10</b></td><td>100% 兼容 RHEL 8 / CentOS 8</td><td>ANCK 4.19/5.10 + RHCK 双内核</td><td>10 年（到 2031）</td><td>CentOS 8 平滑迁移；企业生产首选</td></tr>
+            <tr><td><b>Anolis OS 7</b></td><td>兼容 RHEL 7 / CentOS 7</td><td>ANCK 4.19</td><td>维护到 2029</td><td>存量 CentOS 7 迁移</td></tr>
+            <tr><td><b>Alibaba Cloud Linux 4</b></td><td>基于 Anolis 23；内核 6.6</td><td>6.6</td><td>2025.07–2038.06（Pro）</td><td>新一代 ECS/Agentic/容器优化</td></tr>
+            <tr><td><b>Alibaba Cloud Linux 3</b></td><td>基于 Anolis 8；兼容 CentOS 8</td><td>5.10</td><td>2021.04–2034.03（Pro）</td><td>当前主力；qboot/等保/多架构</td></tr>
+            <tr><td><b>Alibaba Cloud Linux 2</b></td><td>兼容 CentOS 7</td><td>4.19</td><td>2016.04–2026.03（延保）</td><td>存量；2026-03 后停止支持</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>技术支柱：ANCK 的“云内核” + ACL 的“云镜像”</h4>
+      <div class="grid2">
+        <div class="card tight">
+          <span class="tag amber">1</span>
+          <h4>ANCK：为云而生的内核</h4>
+          <p class="small">ANCK（Anolis Cloud Kernel）基于 Linux 6.6/5.10/4.19 长期分支，融合阿里云大规模实践：调度、内存、IO、网络、虚拟化、安全、新硬件。公开树里能定位到 per-memcg pagecache_limit、Lua-LSM、Group Balancer、64K 内核等增强。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">2</span>
+          <h4>qboot + AliyunInit：把启动做成竞争力</h4>
+          <p class="small">qboot 优化内核/驱动/用户态启动路径，AliyunInit 替代传统 cloud-init 的部分流程；单实例 11 秒、500 台 P90 20 秒。对弹性扩容，这直接决定“业务峰值时能不能快速加机器”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">3</span>
+          <h4>热补丁：不重启修内核</h4>
+          <p class="small">ACL 提供内核热补丁，覆盖高危 CVE 与部分 bugfix；对金融/电商的“不能停机”场景，这是 RHEL 之外最实用的能力之一。热补丁的覆盖范围、回滚、版本矩阵要 POC 验证。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">4</span>
+          <h4>一云多芯 + 机密计算 + 等保</h4>
+          <p class="small">Anolis 23 支持 x86/ARM/RISC-V/LoongArch；ACL 提供等保 2.0 三级镜像、国密、TDX/SEV 机密计算、可信计算。对政企/金融，这些是“上云准入”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">5</span>
+          <h4>Agentic OS：2026 的新叙事</h4>
+          <p class="small">阿里云 2026-03 发布 Agentic OS，宣称降低 Agent 运行成本 30%；2026-11 发布 SysAgent（运维/SRE 系统服务专家）。OS 从“跑应用”转向“跑 Agent”，这是三家之中叙事最激进的一家。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">6</span>
+          <h4>工具链：Plugsched / KeenTune / SysOM / Nydus</h4>
+          <p class="small">Plugsched 做调度器热升级；KeenTune 做 AI 参数寻优；SysOM 做系统运维/诊断；Nydus 做容器镜像按需加载。它们不是“内核 patch”，但决定了云上运维效率。</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>展开：ANCK 的“代码级增强”清单（公开树可定位）</summary>
+        <div class="details-body">
+          <ul class="list-clean">
+            <li><b>per-memcg pagecache_limit</b>：<code>mm/pagecache_limit.c</code>，按 memcg 限制页缓存，防止容器/租户把宿主 page cache 打满；比全局限制更适合多租户。</li>
+            <li><b>Lua-LSM</b>：<code>security/lua/</code>，用 Lua 写 LSM 策略，降低安全策略的开发/部署门槛。</li>
+            <li><b>Group Balancer</b>：多核/多 NUMA 下的负载均衡增强，减少“个别核忙死、其他核闲着”。</li>
+            <li><b>64K 内核</b>：ARM64 64K 页，面向大内存/数据库/云原生。</li>
+            <li><b>Plugsched</b>：调度器热升级，不重启切换调度策略/修复调度 bug。</li>
+            <li><b>MGLRU / DAMON / zswap / KSM</b>：内存回收、访问监控、压缩、去重，云上密度关键。</li>
+            <li><b>CXL / 多页大小 / sched_ext</b>：新硬件与新调度框架跟进。</li>
+          </ul>
+          <p class="tiny muted">说明：部分特性只在特定 ANCK 版本/硬件/配置下启用；以官方文档和实际 POC 为准。</p>
+        </div>
+      </details>
+
+      <div class="callout amber">
+        <b>阿里的短板/边界：</b>强绑定阿里云与阿里系芯片/实例；Anolis 23 走独立演进后，与 RHEL 的“100% 兼容”只适用于 8.x 线，不要把“Anolis 兼容 CentOS”套到 23；ACL 4 的生态/认证还在建设；Pro 版按实例收费，规模大时成本要算清楚；国际市场和私有云中立性弱于 openEuler。
+      </div>
+
+      <!-- 3.3 TENCENT -->
+      <h3 id="v3">3.3 腾讯：TencentOS + OpenCloudOS，把“10+3 生命周期”做成免费标配</h3>
+      <div class="vendor-head">
+        <div class="vendor-logo tx">TX</div>
+        <div><h3>TencentOS Server / OpenCloudOS</h3><div class="sub">10+3 年生命周期 · 免费 · 热补丁 · 游戏/社交规模验证 · 社区 L0–L4</div></div>
+        <div class="vendor-meta"><span class="tag blue">免费</span><span class="tag gray">OC9 到 2033</span><span class="tag gray">1000 万节点</span></div>
+      </div>
+
+      <p>腾讯是三家之中“<b>生命周期最长、收费最克制</b>”的一家。TencentOS Server 2.4/3/4 覆盖 CentOS 7/8 迁移与自研 6.6 线，提供 10+3 年支持（5 年完整 + 5 年维护 + 3 年扩展），且 OS 本身免费、支持包含在内。OpenCloudOS 社区则把“L0 上游 → L1 Stream → L2 企业版 → L3 社区稳定版 → L4 衍生版”的分层做成治理结构，OC9 支持到 2033。</p>
+
+      <div class="grid4">
+        <div class="kpi"><b>10+3 年</b><small>TOS 2.4/3/4 的生命周期；扩展期付费</small><span class="tag blue">生命周期</span></div>
+        <div class="kpi"><b>6.6.117</b><small>TOS 4 内核；OC9.6 为 6.6.119</small><span class="tag teal">内核</span></div>
+        <div class="kpi"><b>40+</b><small>GPU/NPU 型号支持；TGCC12 编译器 +10%</small><span class="tag violet">AI</span></div>
+        <div class="kpi"><b>1000 万</b><small>OpenCloudOS 下载/装机节点；600+ 适配产品</small><span class="tag amber">生态</span></div>
+      </div>
+
+      <h4>产品线与生命周期：2.4/3/4 + OC8/9/Stream</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>产品</th><th>基线/兼容</th><th>内核</th><th>生命周期</th><th>定位</th></tr></thead>
+          <tbody>
+            <tr><td><b>TencentOS Server 2.4</b></td><td>CentOS 7 / RHEL 7</td><td>5.4 LTS</td><td>2029-12-31；扩展 2032-12-31</td><td>CentOS 7 存量迁移</td></tr>
+            <tr><td><b>TencentOS Server 3</b></td><td>CentOS 8 / RHEL 8</td><td>5.4 LTS</td><td>2029-12-31；扩展 2032-12-31</td><td>CentOS 8 迁移；云上主力</td></tr>
+            <tr><td><b>TencentOS Server 4</b></td><td>OpenCloudOS 9；不依赖第三方发行版</td><td>6.6 LTS（6.6.117）</td><td>2033-04-30；扩展 2036-04-30</td><td>新一代自研；AI/云原生/多架构</td></tr>
+            <tr><td><b>OpenCloudOS 8</b></td><td>兼容 RHEL 8 / CentOS 8 用户态</td><td>4.18/5.4 线</td><td>2027-05-31；维护 2029-05-31</td><td>社区稳定版；CentOS 8 迁移</td></tr>
+            <tr><td><b>OpenCloudOS 9</b></td><td>全自研，不依赖第三方发行版</td><td>6.6 LTS</td><td>2030-04-30；维护 2033-04-30</td><td>社区 L3；云原生/AI/多架构</td></tr>
+            <tr><td><b>OpenCloudOS 9.6</b></td><td>OC9 最新更新</td><td>6.6.119</td><td>随 OC9</td><td>EEVDF/SCX/Swap Table/mTHP/AI 栈</td></tr>
+            <tr><td><b>OpenCloudOS Stream 23</b></td><td>L1 上游</td><td>6.6 线</td><td>社区滚动</td><td>上游验证/衍生版基线</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>技术支柱：内核增强 + 云原生 SLI + AI 栈</h4>
+      <div class="grid2">
+        <div class="card tight">
+          <span class="tag blue">1</span>
+          <h4>10+3：把“时间”做成产品</h4>
+          <p class="small">5 年完整支持 + 5 年维护 + 3 年扩展。对 CIO，“10 年”比“性能 +5%”更有说服力；对腾讯，OS 免费、支持 included，靠云资源/服务变现。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag blue">2</span>
+          <h4>热补丁：全版本支持</h4>
+          <p class="small">TOS 2/3/4 均支持 Livepatch/Hotpatch，通过 <code>tencentos-hotpatches</code> 包累积修复，不重启修复内核缺陷/漏洞。对游戏/社交的“不能停服”很关键。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag blue">3</span>
+          <h4>OC9.6 内核：EEVDF / SCX / Swap Table / mTHP</h4>
+          <p class="small">调度：EEVDF 完善、FAIR_SLEEPERS、SCX、SMT 抗干扰、NUMA aware spinlock；内存：Swap Table、mTHP、per-vma lock、fake NUMA、PCP；IO：NVMe 中断汇聚、uncached buffer IO、AF_XDP、XFS pread。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag blue">4</span>
+          <h4>云原生 SLI：容器抖动的内核级观测</h4>
+          <p class="small">OC 社区引入云原生 SLI 框架，用内核埋点 + 主动通知捕获容器视角的 CPU 调度延迟、内存分配延迟，解决“宿主指标正常、容器 P99 抖动”的问题。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag blue">5</span>
+          <h4>AI 栈：40+ GPU/NPU + 容器镜像</h4>
+          <p class="small">TOS 4 支持 40+ GPU/NPU 型号；OC9.6 提供 AI 软件栈（NVIDIA cuDNN/NCCL/cuSPARSELt）、AI 容器（SDK/框架/Agent）、KonaJDK 8/11/17/21。不是“最深的 AI OS”，但“够用且免费”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag blue">6</span>
+          <h4>安全/合规：Secure Boot、等保、可靠测评</h4>
+          <p class="small">TOS 支持 Secure Boot、模块签名、等保 2.0 三级镜像；2025 年首批通过中国信息安全测评中心“安全可靠测评”。OC 社区推出 EARS 漏洞动态分级，从“看分值”转向“看风险”。</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>展开：OpenCloudOS 的 L0–L4 分层，为什么值得学</summary>
+        <div class="details-body">
+          <p>OpenCloudOS 把供应链分成五层：</p>
+          <ul class="list-clean">
+            <li><b>L0 上游</b>：Linux kernel、glibc、systemd、OpenSSL 等开源项目。</li>
+            <li><b>L1 Stream</b>：OpenCloudOS Stream 23，滚动跟进上游，做集成/验证。</li>
+            <li><b>L2 企业版</b>：TencentOS Server，腾讯内部/商业化，含闭源增强与支持。</li>
+            <li><b>L3 社区稳定版</b>：OpenCloudOS 8/9，10 年生命周期，面向企业。</li>
+            <li><b>L4 衍生版</b>：OSV/行业发行版，基于 L3 做定制/认证。</li>
+          </ul>
+          <p class="small">这套分层的好处是：上游创新、企业增强、社区稳定、行业定制各归其位，不会把“滚动上游”直接卖给要 10 年 SLA 的客户。openEuler 的“创新版/LTS/OSV”、Anolis 的“23/8/7 + 商业发行版”，本质也是类似分层。</p>
+        </div>
+      </details>
+
+      <div class="callout amber">
+        <b>腾讯的短板/边界：</b>强绑定腾讯云/腾讯系业务（游戏、社交、音视频），通用企业市场的品牌/服务覆盖不如华为/阿里；OC9 全自研后，与 RHEL 的兼容性只保留在 OC8 线；AI 栈的深度（尤其 NPU/国产芯片）不如华为；国际化生态较弱。选它，通常是“成本敏感 + 生命周期长 + 腾讯云场景”。
+      </div>
+
+      <!-- 3.4 MATRIX -->
+      <h3 id="v4">3.4 横向对比：一张表看清“同与不同”</h3>
+      <p>先看 8 个维度的评分，再看 15 项事实对比。评分仍是作者模型，按“云上生产”加权；不要用它替代 POC。</p>
+
+      <div class="table-wrap compact">
+        <table class="heat">
+          <thead><tr><th style="text-align:left">维度</th><th>华为 HCE/openEuler</th><th>阿里 ACL/Anolis</th><th>腾讯 TOS/OpenCloudOS</th><th>RHEL 9/10</th></tr></thead>
+          <tbody>
+            <tr><td class="rowh">生命周期/责任</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">CentOS 兼容/迁移</td><td class="h4">4</td><td class="h5">5</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">性能/密度</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">稳定/RAS</td><td class="h5">5</td><td class="h4">4</td><td class="h4">4</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">安全/合规</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td></tr>
+            <tr><td class="rowh">云原生/运维</td><td class="h5">5</td><td class="h5">5</td><td class="h5">5</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">多算力/AI</td><td class="h5">5</td><td class="h4">4</td><td class="h4">4</td><td class="h4">4</td></tr>
+            <tr><td class="rowh">成本/生态</td><td class="h4">4</td><td class="h5">5</td><td class="h5">5</td><td class="h2">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>事实</th><th>华为</th><th>阿里</th><th>腾讯</th><th>RHEL</th></tr></thead>
+          <tbody>
+            <tr><td><b>社区/商业关系</b></td><td>openEuler 社区 + HCE（12 家 OSV）</td><td>Anolis 社区 + ACL + 15 家商业发行版</td><td>OpenCloudOS 社区 + TOS + OSV</td><td>Red Hat 单一商业主体 + 认证生态</td></tr>
+            <tr><td><b>自研内核</b></td><td>openEuler 内核（6.6/6.18）+ 大量回填</td><td>ANCK（6.6/5.10/4.19）</td><td>TencentOS/OC 内核（6.6/5.4）</td><td>RHEL 内核（下游树，大量回填）</td></tr>
+            <tr><td><b>CentOS 兼容线</b></td><td>openEuler 不是 100% RHEL 克隆；迁移需适配</td><td>Anolis 8.10 / ACL 3 100% 兼容 RHEL 8</td><td>TOS 2.4/3 兼容 CentOS 7/8；OC8 兼容 RHEL 8</td><td>RHEL 8/9/10 自身</td></tr>
+            <tr><td><b>独立演进线</b></td><td>openEuler 24.03/26.09</td><td>Anolis 23 / ACL 4</td><td>OC9 / TOS 4</td><td>RHEL 9/10</td></tr>
+            <tr><td><b>生命周期</b></td><td>HCE 10 年；社区 LTS 较短，靠 OSV 延保</td><td>ACL 免费 10 年；Pro 13 年；Anolis 8 到 2031</td><td>TOS 10+3 年；OC9 到 2033</td><td>10 年 + 4 年 ELS（RHEL 10 到 2039）</td></tr>
+            <tr><td><b>热补丁</b></td><td>支持（HCE/OSV）</td><td>支持（ACL）</td><td>支持（TOS 2/3/4）</td><td>支持（kpatch）</td></tr>
+            <tr><td><b>多架构</b></td><td>ARM/x86/RISC-V/LoongArch/PowerPC/SW-64</td><td>x86/ARM/RISC-V/LoongArch</td><td>x86/ARM/RISC-V/LoongArch</td><td>x86/ARM/Power/Z</td></tr>
+            <tr><td><b>云集成</b></td><td>擎天 HostOS/GuestOS 协同；华为云</td><td>qboot/AliyunInit；阿里云</td><td>腾讯云镜像/热补丁；腾讯云</td><td>多云通用；无云厂商深度优化</td></tr>
+            <tr><td><b>AI</b></td><td>XPU Turbo/GMem/ModelFS/xSched/灵衢</td><td>ACL AI 镜像/Agentic OS/SysAgent</td><td>40+ GPU/NPU/AI 容器/OC AI 栈</td><td>通用 GPU 支持；依赖生态</td></tr>
+            <tr><td><b>超节点</b></td><td>灵衢 UB、内存池化、UBS Core</td><td>CXL/多架构；未见同等体系</td><td>未见同等体系</td><td>无</td></tr>
+            <tr><td><b>安全合规</b></td><td>国密/等保/CC EAL4+/机密虚机</td><td>等保 2.0 三级/国密/TDX/SEV</td><td>等保 2.0 三级/Secure Boot/可靠测评</td><td>FIPS/CC/STIG/等保（按版本/认证）</td></tr>
+            <tr><td><b>治理</b></td><td>开放原子基金会 + 社区理事会</td><td>理事会 + 技术委员会 + SIG；阿里主导</td><td>社区理事会 + 腾讯主导</td><td>Red Hat 主导</td></tr>
+            <tr><td><b>收费</b></td><td>HCE 随云资源；OSV 订阅/项目</td><td>ACL 免费；Pro 240 元/月；OSV</td><td>TOS 免费（支持 included）；OSV</td><td>订阅 $383.90–$1,923.90/年</td></tr>
+            <tr><td><b>规模</b></td><td>openEuler 1000 万+ 用户、2M+ HCE 部署（厂商/社区口径）</td><td>1000 万+ 装机、406 万用户、1104 伙伴（厂商/社区口径）</td><td>1000 万节点、31 理事、500+ 伙伴（社区口径）</td><td>全球最大商业 Linux 订阅基座之一</td></tr>
+            <tr><td><b>主要短板</b></td><td>绑定鲲鹏/昇腾/华为云；社区 LTS 短</td><td>绑定阿里云；Anolis 23 不兼容 RHEL；国际/中立弱</td><td>绑定腾讯云；通用企业服务覆盖弱；AI 深度不足</td><td>贵；云上启动/密度/混部不如云 OS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>三家共同的 8 件事</h4>
+      <div class="grid4">
+        <div class="card tight"><span class="tag teal">1</span><p class="small"><b>CentOS 迁移工具</b>：centos2anolis、migrate2tencentos、OC 迁移指南。</p></div>
+        <div class="card tight"><span class="tag teal">2</span><p class="small"><b>10 年生命周期</b>：免费/商业版都把“时间”作为核心卖点。</p></div>
+        <div class="card tight"><span class="tag teal">3</span><p class="small"><b>内核热补丁</b>：不重启修复高危漏洞，成为云 OS 标配。</p></div>
+        <div class="card tight"><span class="tag teal">4</span><p class="small"><b>多架构</b>：ARM 是必选，RISC-V/LoongArch 是增量。</p></div>
+        <div class="card tight"><span class="tag teal">5</span><p class="small"><b>云原生</b>：容器、K8s、混部、镜像加速、eBPF。</p></div>
+        <div class="card tight"><span class="tag teal">6</span><p class="small"><b>AI 栈</b>：GPU/NPU 驱动、CUDA/CANN、AI 容器。</p></div>
+        <div class="card tight"><span class="tag teal">7</span><p class="small"><b>安全合规</b>：等保、国密、Secure Boot、机密计算。</p></div>
+        <div class="card tight"><span class="tag teal">8</span><p class="small"><b>生态认证</b>：ISV/DB/中间件/整机/云市场。</p></div>
+      </div>
+
+      <h4>三家的 5 个关键差异</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>差异</th><th>华为</th><th>阿里</th><th>腾讯</th></tr></thead>
+          <tbody>
+            <tr><td><b>算力底座</b></td><td>鲲鹏/昇腾 + 灵衢超节点；垂直整合最深</td><td>一云多芯；x86/ARM/RISC-V/LoongArch 最全</td><td>游戏/社交/音视频场景；x86/ARM/国产芯片</td></tr>
+            <tr><td><b>兼容策略</b></td><td>openEuler 独立演进；迁移靠工具/OSV</td><td>Anolis 8/ACL 3 100% 兼容 CentOS 8；23 独立</td><td>TOS 2.4/3 + OC8 兼容 CentOS 7/8；OC9 独立</td></tr>
+            <tr><td><b>AI 叙事</b></td><td>“AI 全栈 + 超节点”：XPU Turbo/GMem/灵衢</td><td>“Agentic OS”：Agent 运行成本 −30%</td><td>“AI 容器 + 40+ GPU/NPU”：够用、免费</td></tr>
+            <tr><td><b>治理</b></td><td>开放原子基金会 + 社区理事会；OSV 生态最大</td><td>理事会 + 技术委员会 + SIG；阿里主导</td><td>社区理事会 + 腾讯主导；L0–L4 分层清晰</td></tr>
+            <tr><td><b>商业模式</b></td><td>HCE 随云资源；OSV 订阅/项目；信创目录</td><td>ACL 免费 + Pro 240 元/月；OSV/云市场</td><td>TOS 免费（支持 included）；OSV/项目</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.5 CLAIM VS EVIDENCE -->
+      <h3 id="v5">3.5 真增量 vs 营销：六句话，怎么验证</h3>
+      <p>厂商发布会上的“自研、兼容、性能、AI”，需要翻译成可验证的证据。下面给一个“四步验证法”和六个常见 claim 的拆解。</p>
+
+      <div class="grid4">
+        <div class="card tight"><span class="tag blue">Step 1</span><h4>源码可定位</h4><p class="small">能否在公开 Gitee/GitHub 树里定位到文件/函数/commit？还是只有白皮书/PPT？</p></div>
+        <div class="card tight"><span class="tag blue">Step 2</span><h4>上游状态</h4><p class="small">补丁在上游主线？还是 out-of-tree？回填策略、维护者、生命周期？</p></div>
+        <div class="card tight"><span class="tag blue">Step 3</span><h4>Benchmark 可复现</h4><p class="small">硬件、 workload、内核配置、对比基线是否公开？能否在自己的场景复现？</p></div>
+        <div class="card tight"><span class="tag blue">Step 4</span><h4>认证/客户</h4><p class="small">有没有 ISV 认证、等保/CC 证书、同行业客户案例？能否提供 SLA/赔偿？</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>常见 claim</th><th>应该问什么</th><th>证据在哪</th><th>判断</th></tr></thead>
+          <tbody>
+            <tr><td><b>“100% 兼容 CentOS”</b></td><td>兼容的是 7、8 还是 23/9？ABI、用户态、内核模块、ISV 认证是否都兼容？</td><td>Anolis 8.10/ACL 3 对 RHEL 8；TOS 2.4/3 对 CentOS 7/8；OC8 对 RHEL 8。独立演进线不适用。</td><td><span class="verdict warn">限定版本成立</span></td></tr>
+            <tr><td><b>“10 年生命周期”</b></td><td>从哪一天到哪一天？免费还是付费？扩展期是否另收费？CVE 覆盖范围？</td><td>ACL 2/3/4 时间表；TOS 10+3；OC9 2030/2033；HCE 10 年（按代际）。</td><td><span class="verdict pass">可验证</span></td></tr>
+            <tr><td><b>“性能提升 10%/95%”</b></td><td>对比基线是什么？什么 workload？硬件/内核配置？P50 还是 P99？</td><td>厂商 benchmark 通常只给“最佳场景”；要求在自己的业务上复现。</td><td><span class="verdict warn">厂商口径</span></td></tr>
+            <tr><td><b>“自研内核”</b></td><td>是独立内核树，还是上游 + 回填？有多少 out-of-tree patch？谁维护？</td><td>ANCK/openEuler/TencentOS 内核都有公开树；看 commit、MAINTAINERS、上游合入率。</td><td><span class="verdict pass">多数可验证</span></td></tr>
+            <tr><td><b>“AI 原生”</b></td><td>除了装驱动/容器，有没有 KV Cache、模型加载、NPU 切分、Agent 沙箱、推理快恢？</td><td>openEuler 26.09 ram-a-kv；ACL Agentic OS；OC AI 栈/Agent 容器。</td><td><span class="verdict warn">深浅不一</span></td></tr>
+            <tr><td><b>“安全可靠/等保”</b></td><td>证书编号、版本、测评机构、覆盖范围？是 OS 还是云平台？</td><td>中国信息安全测评中心公告、等保测评报告、CC/FIPS 证书。</td><td><span class="verdict pass">可验证</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout rose">
+        <b>最容易被忽悠的一句话：</b>“我们兼容 CentOS。”——请追问“<b>哪个版本、哪条产品线、哪些 ABI、哪些 ISV 认证</b>”。Anolis 23、ACL 4、OC9、TOS 4 都是独立演进线，不能把 8.x 的兼容性承诺直接套上去。
+      </div>
+
+      <!-- 3.6 OTHERS -->
+      <h3 id="v6">3.6 其他玩家：自建 OS 的云，和“RHEL 兼容”阵营</h3>
+      <p>全球市场不是只有中国三家。AWS、Microsoft、Google、Oracle、SUSE、Rocky/Alma、麒麟/统信，各自代表一种路线。它们的生命周期与定位，能帮我们判断“自建 OS 的边界”。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>玩家</th><th>产品</th><th>生命周期（公开）</th><th>路线</th><th>启示</th></tr></thead>
+          <tbody>
+            <tr><td><b>AWS</b></td><td>Amazon Linux 2023</td><td>2023-03 发布；支持到 2027-06；EOL 2029-06</td><td>自家云 OS，Graviton 优化，约 6 年支持</td><td>云厂商 OS 不必 10 年；如果云服务本身承担兼容，生命周期可以更短</td></tr>
+            <tr><td><b>Microsoft</b></td><td>Azure Linux 3 / CBL-Mariner</td><td>按版本（较短）</td><td>容器宿主/AKS 节点 OS，轻量、不可变</td><td>节点 OS 可以“短生命周期 + 频繁升级”，因为平台层接管了兼容</td></tr>
+            <tr><td><b>Google</b></td><td>Container-Optimized OS</td><td>滚动/按版本</td><td>容器优化、不可变、自动升级</td><td>OS 可以是“平台的一部分”，不向租户暴露</td></tr>
+            <tr><td><b>Oracle</b></td><td>Oracle Linux 10</td><td>2035-06；扩展 2038-06</td><td>RHEL 兼容 + Ksplice 热补丁 + 免费</td><td>“兼容 RHEL + 热补丁 + 免费”可以抢 RHEL 存量</td></tr>
+            <tr><td><b>Rocky / Alma</b></td><td>Rocky Linux 10 / AlmaLinux 10</td><td>2035-05</td><td>RHEL 下游重建，社区治理</td><td>“CentOS 替代”仍有市场，但缺云厂商深度优化</td></tr>
+            <tr><td><b>SUSE</b></td><td>SLES 15 SP7 / 16</td><td>SLES 15 SP7 到 2031；扩展 2034</td><td>订阅 + SAP/关键业务 + 长期支持</td><td>垂直场景（SAP）能支撑溢价</td></tr>
+            <tr><td><b>麒麟/统信</b></td><td>银河麒麟 / 统信 UOS 服务器版</td><td>通常 10 年（按合同/版本）</td><td>信创目录 + 等保 + OSV 服务</td><td>中国市场的“合规+服务”是独立赛道，云厂商社区版难直接替代</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>一个规律：</b>越靠近“云平台内部”，OS 的生命周期可以越短（AWS 6 年、Azure Linux 3 年+、COS 滚动）；越靠近“企业核心业务”，生命周期必须越长（RHEL 10 年+4、Oracle 10+3、国产 10–13 年）。<b>生命周期不是技术指标，是商业责任的分摊方式。</b>
+      </div>
+    </section>
+    <section class="section" id="tech">
+      <div class="section-head">
+        <span class="sec-num">04</span>
+        <h2>HostOS / GuestOS 技术拆解：云厂商到底在 OS 里做了什么</h2>
+        <p>把“云厂商 OS”拆成 HostOS 与 GuestOS 两条线，才能看清哪些能力是必须自研的，哪些只是营销话术。</p>
+      </div>
+
+      <div class="stack">
+        <div class="layer l1"><div class="lname">租户应用</div><div class="ldesc">业务进程、容器、Agent、数据库、AI 推理服务</div></div>
+        <div class="layer l2"><div class="lname">GuestOS</div><div class="ldesc">ECS/VM 镜像：启动、驱动、兼容、安全、AI 栈、运维 Agent</div></div>
+        <div class="layer l3"><div class="lname">HostOS</div><div class="ldesc">物理机宿主：KVM/QEMU、vhost、VFIO、SR-IOV、内存 QoS、RAS、DPU、热迁移</div></div>
+        <div class="layer l4"><div class="lname">硬件</div><div class="ldesc">CPU、GPU/NPU、NVMe、网卡、DPU/IPU、CXL/UB、固件</div></div>
+      </div>
+
+      <h3 id="t1">4.1 HostOS 的十项能力：它不是“Linux + KVM”，而是“机队级虚拟化底座”</h3>
+      <p>HostOS 的目标不是“跑一个应用”，而是“在一台物理机上，稳定、隔离、可迁移地跑几十台 VM，并让整机队可升级、可观测、可故障隔离”。这决定了它的能力清单与 GuestOS 完全不同。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>能力</th><th>具体做什么</th><th>为什么难</th><th>CentOS 的缺口</th><th>厂商做法</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>虚拟化</b></td><td>KVM/QEMU、vhost-net/vhost-user、virtio、VFIO、SR-IOV、dirty ring、post-copy、nested</td><td>VM 退出延迟、热迁移停机时间、设备直通兼容性</td><td>通用 KVM 可用，但无云厂商规模化调优/验证</td><td>华为擎天 HostOS；阿里 ANCK 虚拟化增强；腾讯 TOS/OC 虚拟化调优</td></tr>
+            <tr><td>2</td><td><b>内存</b></td><td>NUMA、hugepages、balloon、KSM、page cache 隔离、memory QoS、CXL 内存分层</td><td>多租户争抢、page cache 污染、NUMA 亲和、内存超分</td><td>无 memcg pagecache_limit、无 memory QoS、无 CXL</td><td>ACL per-memcg pagecache_limit；openEuler GMem/CXL；OC Swap Table/mTHP</td></tr>
+            <tr><td>3</td><td><b>CPU/调度</b></td><td>cgroup、CPU pinning、cache/memory bandwidth 隔离、MPAM、SMT 抗干扰、sched_ext</td><td>“个别核忙死、其他核闲着”；SMT 邻居干扰；NUMA 跨节点</td><td>老内核调度器，无 sched_ext/EEVDF 增强</td><td>OC EEVDF/FAIR_SLEEPERS/SCX；阿里 Group Balancer；openEuler sched_ext</td></tr>
+            <tr><td>4</td><td><b>网络</b></td><td>OVS、XDP/eBPF、DPDK、RDMA、SR-IOV、DPU/IPU、smart NIC</td><td>PPS、延迟、租户隔离、overlay 卸载、DPU 协同</td><td>通用内核网络栈；无 DPU/智能网卡使能</td><td>华为擎天 DPU；阿里/腾讯云网卡/DPU 协同；XDP/AF_XDP 增强</td></tr>
+            <tr><td>5</td><td><b>存储</b></td><td>SPDK、NVMe、io_uring、Ceph、分布式块、IO QoS、NVMe 中断汇聚</td><td>IOPS/延迟、租户 IO 隔离、远程存储抖动</td><td>无 IOInflight/IO QoS；NVMe 优化少</td><td>openEuler IOInflight；OC NVMe 中断汇聚；阿里云盘/ESSD 协同</td></tr>
+            <tr><td>6</td><td><b>RAS</b></td><td>MCE、kdump/crash、livepatch、固件升级、热插拔、故障隔离、预测性维护</td><td>整机故障爆炸半径大；固件/驱动版本矩阵复杂</td><td>无厂商级 RAS/固件/故障管理</td><td>openEuler sysSentry；HCE/ACL/TOS 热补丁；云厂商故障注入</td></tr>
+            <tr><td>7</td><td><b>安全</b></td><td>Secure Boot、measured boot、TPM、attestation、机密计算 Host、LSM、多租户隔离</td><td>启动链可信、租户隔离、侧信道、机密 VM</td><td>可 DIY，但无认证/背书/机密计算 Host 支持</td><td>openEuler secGear/机密虚机；Anolis TDX/SEV；OC Secure Boot</td></tr>
+            <tr><td>8</td><td><b>运维</b></td><td>机队升级、A/B 分区、不可变、telemetry、eBPF、远程诊断、灰度</td><td>万台物理机升级不能“一台台 ssh”</td><td>无 fleet 工具；依赖手工/第三方</td><td>云厂商内部 HostOS 升级系统；OC SLI/可观测</td></tr>
+            <tr><td>9</td><td><b>生命周期</b></td><td>10 年+、ABI 稳定、硬件使能、CVE 回填、版本矩阵</td><td>新硬件 6–12 个月就换代，OS 要跟得上</td><td>7/8 已 EOL；Stream 不是 LTS</td><td>HCE 10 年；ACL 10/13 年；TOS 10+3；OC9 到 2033</td></tr>
+            <tr><td>10</td><td><b>性能验证</b></td><td>VM 退出延迟、网络 PPS、存储 IOPS、启动密度、热迁移停机</td><td>实验室数据 ≠ 规模化数据</td><td>无云厂商规模验证</td><td>云厂商内部 benchmark/混沌工程/故障注入</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout rose">
+        <b>HostOS 的失败模式：</b>不是“这台 VM 起不来”，而是“这台物理机上的 50 台 VM 一起抖动”“热迁移卡在 99%”“DPU 固件升级后全网丢包”“MCE 导致整机重启”。这些问题的爆炸半径，决定了 HostOS 必须是“云厂商自己负责”的产品，而不是“社区发行版 + 自己修”。
+      </div>
+
+      <h3 id="t2">4.2 GuestOS 的十项能力：云的第一公里</h3>
+      <p>GuestOS 是租户看到的第一层。它的竞争力不在“内核多先进”，而在“多快启动、多小镜像、多高兼容、多低许可成本、多好支持”。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>能力</th><th>具体做什么</th><th>为什么难</th><th>CentOS 的缺口</th><th>厂商做法</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>镜像/启动</b></td><td>最小镜像、qboot、内核/驱动裁剪、P90 启动、批量并发</td><td>启动链路长；驱动/服务阻塞；500 台并发</td><td>通用镜像，启动慢；无 qboot</td><td>ACL qboot 11s/500 台 P90 20s；HCE 30MB；OC 轻量镜像</td></tr>
+            <tr><td>2</td><td><b>初始化</b></td><td>cloud-init / AliyunInit、metadata、网络/密钥/用户数据</td><td>首次启动可靠性；多平台兼容</td><td>cloud-init 通用，但无云厂商深度优化</td><td>ACL AliyunInit；HCE/TOS 云镜像集成</td></tr>
+            <tr><td>3</td><td><b>兼容</b></td><td>CentOS/RHEL ABI、ISV、DB、中间件、内核模块</td><td>“兼容”是二进制/行为/认证三层</td><td>7/8 兼容好，但已 EOL；Stream 不承诺 ABI</td><td>Anolis 8.10/ACL 3 100% RHEL 8；TOS 2.4/3；OC8</td></tr>
+            <tr><td>4</td><td><b>驱动</b></td><td>virtio、NVMe、GPU/NPU 直通、SR-IOV VF、DPU</td><td>新硬件驱动上游滞后；版本矩阵</td><td>老内核缺新驱动</td><td>6.6 基线 + 厂商 BSP；40+ GPU/NPU（TOS）</td></tr>
+            <tr><td>5</td><td><b>性能</b></td><td>网络 PPS/延迟、存储 IOPS、调度、NUMA、内存</td><td>虚拟化开销；多租户争抢</td><td>通用调优，无云场景优化</td><td>ANCK/openEuler/OC 内核增强；云盘/网卡协同</td></tr>
+            <tr><td>6</td><td><b>隔离</b></td><td>cgroup、seccomp、LSM、沙箱、Agent 隔离</td><td>容器逃逸、侧信道、Agent 代码执行</td><td>通用隔离可用，但无 Agent 沙箱</td><td>openEuler E2B microVM；ACL 安全容器；OC 安全容器</td></tr>
+            <tr><td>7</td><td><b>安全合规</b></td><td>CVE、Secure Boot、等保、国密、机密 VM、SBOM</td><td>认证/测评/供应链证据</td><td>无证书/无 SBOM/无厂商背书</td><td>ACL 等保三级/国密/TDX；HCE CC EAL4+；TOS 等保/可靠测评</td></tr>
+            <tr><td>8</td><td><b>AI</b></td><td>CUDA/CANN、PyTorch、AI 容器、KV Cache、模型加载</td><td>GPU/NPU 驱动/框架/镜像版本矩阵</td><td>无 AI 栈</td><td>openEuler XPU Turbo/ModelFS；ACL AI 镜像；OC AI 栈</td></tr>
+            <tr><td>9</td><td><b>运维</b></td><td>Agent、监控、补丁、热补丁、快照、迁移</td><td>租户不想管 OS；云厂商要规模化</td><td>无厂商 Agent/热补丁</td><td>云助手/监控 Agent；ACL/TOS/HCE 热补丁</td></tr>
+            <tr><td>10</td><td><b>成本</b></td><td>License、镜像大小、启动时间、密度、支持</td><td>“免费”不等于 TCO 低</td><td>免费，但 EOL 后迁移/补丁成本高</td><td>ACL 免费/Pro 240 元/月；TOS 免费；HCE 随云资源</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="chart-card">
+          <div class="chart-title"><h3>GuestOS 的“第一公里”指标</h3><span>厂商口径 / 量级</span></div>
+          <p class="chart-sub">这些指标直接决定弹性扩容、批量部署和故障恢复的体验。</p>
+          <div class="score-list">
+            <div class="score-row"><div class="score-label">单实例启动<small>ACL qboot</small></div><div class="score-track"><div class="score-fill" style="width:88%"></div></div><div class="score-val">11s</div></div>
+            <div class="score-row"><div class="score-label">500 台 P90<small>ACL qboot</small></div><div class="score-track"><div class="score-fill" style="width:80%"></div></div><div class="score-val">20s</div></div>
+            <div class="score-row"><div class="score-label">最小镜像<small>HCE</small></div><div class="score-track"><div class="score-fill blue" style="width:92%"></div></div><div class="score-val">30MB</div></div>
+            <div class="score-row"><div class="score-label">内存占用降幅<small>HCE 混部</small></div><div class="score-track"><div class="score-fill blue" style="width:85%"></div></div><div class="score-val">−85%</div></div>
+            <div class="score-row"><div class="score-label">Pods/分钟<small>HCE 混部</small></div><div class="score-track"><div class="score-fill amber" style="width:90%"></div></div><div class="score-val">3000</div></div>
+          </div>
+          <p class="tip">不同厂商/实例规格/镜像差异很大；这里只表达“云 OS 把启动/密度当产品指标”，不是横向排名。</p>
+        </div>
+        <div class="card">
+          <h4>为什么“启动速度”是服务器 OS 的核心指标</h4>
+          <p class="small">弹性扩容的本质是“在流量峰值到来前，把机器准备好”。如果单实例启动 60 秒、500 台要 10 分钟，业务就只能过度预留容量；如果 11 秒、P90 20 秒，就可以更激进地按需扩容，直接降低资源成本。</p>
+          <p class="small">启动速度还影响故障恢复：宿主机故障后，VM 重新拉起的速度，决定了 MTTR。对游戏/社交/电商，这比“内核多一个特性”更值钱。</p>
+          <p class="small"><b>CentOS 的问题不是“启动不了”，而是“没人替你优化启动链路”。</b>systemd 服务、cloud-init、驱动探测、网络等待，每一项都要自己调。</p>
+        </div>
+      </div>
+
+      <h3 id="t3">4.3 为什么云厂商必须自己做 OS：六个理由，一笔账</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>1. 规模经济：1% 的效率，可能是几万台核</h4>
+          <p class="small">假设一个云有 100 万核在跑，1% 的性能/密度提升 ≈ 1 万核。按每核每小时 0.05 美元粗略示意，一年约 438 万美元。OS 团队的成本，通常远低于这个数。<b>这就是云厂商愿意养几百人 OS 团队的原因。</b></p>
+          <p class="tiny muted">注：数字仅作量级示意，不是任何厂商的真实财务数据。</p>
+        </div>
+        <div class="card">
+          <h4>2. 硬件定制：上游等不起</h4>
+          <p class="small">云厂商的 CPU、DPU、智能网卡、GPU/NPU、NVMe、CXL/UB 往往是定制/首发。上游内核从“支持”到“稳定”要 6–12 个月，云厂商等不起。HostOS 必须在新硬件上线当天就使能。</p>
+        </div>
+        <div class="card">
+          <h4>3. 差异化：启动、混部、AI</h4>
+          <p class="small">同样卖 ECS，启动 11 秒 vs 60 秒、混部 CPU 40% vs 20%、推理吞吐 +30%，都是可感知的产品差异。OS 是“看不见的竞争力”，但会体现在价格/密度/SLA 上。</p>
+        </div>
+        <div class="card">
+          <h4>4. 供应链：CentOS EOL 与许可风险</h4>
+          <p class="small">CentOS 7/8 EOL 让云厂商必须给租户一个“可长期用的免费镜像”；RHEL 订阅按节点/年收费，规模越大越贵。自己做 OS 既降低许可成本，又避免“上游断供”风险。</p>
+        </div>
+        <div class="card">
+          <h4>5. 安全：多租户与机密计算</h4>
+          <p class="small">公有云是多租户环境，侧信道、容器逃逸、机密 VM、固件可信，都需要 HostOS/GuestOS 协同。通用发行版没有动力为某一家云做这些“最后一公里”。</p>
+        </div>
+        <div class="card">
+          <h4>6. 数据/运维：全栈遥测与故障定位</h4>
+          <p class="small">云厂商需要从硬件、HostOS、GuestOS 到应用的全栈遥测。自己做 OS 可以把 eBPF/埋点/故障注入/灰度升级做成平台能力，而不是“装一个第三方 Agent”。</p>
+        </div>
+      </div>
+
+      <h4>一笔账：RHEL 订阅 vs 自建 OS</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>方案</th><th>直接成本</th><th>隐性成本</th><th>适合</th></tr></thead>
+          <tbody>
+            <tr><td><b>RHEL 订阅</b></td><td>$383.90–$1,923.90/年/节点（公开价）</td><td>无 OS 研发；但云上启动/密度/混部不优化</td><td>核心业务、ISV 认证、需要厂商 SLA</td></tr>
+            <tr><td><b>基于 openEuler/Anolis/OC 自研</b></td><td>社区版免费；研发/认证/支持团队成本</td><td>需要 50–500 人团队；3–5 年才能成熟</td><td>有规模（10 万+ 核）、有场景、有硬件协同</td></tr>
+            <tr><td><b>从零写内核/发行版</b></td><td>极高</td><td>生态/驱动/认证/人才几乎不可能补齐</td><td>不建议；除非有特殊安全/实时/嵌入式约束</td></tr>
+            <tr><td><b>直接用 CentOS</b></td><td>0</td><td>EOL 后补丁/迁移/合规/宕机成本；无 SLA</td><td>开发/测试/短期/非核心</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>关键不是“自研 vs 不自研”，而是“在哪一层自研”。</b>云厂商不应该重写内核、glibc、systemd；应该自研的是 <b>BSP/硬件使能、虚拟化/DPU 协同、启动/镜像、内存/IO QoS、热补丁、RAS、AI 栈集成、认证/迁移工具</b>。内核主体、文件系统、网络协议栈、容器运行时、AI 框架，应该“上游优先 + 小 delta”。
+      </div>
+
+      <h3 id="t4">4.4 自建 OS 的边界：必须做、不该做、怎么做</h3>
+      <div class="grid2">
+        <div class="card" style="border-color:#bbf7d0;background:linear-gradient(180deg,#fff,#f7fef9)">
+          <span class="verdict pass">必须自研</span>
+          <h4 style="margin-top:8px">决定“云能不能卖”的能力</h4>
+          <ul class="checklist small">
+            <li>BSP/新硬件使能（CPU/GPU/NPU/DPU/NIC/NVMe）</li>
+            <li>虚拟化/热迁移/SR-IOV/VFIO/DPU 协同</li>
+            <li>启动/镜像/cloud-init/批量部署</li>
+            <li>内存 QoS/page cache 隔离/IO QoS</li>
+            <li>内核热补丁/CVE 回填/RAS/故障管理</li>
+            <li>安全合规/机密计算/SBOM/签名</li>
+            <li>AI 栈集成/KV Cache/模型加载/NPU 切分</li>
+            <li>迁移工具/认证/支持/SLA</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:#fecdd3;background:linear-gradient(180deg,#fff,#fff8f9)">
+          <span class="verdict fail">不该自研</span>
+          <h4 style="margin-top:8px">重复造轮子，只会拖垮团队</h4>
+          <ul class="checklist cross small">
+            <li>Linux 内核主体/调度器/内存管理/文件系统</li>
+            <li>glibc/gcc/binutils/systemd/OpenSSL</li>
+            <li>网络协议栈/容器运行时/K8s</li>
+            <li>AI 框架（PyTorch/TensorFlow/MindSpore）</li>
+            <li>数据库/中间件/Web 服务器</li>
+            <li>包管理器/构建系统（除非有特殊需求）</li>
+            <li>“为了差异化”而长期维护的 out-of-tree 补丁</li>
+            <li>与上游不兼容的私有 ABI/私有接口</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>上游优先（Upstream First）的五条纪律</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>纪律</th><th>做法</th><th>反例</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. 先上游，后下游</b></td><td>能进 mainline 的先进 mainline；不能进的，明确回填/维护周期</td><td>所有补丁都留在自己树里，永远不合上游</td></tr>
+            <tr><td><b>2. 小 delta</b></td><td>下游 delta 控制在可审计范围；每个 patch 有 owner/理由/测试</td><td>几万个 out-of-tree patch，没人说得清哪个还在用</td></tr>
+            <tr><td><b>3. CI 可复现</b></td><td>内核/用户态/镜像/驱动全链路 CI；每次改动可回滚</td><td>“在我机器上能编译”，发布靠手工</td></tr>
+            <tr><td><b>4. SBOM/签名</b></td><td>每个包可追溯；镜像/仓库签名；CVE 可定位</td><td>出了漏洞，不知道哪些镜像受影响</td></tr>
+            <tr><td><b>5. 认证可复用</b></td><td>ISV/硬件/等保认证与社区版/商业版映射</td><td>每个客户项目重新认证一遍</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quote">
+        <p><b>一句反共识：</b>“Patch 数量”不是护城河，<b>“可维护的 patch 数量”</b>才是。一个 500 个高质量回填、90% 上游化的内核，胜过一个 2 万个私有补丁、没人敢升级的内核。客户买的是“十年后还能升级”，不是“今天多了几个特性”。</p>
+      </div>
+    </section>
+    <section class="section" id="trends">
+      <div class="section-head">
+        <span class="sec-num">05</span>
+        <h2>趋势与方向：2027–2029，服务器 OS 会变成什么</h2>
+        <p>八条主线正在同时发生：AI 原生、超节点、云原生融合、机密计算/供应链、多架构、不可变镜像、软硬协同/DPU、可度量的责任。它们会重新定义“OS 的 API”。</p>
+      </div>
+
+      <h3 id="tr1">5.1 AI 原生：OS 管理的对象，从“进程/文件”扩展到“KV Cache/模型/NPU/Agent”</h3>
+      <p>过去 OS 的核心对象是进程、虚拟内存、文件、socket。AI 推理/Agent 时代，新的“一等公民”出现了：<b>KV Cache、模型权重、GPU/NPU 显存、Agent 上下文、工具权限</b>。谁能在 OS 层管理这些对象，谁就能决定推理的 TTFT、吞吐、成本和隔离。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>AI 原语</th><th>OS 要做什么</th><th>2026 的证据</th><th>成熟度</th><th>对服务器 OS 的机会</th></tr></thead>
+          <tbody>
+            <tr><td><b>KV Cache</b></td><td>把 KV Cache 当“可调度内存”：语义感知预取/驱逐、跨会话共享、全局引用计数、HBM/DDR/SSD 分层</td><td>openEuler 26.09 ram-a-kv：Agent 上下文 → chunk 映射、9 类事件、SQLite 持久化、LMCache-Ascend 后端</td><td><span class="verdict warn">早期</span></td><td>高：KV Cache OS 可能成为“推理时代的 page cache”</td></tr>
+            <tr><td><b>模型加载</b></td><td>模型文件的页缓存策略、按需加载、跨进程共享、I/O 效率</td><td>openEuler ModelFS：可编程页缓存；Nydus 镜像按需加载</td><td><span class="verdict warn">早期</span></td><td>高：大模型冷启动是刚需</td></tr>
+            <tr><td><b>NPU/GPU 切分</b></td><td>算力/显存分区、抢占、时间片、QoS、故障隔离</td><td>openEuler xSched：抢占/时间片/分组调度/带宽/显存控制；GPU dmem cgroup 上游 7.3</td><td><span class="verdict pass">产品级</span></td><td>高：多租户推理的成本核心</td></tr>
+            <tr><td><b>推理快恢</b></td><td>推理进程/显存状态检查点、秒级恢复</td><td>openEuler 24.03 SP4：CRIU + NPU 驱动状态，推理服务快恢</td><td><span class="verdict pass">产品级</span></td><td>中高：长尾推理的可用性</td></tr>
+            <tr><td><b>Agent 沙箱</b></td><td>代码执行隔离、工具权限、文件/网络访问控制、冷启动</td><td>openEuler E2B：Firecracker microVM，冷启动约 100ms；Anolis/ACL 安全容器</td><td><span class="verdict pass">产品级</span></td><td>高：Agent 执行层的“安全底座”</td></tr>
+            <tr><td><b>Agent 可观测</b></td><td>上下文压缩、调用链、工具审计、成本归因</td><td>openEuler 26.09：AgentCensor、SCCS 上下文压缩、SkillHub</td><td><span class="verdict warn">早期</span></td><td>中：差异化运维</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid3">
+        <div class="card tight">
+          <span class="tag violet">性能</span>
+          <h4>TTFT 与吞吐</h4>
+          <p class="small">KV Cache 命中率、模型加载速度、NPU 利用率，直接决定首 Token 延迟和每秒 Token 数。OS 的页缓存/调度/内存分层，开始影响“AI 体验”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag violet">成本</span>
+          <h4>GPU/NPU 利用率</h4>
+          <p class="small">多租户共享、算力切分、显存超分、KV Cache 复用，把“一张卡跑一个模型”变成“一张卡跑多个租户”。这是云厂商 AI 盈利的关键。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag violet">安全</span>
+          <h4>Agent 隔离</h4>
+          <p class="small">Agent 会执行代码、调用工具、访问数据。容器隔离不够，microVM/机密计算/权限模型成为 OS 的新职责。</p>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <b>冷静看：</b>“AI 原生 OS”目前大多是“AI 辅助的 OS 工具”或“AI 工作负载的 OS 优化”，还不是“OS 内核为 AI 重新设计”。openEuler 的 ram-a-kv 是少数把“推理状态”纳入 OS 资源管理的尝试，但仍在早期。2027 年前，能落地的顺序大概是：<b>驱动/容器 → NPU 切分 → 模型加载 → KV Cache → Agent 沙箱 → 语义调度</b>。
+      </div>
+
+      <h3 id="tr2">5.2 超节点：OS 的调度域，从“单机”变成“机柜/集群”</h3>
+      <p>AI 大模型的 Scale-up 需求，把“超节点”推到了台前：一台“逻辑计算机”由几十/几百个 GPU/NPU、CPU、内存、存储通过高速总线（UB/NVLink/CXL）连接。OS 不再只管一台机器，而要管“<b>一个机柜的资源池</b>”。</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>华为灵衢（UB）：最激进的体系化尝试</h4>
+          <p class="small">openEuler 24.03 SP3 首个支持超节点，SP4 增强可靠性与易用性：UB 总线、内存池化、UB 设备虚拟化、快速热迁移、UBS Core 应用加速（厂商口径 30–50%）。这不是“一个内核 patch”，而是“OS + 总线 + 硬件 + 应用”的联合设计。</p>
+          <ul class="list-clean small">
+            <li><b>内存池化</b>：把多台机器的内存做成池，按需分配给 NPU/CPU。</li>
+            <li><b>UB 设备虚拟化</b>：让 VM/容器像用本地设备一样用远端 UB 设备。</li>
+            <li><b>快速热迁移</b>：超节点内的 VM/任务迁移，停机时间更短。</li>
+            <li><b>可靠性</b>：单点故障不能拖垮整个超节点。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>CXL / 内存分层：更通用的路线</h4>
+          <p class="small">CXL 提供缓存一致性、内存扩展/池化/共享。OS 要做“热/温/冷”内存分层、页面迁移、QoS、故障隔离。上游 6.18 已有 <code>dm-pcache</code> 等 CXL/持久内存缓存能力；openEuler/Anolis/OC 都在跟进。</p>
+          <ul class="list-clean small">
+            <li><b>内存墙</b>：模型越来越大，HBM 不够，必须用 DDR/CXL/SSD 分层。</li>
+            <li><b>成本</b>：把冷数据赶到便宜内存，把热数据留在 HBM。</li>
+            <li><b>调度</b>：OS 要知道“哪个页/哪个 KV Cache 块值得留在 HBM”。</li>
+            <li><b>可靠性</b>：CXL 设备故障不能导致整机崩溃。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>Scale-out（传统云）</th><th>Scale-up（超节点）</th><th>OS 的新要求</th></tr></thead>
+          <tbody>
+            <tr><td>资源边界</td><td>单机/单 VM</td><td>机柜/集群</td><td>跨节点内存/设备池化、统一地址空间</td></tr>
+            <tr><td>调度</td><td>CPU/内存/IO</td><td>CPU + GPU/NPU + UB/CXL 带宽</td><td>拓扑感知、带宽/QoS、故障域</td></tr>
+            <tr><td>故障</td><td>单机重启/迁移</td><td>超节点降级/重构</td><td>快速隔离、热迁移、状态恢复</td></tr>
+            <tr><td>生态</td><td>通用硬件</td><td>厂商定制总线/设备</td><td>标准化（CXL/UB）与厂商适配的平衡</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>判断：</b>超节点是“云厂商 + 芯片厂商 + OS 厂商”的联合战场，不是单靠 OS 团队能做的。对服务器 OS，机会在“<b>资源池化的调度/隔离/可靠性</b>”，而不是“发明一条总线”。如果底座不支持，不要硬做；先把 CXL/内存分层、拓扑感知调度做好。
+      </div>
+
+      <h3 id="tr3">5.3 云原生融合：HostOS 隐形化，GuestOS 商品化，节点 OS 场景化</h3>
+      <p>云原生把 OS 拆成了三种角色：HostOS 藏在平台下面，GuestOS 变成“可替换的商品”，节点 OS 变成“场景化的运行时”。三者的共同趋势是：<b>OS 的 API 从 syscall 扩展到 K8s/CRI/CRD/eBPF</b>。</p>
+
+      <div class="grid3">
+        <div class="card tight">
+          <span class="tag teal">HostOS</span>
+          <h4>隐形化</h4>
+          <p class="small">租户不再感知 HostOS，只感知“ECS/容器”。HostOS 的竞争点是密度、热迁移、DPU、故障率，而不是“用户能不能 ssh 上去”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag teal">GuestOS</span>
+          <h4>商品化</h4>
+          <p class="small">免费镜像 + 按量/包年；Pro 镜像（更长生命周期/合规/支持）是少数收费点。ACL Pro 240 元/月、RHEL 订阅、SUSE 订阅，都是“商品化”的不同定价。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag teal">节点 OS</span>
+          <h4>场景化</h4>
+          <p class="small">容器节点、AI 节点、边缘节点、安全节点，各自有最小镜像、不可变、自动升级、沙箱、AI 栈。OC9.6 的云原生 SLI、HCE 的 3000 Pods/分钟、ACL 的 qboot，都是场景化指标。</p>
+        </div>
+      </div>
+
+      <h4>混部：云厂商 OS 的“成本核武器”</h4>
+      <p>混部（co-location）把在线业务和离线任务跑在同一台机器上，用 QoS 保证在线业务的 P99，同时把 CPU 利用率从 20% 拉到 40%+。它需要内核级的隔离：CPU 调度、内存回收、IO QoS、page cache 限制、NUMA 亲和、SMT 抗干扰。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>混部能力</th><th>作用</th><th>厂商证据</th><th>CentOS 缺口</th></tr></thead>
+          <tbody>
+            <tr><td><b>CPU QoS</b></td><td>在线业务优先，离线任务用空闲核</td><td>HCE 40% 利用率 / QoS ≤5%；OC EEVDF/SCX；阿里 Group Balancer</td><td>无云厂商调度增强</td></tr>
+            <tr><td><b>内存 QoS</b></td><td>防止离线任务把 page cache/内存打满</td><td>ACL per-memcg pagecache_limit；OC Swap Table/mTHP；openEuler IOInflight</td><td>无 memcg 级限制</td></tr>
+            <tr><td><b>IO QoS</b></td><td>防止离线 IO 拖垮在线存储</td><td>openEuler IOInflight；OC NVMe 中断汇聚</td><td>无 IO inflight 控制</td></tr>
+            <tr><td><b>可观测</b></td><td>看到“容器视角”的延迟，而不是宿主平均</td><td>OC 云原生 SLI；HCE/ACL 全栈遥测</td><td>无内核级 SLI</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout blue">
+        <b>一句话：</b>云原生不是“把 OS 换成容器”，而是“把 OS 的能力暴露给调度器”。谁能让 K8s/混部调度器精确控制 CPU/内存/IO/GPU，谁就能把同样的硬件卖出更多钱。
+      </div>
+
+      <h3 id="tr4">5.4 安全与供应链：从“打补丁”到“可验证的信任链”</h3>
+      <p>服务器 OS 的安全，正在从“CVE 打补丁”扩展到“<b>启动链可信 + 供应链可追溯 + 数据可用不可见</b>”。这既是合规要求，也是云厂商的差异化。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>威胁/要求</th><th>OS 能力</th><th>2026 状态</th><th>谁在做</th></tr></thead>
+          <tbody>
+            <tr><td><b>固件/启动劫持</b></td><td>Secure Boot、measured boot、TPM、attestation</td><td>主流发行版支持；云厂商做镜像签名/可信启动</td><td>HCE/ACL/TOS/OC</td></tr>
+            <tr><td><b>多租户侧信道</b></td><td>CPU 隔离、cache 分区、SMT 控制、内存加密</td><td>云厂商 HostOS 增强；通用 OS 有限</td><td>华为/阿里/腾讯 HostOS</td></tr>
+            <tr><td><b>数据使用中泄露</b></td><td>机密计算：TDX/SEV-SNP/CCA、机密 VM/容器、远程证明</td><td>openEuler 机密虚机；Anolis TDX/SEV；OC 机密计算；ACL 机密 VM</td><td>三家 + 芯片厂商</td></tr>
+            <tr><td><b>供应链投毒</b></td><td>SBOM、签名仓库、可复现构建、CVE 公告</td><td>RHEL/Ubuntu 领先；国产 OS 追赶</td><td>三家均在补</td></tr>
+            <tr><td><b>合规审计</b></td><td>等保 2.0、国密、CC EAL4+、FIPS、STIG</td><td>国产 OS 以等保/国密为主；CC/FIPS 较少</td><td>HCE/ACL/TOS</td></tr>
+            <tr><td><b>后量子</b></td><td>PQC 算法、证书/SSH/TLS 迁移</td><td>早期；上游在推进</td><td>社区/上游</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout rose">
+        <b>合规的下一站：</b>欧盟 CRA、NIS2、DORA 等法规，把“软件供应链安全”从“最佳实践”变成“法律义务”。SBOM、CVE 响应、签名、可追溯，会成为服务器 OS 的“出口许可证”。国产 OS 若只做等保、不做 SBOM/签名/可复现构建，未来出海会受阻。
+      </div>
+
+      <h3 id="tr5">5.5 多架构：从“能编译”到“板级使能 + 认证”</h3>
+      <p>中国市场的多架构需求，来自信创 + 云厂商一云多芯 + AI 芯片多样化。2026 年的状态是：<b>x86/ARM 是主力，RISC-V/LoongArch 是增量，SW64 是特定市场</b>。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>架构</th><th>2026 状态</th><th>代表平台</th><th>主要场景</th><th>OS 难点</th></tr></thead>
+          <tbody>
+            <tr><td><b>x86_64</b></td><td>成熟</td><td>Intel/AMD</td><td>通用云/企业</td><td>新 CPU/GPU/DPU 使能；性能调优</td></tr>
+            <tr><td><b>ARM64</b></td><td>成熟（服务器）</td><td>鲲鹏、飞腾、Ampere</td><td>云、政企、AI 主机</td><td>64K 页、NUMA、PCIe 拓扑、驱动生态</td></tr>
+            <tr><td><b>RISC-V</b></td><td>早期（服务器）</td><td>RVA23 平台</td><td>信创、边缘、实验</td><td>启动固件、中断控制器、PCIe、性能</td></tr>
+            <tr><td><b>LoongArch</b></td><td>可用（特定市场）</td><td>龙芯</td><td>信创、政务、行业</td><td>工具链、驱动、ISV 适配</td></tr>
+            <tr><td><b>SW64</b></td><td>特定市场</td><td>申威</td><td>高性能计算/特定行业</td><td>生态小、编译器/库适配</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>“多架构”不是“同一份代码编译通过”就结束了。真正的门槛是：<b>板级使能（BSP）、固件/启动、中断/PCIe、NUMA/性能、驱动、ISV 认证、长期维护</b>。一个架构从“能装”到“能卖”，通常要 2–3 年。</p>
+
+      <h3 id="tr6">5.6 生命周期与迁移：时间成为产品</h3>
+      <p>CentOS 7/8 EOL、VMware 订阅变化、RHEL 涨价，把“OS 迁移”变成了一个独立市场。企业要的不是“另一个发行版”，而是“<b>可评估、可迁移、可回滚、可长期支持</b>”的完整方案。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>玩家</th><th>生命周期</th><th>迁移工具/方案</th><th>适合</th></tr></thead>
+          <tbody>
+            <tr><td><b>RHEL</b></td><td>10 年 + 4 年 ELS（RHEL 10 到 2039）</td><td>Leapp 升级、卫星/订阅、ISV 认证</td><td>核心业务、全球合规</td></tr>
+            <tr><td><b>Oracle Linux</b></td><td>10 年 + 3 年（OL10 到 2038）</td><td>RHEL 兼容、Ksplice 热补丁</td><td>Oracle DB、成本敏感</td></tr>
+            <tr><td><b>Rocky / Alma</b></td><td>10 年（RHEL 兼容）</td><td> migrate2rocky / almalinux-deploy</td><td>CentOS 替代、社区</td></tr>
+            <tr><td><b>阿里 Anolis/ACL</b></td><td>10 年（ACL Pro 13 年）</td><td>centos2anolis、cloud-init/镜像</td><td>阿里云、CentOS 8 迁移</td></tr>
+            <tr><td><b>腾讯 TOS/OC</b></td><td>10+3 年；OC9 到 2033</td><td>migrate2tencentos、OC 迁移指南</td><td>腾讯云、成本敏感</td></tr>
+            <tr><td><b>华为 HCE/openEuler</b></td><td>HCE 10 年；OSV 延保</td><td>OSV 迁移服务、工具链</td><td>华为云、鲲鹏/昇腾、信创</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber">
+        <b>迁移是一个产品，不是项目：</b>企业需要“资产盘点 → 兼容性评估 → 应用改造 → POC → 灰度 → 回滚 → 认证 → 长期支持”的全链路。只给一个 ISO/镜像，不叫迁移方案。国产 OS 的真正壁垒，在于“迁移工具 + ISV 认证 + 服务网络”，而不是“内核版本”。
+      </div>
+
+      <h3 id="tr7">5.7 商业模式：OS 不赚钱，责任/云资源/认证赚钱</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>玩家</th><th>免费入口</th><th>付费点</th><th>本质</th></tr></thead>
+          <tbody>
+            <tr><td><b>Red Hat</b></td><td>Fedora/CentOS Stream（上游）</td><td>RHEL 订阅 $383.90–$1,923.90/年；支持/认证/合规</td><td>卖“确定性 + 责任”</td></tr>
+            <tr><td><b>Canonical</b></td><td>Ubuntu 个人版/云镜像</td><td>Ubuntu Pro（安全维护/合规/支持）</td><td>卖“低摩擦的合规与规模化”</td></tr>
+            <tr><td><b>阿里</b></td><td>Anolis/ACL 免费</td><td>ACL Pro 240 元/月；云资源；OSV</td><td>卖“云资源 + 长生命周期”</td></tr>
+            <tr><td><b>腾讯</b></td><td>TOS/OC 免费</td><td>云资源；扩展支持；OSV/项目</td><td>卖“云资源 + 免费 OS 获客”</td></tr>
+            <tr><td><b>华为</b></td><td>openEuler 社区版</td><td>HCE 随云资源；OSV 订阅/项目；信创</td><td>卖“全栈 + 信创 + 服务”</td></tr>
+            <tr><td><b>Oracle</b></td><td>Oracle Linux 免费</td><td>云资源；支持；Ksplice</td><td>卖“云 + 数据库 + 支持”</td></tr>
+            <tr><td><b>SUSE</b></td><td>openSUSE</td><td>SLES 订阅；SAP/关键业务</td><td>卖“垂直场景 + 长期支持”</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这张表说明：<b>OS 本身很难直接赚钱</b>。RHEL 是少数靠订阅本身规模化的例外；云厂商靠云资源；OSV 靠项目/服务；SUSE 靠 SAP 等垂直场景。服务器 OS 如果只做“免费发行版”，没有云资源/认证/服务绑定，很难持续投入。</p>
+
+      <h3 id="tr8">5.8 不可变镜像与原子升级：OS 开始"像容器一样被构建"</h3>
+      <p>配置漂移（configuration drift）长期是大规模服务器运维的隐性成本。2026 年的方向是把 OS 本身当作可版本化、可签名、可回滚的镜像来交付——<b>不可变 OS（immutable OS）从发行选项变成竞争焦点</b>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>玩家</th><th>技术路线</th><th>能力</th><th>代价 / 边界</th></tr></thead>
+          <tbody>
+            <tr><td><b>Red Hat</b></td><td>bootc / Image Mode、Sealed Images（技术预览）</td><td>OS 以容器镜像方式构建、测试、版本管理与部署；批量预下载更新、快速回滚；镜像构建时签名，仅放行受信任镜像</td><td>依赖成熟 CI/CD 流水线；深度内核定制或专有驱动的集群改造成本高</td></tr>
+            <tr><td><b>openEuler</b></td><td>KubeOS</td><td>云原生集群 OS 统一容器化管理，对接 K8s；原子化生命周期；轻量化裁剪与快速升级替换</td><td>社区能力，商业支持需 OSV 承接</td></tr>
+            <tr><td><b>容器节点 OS</b></td><td>Flatcar / Bottlerocket 类</td><td>只读根文件系统、原子升级、A/B 分区回滚</td><td>生态与 ISV 适配面窄，不适合通用企业应用</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout amber">
+        <b>判断（置信度中）：</b>不可变镜像解决的是"环境一致性"与"回滚确定性"，特别契合 AI 推理集群的规模化复制。但它改变的是<b>运维模型</b>而非内核能力——不能把"镜像化"等同于"性能提升"。国内厂商目前以 openEuler KubeOS 为主要落点，RHEL 的 Image Mode 属技术预览，2026 年仍在早期。
+      </div>
+
+      <h3 id="tr9">5.9 HostOS 的护城河向软硬协同迁移</h3>
+      <p>HostOS 的差异化越来越不来自"发行版本身"，而来自<b>自建硬件 + 定制 Hypervisor + 带外管控</b>的整体设计。这对纯软件 OS 厂商构成结构性门槛。</p>
+      <div class="grid2">
+        <div class="card">
+          <h4>阿里云神龙：虚拟化下沉到专用卡</h4>
+          <p class="small">MOC 卡把网络（VPC）与存储（EBS）虚拟化下沉到芯片，管控面带外运行，与用户数据面物理隔离；Dragonfly 超薄 Hypervisor 支持虚拟机与裸金属融合，宣称资源占用接近 0、硬件队列隔离、全组件（含芯片与 FPGA）热迁移。</p>
+          <p class="small">结论：Hypervisor 不再是"装一个 KVM"，而是与硬件联合设计。没有自有硬件的 OS 厂商，在 HostOS 层议价能力会持续下降。</p>
+        </div>
+        <div class="card">
+          <h4>对 OS 厂商的含义</h4>
+          <ul class="list-clean small">
+            <li><b>能力重心上移：</b>BSP/固件、DPU/IPU 卸载、NUMA/内存 QoS、热迁移，成为 HostOS 的核心指标。</li>
+            <li><b>护城河转移：</b>从"patch 数量"转向"每万核故障时长""新机型上线速度"。</li>
+            <li><b>合作模式：</b>纯软件厂商更现实的路径是与芯片/整机厂商联合使能，而非独立重做虚拟化栈。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="table-note">置信度中：该判断基于头部云厂商的公开架构演进归纳，样本集中于自研硬件路径；需更多厂商样本验证其普适性。</p>
+
+      <h3 id="tr10">5.10 尚未被充分满足的潜在需求</h3>
+      <p>以下五项，是本轮调研中"功能已有、但责任与度量缺位"的空白。它们不是未来功能清单，而是<b>采购与验收口径的缺口</b>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>潜在需求</th><th>当前缺口表现</th><th>判定依据</th></tr></thead>
+          <tbody>
+            <tr><td><b>CVE 修复时延可比较</b></td><td>各家只披露补丁数量与公告，缺少从披露到各分支修复的时延分布</td><td>调研中未找到可比口径（推断）</td></tr>
+            <tr><td><b>迁移失败率与回滚样本</b></td><td>公开资料以成功案例为主，"100% 兼容"缺边界量化</td><td>迁移需先做兼容性评估与灰度（官方口径）</td></tr>
+            <tr><td><b>第三方可复现基准</b></td><td>性能数字绝大多数为厂商内部测试，口径不一，不可横向比较</td><td>阿里云、腾讯云均标注自测</td></tr>
+            <tr><td><b>跨云一致运维体验</b></td><td>三家厂商镜像与工具各自绑定自家云平台，跨云迁移成本未量化</td><td>各厂商文档主要覆盖自家平台</td></tr>
+            <tr><td><b>AI 负载的 OS 级 SLA</b></td><td>"推理快恢""算力切分"已有功能，但对应可用性指标与责任条款未见</td><td>功能交付与商业条款脱节（推断）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue">
+        <b>对买方的意义：</b>把上述五项写进 POC 与合同条款，比比较"谁的 patch 更多"更有价值。谁先把"时延分布、失败率、可复现基准、跨云成本、AI SLA"产品化，谁就把竞争从功能层拉到了可交付层。
+      </div>
+      <h3 id="tr11">5.11 2027–2029 路线图：三条确定性，三个不确定性</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>技术主线</th><th>市场事件</th><th>对 OS 的要求</th></tr></thead>
+          <tbody>
+            <tr><td><b>2026–2027</b></td><td>AI 推理原语（KV Cache/模型加载/NPU 切分/Agent 沙箱）；6.6 LTS 普及；RISC-V 服务器试商用</td><td>CentOS 7/8 迁移高峰；RHEL 10 换代；VMware 替代；信创深化</td><td>10 年生命周期、热补丁、AI 栈、多架构、迁移工具</td></tr>
+            <tr><td><b>2027–2028</b></td><td>Agentic OS 标准化；超节点/内存池化（UB/CXL）；机密计算主流化；eBPF/可观测一体化</td><td>AI 推理成本战；云厂商自研芯片规模部署；OSV 整合</td><td>KV Cache/Agent 隔离、机柜级调度、机密 VM/容器、SBOM</td></tr>
+            <tr><td><b>2028–2029</b></td><td>AI 调度器（sched_ext + NPU）；内存池化/CXL 成熟；后量子迁移；自主运维</td><td>RHEL 10 中后期；国产 OS 出海；全球合规（CRA/NIS2）</td><td>跨节点资源管理、PQC、可验证供应链、全球认证</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid3">
+        <div class="card tight">
+          <span class="tag teal">确定性 1</span>
+          <h4>AI 推理会成为服务器 OS 的最大增量</h4>
+          <p class="small">训练是少数头部客户，推理是千行百业。推理的 OS 优化（KV Cache、模型加载、NPU 切分、沙箱）会像当年的“虚拟化”一样，成为云 OS 的标配。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag teal">确定性 2</span>
+          <h4>生命周期/合规/服务会继续溢价</h4>
+          <p class="small">CentOS EOL、RHEL 涨价、CRA/NIS2、信创，让“10 年责任”更值钱。价格战打不掉“出事有人赔”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag teal">确定性 3</span>
+          <h4>多架构会成为入场券</h4>
+          <p class="small">ARM 已是主力，RISC-V/LoongArch 在信创/边缘起量。不能只支持 x86。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">不确定性 1</span>
+          <h4>超节点会不会成为通用标准？</h4>
+          <p class="small">灵衢/UB 是华为体系化创新，CXL 是更通用的路线。若超节点只服务少数 AI 集群，OS 的投入产出比要重新算。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">不确定性 2</span>
+          <h4>Agentic OS 会不会是伪需求？</h4>
+          <p class="small">Agent 的运行层可能被 K8s/Serverless/推理框架吸收，OS 只提供沙箱和驱动。服务器 OS 要避免“为了叙事而叙事”。</p>
+        </div>
+        <div class="card tight">
+          <span class="tag amber">不确定性 3</span>
+          <h4>国产 OS 能不能出海？</h4>
+          <p class="small">信创市场能养活厂商，但全球市场需要认证/生态/服务。CRA/NIS2 是门槛，也是机会。</p>
+        </div>
+      </div>
+
+      <h3 id="tr12">5.12 十个判断（带置信度）</h3>
+      <div class="grid2">
+        <div class="card tight"><span class="tag teal">高</span><p class="small"><b>1. HostOS 会继续“隐形化”。</b>租户不再感知 HostOS，云厂商把它当“内部基础设施”，不单独售卖。</p></div>
+        <div class="card tight"><span class="tag teal">高</span><p class="small"><b>2. GuestOS 会继续“商品化”。</b>免费镜像 + Pro/支持是主模式；单纯卖 OS license 越来越难。</p></div>
+        <div class="card tight"><span class="tag teal">高</span><p class="small"><b>3. “CentOS 克隆”窗口关闭。</b>Rocky/Alma 能守存量，但新增量属于“场景化 OS + 云/硬件绑定”。</p></div>
+        <div class="card tight"><span class="tag teal">高</span><p class="small"><b>4. AI runtime 会成为 OS 的核心 API。</b>KV Cache、模型加载、NPU 切分、Agent 沙箱，会从“应用层”下沉到“OS 层”。</p></div>
+        <div class="card tight"><span class="tag amber">中</span><p class="small"><b>5. 超节点/内存池化会把 OS 推到机柜级。</b>但标准分裂（UB vs CXL）会持续 3–5 年。</p></div>
+        <div class="card tight"><span class="tag amber">中</span><p class="small"><b>6. 机密计算从“可选”变“默认”。</b>金融/政务/医疗先起量，互联网随后。</p></div>
+        <div class="card tight"><span class="tag amber">中</span><p class="small"><b>7. 多架构从“支持”变“认证”。</b>客户不再问“能不能装”，而问“有没有 ISV 认证/案例”。</p></div>
+        <div class="card tight"><span class="tag amber">中</span><p class="small"><b>8. 生命周期从 10 年向 12–15 年延伸。</b>RHEL/Oracle/国产 OS 都会用“更长支持”抢核心业务。</p></div>
+        <div class="card tight"><span class="tag blue">低</span><p class="small"><b>9. 认证/服务/迁移会比 patch 数量更值钱。</b>客户买的是“可交付”，不是“代码行数”。</p></div>
+        <div class="card tight"><span class="tag blue">低</span><p class="small"><b>10. 中国厂商在本土赢在“信创 + AI + 服务”，全球市场仍难。</b>认证/生态/地缘是长期门槛。</p></div>
+      </div>
+
+    </section>
+    <section class="section" id="choice">
+      <div class="section-head">
+        <span class="sec-num">06</span>
+        <h2>选型与行动：从“要不要换”到“怎么换、怎么验收”</h2>
+        <p>最后一章给三样东西：决策树、30 项 POC 清单、对服务器 OS 的 10 条建议。可直接拿去立项。</p>
+      </div>
+
+      <h3 id="ch1">6.1 决策树：先按场景选，再按约束筛</h3>
+      <p>不要问“哪个 OS 最好”，要问“<b>我的场景、约束、风险承受能力是什么</b>”。下面按常见场景给出首选/备选/不建议。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>你的场景</th><th>首选</th><th>备选</th><th>不建议</th><th>关键验证</th></tr></thead>
+          <tbody>
+            <tr><td><b>公有云通用 GuestOS</b></td><td>云厂商免费镜像（ACL/HCE/TOS）</td><td>RHEL（ISV 强制时）</td><td>CentOS 7/8 新生产</td><td>启动、兼容、价格、CVE</td></tr>
+            <tr><td><b>核心 DB / 交易</b></td><td>RHEL / ACL Pro / TOS 4 / HCE 商业版</td><td>Oracle Linux</td><td>Stream、CentOS 7/8</td><td>10 年、热补丁、ISV 认证、故障注入</td></tr>
+            <tr><td><b>私有云 / 行业云</b></td><td>openEuler OSV（麒麟/统信/麒麟信安/浪潮）</td><td>Anolis 商业版 / OpenCloudOS OSV</td><td>纯社区版无支持</td><td>信创目录、等保、案例、服务</td></tr>
+            <tr><td><b>信创 / 国产芯片</b></td><td>麒麟/统信/openEuler OSV</td><td>Anolis/OC 国产芯片版</td><td>CentOS、RHEL（部分目录外）</td><td>芯片适配、目录、测评、ISV</td></tr>
+            <tr><td><b>AI 训练 / 推理</b></td><td>HCE/openEuler（昇腾）；ACL（NVIDIA）</td><td>TOS/OC（成本敏感）</td><td>CentOS、Stream</td><td>GPU/NPU 驱动、CUDA/CANN、KV Cache</td></tr>
+            <tr><td><b>多架构 / 一云多芯</b></td><td>openEuler / Anolis / OC</td><td>RHEL（ARM 有限）</td><td>单一 x86 发行版</td><td>BSP、启动、驱动、ISV 认证</td></tr>
+            <tr><td><b>成本敏感 / 大规模</b></td><td>TOS / OC / ACL 免费</td><td>Rocky/Alma</td><td>RHEL（除非必须）</td><td>3 年 TCO、密度、运维人力</td></tr>
+            <tr><td><b>HostOS / 虚拟化底座</b></td><td>云厂商自研 HostOS</td><td>RHEL + 深度定制</td><td>CentOS/Stream</td><td>热迁移、SR-IOV、DPU、RAS</td></tr>
+            <tr><td><b>边缘 / 嵌入式</b></td><td>openEuler Embedded / OC / Anolis</td><td>Yocto/Buildroot</td><td>通用服务器发行版</td><td>实时性、BSP、长期供货</td></tr>
+            <tr><td><b>开发 / 测试 / CI</b></td><td>Stream 9/10、ACL/OC 免费镜像</td><td>Ubuntu LTS</td><td>把测试环境当生产</td><td>版本、工具链、容器镜像</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <b>三条硬规则：</b>1）核心业务不要用已 EOL 的 OS；2）不要用“兼容 CentOS 8”的承诺去覆盖 Anolis 23/ACL 4/OC9/TOS 4；3）没有 ISV 认证的 OS，不要进核心 DB/交易。
+      </div>
+
+      <h3 id="ch2">6.2 30 项 POC 清单：按权重打分，先淘汰再选优</h3>
+      <p>这张表可以直接作为 POC 评分卡。权重合计 100；每项给 0–5 分，乘以权重，得到总分。建议先设“淘汰线”（如总分 &lt; 70 或任一 Must 项为 0，直接淘汰），再选最高分。</p>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>#</th><th>验证项</th><th>怎么测</th><th class="num">权重</th><th>淘汰线</th></tr></thead>
+          <tbody>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">A. 生命周期与合规（20）</td></tr>
+            <tr><td>A1</td><td>EOL/支持函</td><td>要求厂商出具版本 EOL 日期、支持范围、扩展期价格</td><td class="num">5</td><td>核心业务＜10 年直接淘汰</td></tr>
+            <tr><td>A2</td><td>CVE 响应 SLA</td><td>查近 12 个月高危 CVE 公告/修复时间；写入合同</td><td class="num">4</td><td>无 SLA 或＞7 天淘汰</td></tr>
+            <tr><td>A3</td><td>内核热补丁</td><td>选一个高危 CVE，实测不重启修复/回滚</td><td class="num">4</td><td>不支持则核心业务淘汰</td></tr>
+            <tr><td>A4</td><td>SBOM/签名</td><td>要 SBOM、仓库签名、镜像签名、可追溯报告</td><td class="num">3</td><td>无 SBOM 扣分</td></tr>
+            <tr><td>A5</td><td>等保/信创/CC</td><td>查证书编号、版本、测评机构、覆盖范围</td><td class="num">4</td><td>政企/金融必须</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">B. 兼容与迁移（18）</td></tr>
+            <tr><td>B1</td><td>CentOS/RHEL ABI</td><td>用现有 RPM/脚本/内核模块跑一遍；对比 glibc/ABI</td><td class="num">4</td><td>核心应用不通过则淘汰</td></tr>
+            <tr><td>B2</td><td>ISV 认证</td><td>查 DB/中间件/备份/安全厂商的认证矩阵</td><td class="num">4</td><td>核心 ISV 不支持则淘汰</td></tr>
+            <tr><td>B3</td><td>数据库兼容</td><td>Oracle/MySQL/PostgreSQL/国产 DB 的安装/压测/备份恢复</td><td class="num">3</td><td>核心 DB 不通过则淘汰</td></tr>
+            <tr><td>B4</td><td>中间件/运行时</td><td>JDK/Tomcat/Nginx/Redis/Kafka 等版本矩阵</td><td class="num">3</td><td>关键版本缺失扣分</td></tr>
+            <tr><td>B5</td><td>迁移/回滚</td><td>选 3 台代表机型，跑迁移工具；记录工时/失败率/回滚时间</td><td class="num">4</td><td>无回滚方案淘汰</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">C. 性能与密度（18）</td></tr>
+            <tr><td>C1</td><td>单实例启动</td><td>冷启动 100 次，P50/P90/P99</td><td class="num">4</td><td>P90＞60s 扣分</td></tr>
+            <tr><td>C2</td><td>500 台并发</td><td>批量创建 500 台，记录 P90/失败率</td><td class="num">3</td><td>P90＞5min 扣分</td></tr>
+            <tr><td>C3</td><td>网络 PPS/延迟</td><td>iperf/netperf/DPDK；对比同规格基线</td><td class="num">3</td><td>低于基线 10% 扣分</td></tr>
+            <tr><td>C4</td><td>存储 IOPS/延迟</td><td>fio 4K/8K/128K 随机/顺序；云盘/本地盘</td><td class="num">4</td><td>低于基线 10% 扣分</td></tr>
+            <tr><td>C5</td><td>混部 QoS</td><td>在线+离线混跑 24h，记录在线 P99 与 CPU 利用率</td><td class="num">4</td><td>P99 抖动＞10% 扣分</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">D. 稳定与 RAS（20）</td></tr>
+            <tr><td>D1</td><td>kdump/crash</td><td>注入 panic，验证 vmcore 生成/分析</td><td class="num">4</td><td>无法生成 vmcore 淘汰</td></tr>
+            <tr><td>D2</td><td>故障注入</td><td>CPU/内存/磁盘/网络/驱动故障；记录隔离/恢复</td><td class="num">4</td><td>整机崩溃扣分</td></tr>
+            <tr><td>D3</td><td>热补丁实测</td><td>安装/卸载/回滚；验证业务不中断</td><td class="num">4</td><td>失败则核心业务淘汰</td></tr>
+            <tr><td>D4</td><td>固件/热插拔</td><td>网卡/磁盘/GPU 热插拔；固件升级</td><td class="num">4</td><td>不支持扣分</td></tr>
+            <tr><td>D5</td><td>72h soak</td><td>业务压测 72h，观察泄漏/抖动/日志</td><td class="num">4</td><td>出现 OOM/panic 淘汰</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">E. 安全（12）</td></tr>
+            <tr><td>E1</td><td>Secure Boot</td><td>开启/关闭/签名模块；验证启动链</td><td class="num">3</td><td>核心业务建议必须</td></tr>
+            <tr><td>E2</td><td>等保/国密</td><td>跑等保三级镜像/国密算法/SSH/TLS</td><td class="num">3</td><td>政企/金融必须</td></tr>
+            <tr><td>E3</td><td>机密 VM</td><td>TDX/SEV 实例启动、远程证明、性能损耗</td><td class="num">3</td><td>金融/医疗建议</td></tr>
+            <tr><td>E4</td><td>CVE 扫描</td><td>trivy/grype/厂商扫描器；对比公告</td><td class="num">3</td><td>高危未修复淘汰</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">F. 多架构与 AI（8）</td></tr>
+            <tr><td>F1</td><td>ARM/RISC-V 启动</td><td>目标芯片上安装/启动/网络/存储</td><td class="num">3</td><td>目标架构不支持淘汰</td></tr>
+            <tr><td>F2</td><td>GPU/NPU + CUDA/CANN</td><td>识别、驱动、框架、容器、压测</td><td class="num">3</td><td>目标卡不支持淘汰</td></tr>
+            <tr><td>F3</td><td>KV Cache/模型加载</td><td>真实模型；TTFT/吞吐/显存/冷启动</td><td class="num">2</td><td>AI 场景重点</td></tr>
+            <tr><td colspan="5" style="background:#f8fafc;font-weight:800;color:#0f766e">G. 服务与 TCO（4）</td></tr>
+            <tr><td>G1</td><td>SLA/响应</td><td>7×24、P1 响应、升级路径、赔偿条款</td><td class="num">1</td><td>无 P1 支持扣分</td></tr>
+            <tr><td>G2</td><td>3 年 TCO</td><td>License+支持+迁移+运维+宕机风险</td><td class="num">2</td><td>只看单价淘汰</td></tr>
+            <tr><td>G3</td><td>参考客户</td><td>同行业/同规模案例；可访谈</td><td class="num">1</td><td>无案例扣分</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">建议：先做“淘汰项”（A1/A3/B1/B2/D1/D3/E4/F1/F2），任何一项为 0 直接出局；再对通过者做加权总分。POC 至少覆盖“一台生产同款硬件 + 一个核心应用 + 一个 AI/容器场景”。</p>
+
+      <h3 id="ch3">6.3 对服务器 OS 的 10 条建议</h3>
+      <div class="grid2">
+        <div class="card tight"><span class="tag teal">01</span><h4>选一个公共底座，不要从零写内核</h4><p class="small">openEuler、Anolis、OpenCloudOS 都已把“内核 + 用户态 + 工具链 + 认证”做到可用。自研的价值在“场景层”，不在“重写 ext4”。</p></div>
+        <div class="card tight"><span class="tag teal">02</span><h4>选一个高价值场景，不要做“第 4 个 CentOS 克隆”</h4><p class="small">AI 推理、Agent 沙箱、行业云 HostOS、边缘实时、机密计算——选一个你比通用发行版更懂的场景，做深。</p></div>
+        <div class="card tight"><span class="tag teal">03</span><h4>把生命周期/CVE/热补丁做成产品</h4><p class="small">客户买的是“10 年后还有人管”。EOL 政策、CVE SLA、热补丁、回滚、SBOM，要写进合同，不是写在 PPT。</p></div>
+        <div class="card tight"><span class="tag teal">04</span><h4>认证是护城河</h4><p class="small">ISV/DB/中间件/整机/等保/信创/CC。每多一个认证，就少一个“迁移失败”的理由。认证要能复用、能映射版本。</p></div>
+        <div class="card tight"><span class="tag teal">05</span><h4>性能要用可复现 benchmark 说话</h4><p class="small">公开硬件/ workload/配置/基线；给出 P50/P90/P99，而不是“最高提升 95%”。客户只信自己场景复现的数字。</p></div>
+        <div class="card tight"><span class="tag teal">06</span><h4>AI 要做 runtime，不要只装驱动</h4><p class="small">KV Cache、模型加载、NPU 切分、Agent 沙箱、推理快恢——这些才是 OS 层的增量。只装 CUDA/CANN，是镜像，不是 OS。</p></div>
+        <div class="card tight"><span class="tag teal">07</span><h4>多架构要板级使能，不是编译通过</h4><p class="small">BSP、固件、启动、中断、PCIe、NUMA、驱动、认证。一个架构从“能装”到“能卖”，通常 2–3 年。</p></div>
+        <div class="card tight"><span class="tag teal">08</span><h4>商业模式：免费入口 + 付费 Pro/支持/迁移</h4><p class="small">免费社区版获客，Pro/支持/迁移/合规收费。没有云资源/认证/服务绑定，纯免费发行版很难持续。</p></div>
+        <div class="card tight"><span class="tag teal">09</span><h4>上游优先，小 delta</h4><p class="small">能上游的先进上游；下游 patch 有 owner/理由/测试/回填周期。可维护的 500 个 patch，胜过不可维护的 2 万个。</p></div>
+        <div class="card tight"><span class="tag teal">10</span><h4>迁移是产品，不是项目</h4><p class="small">盘点、评估、改造、POC、灰度、回滚、认证、长期支持。客户要的是“敢换”，不是“给个 ISO”。</p></div>
+      </div>
+
+      <h3 id="ch4">6.4 90 天行动计划</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th>时间</th><th>动作</th><th>交付物</th><th>退出标准</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. 盘点</b></td><td>Day 1–14</td><td>清点 OS 版本/台数/EOL；核心应用/ISV/DB/中间件；硬件/芯片/合规要求</td><td>资产台账、风险清单、候选场景</td><td>知道“有多少台、哪些必须换、哪些可以等”</td></tr>
+            <tr><td><b>2. 选型</b></td><td>Day 15–30</td><td>3 家候选（如 HCE/ACL/TOS 或 OSV）；纸面评估 30 项 POC 清单</td><td>候选短名单、POC 计划</td><td>每类场景有 2 个候选</td></tr>
+            <tr><td><b>3. POC</b></td><td>Day 31–55</td><td>同款硬件 + 核心应用 + AI/容器场景；跑淘汰项/性能/故障注入</td><td>POC 报告、评分卡、问题清单</td><td>淘汰不合格；剩下 1–2 家</td></tr>
+            <tr><td><b>4. 试点</b></td><td>Day 56–75</td><td>选 5–10% 非核心/边缘业务迁移；建回滚/监控/补丁流程</td><td>迁移 runbook、回滚预案、试点复盘</td><td>试点稳定 2 周，无 P1</td></tr>
+            <tr><td><b>5. 决策</b></td><td>Day 76–90</td><td>3 年 TCO、SLA/合同、认证/迁移服务、rollout 计划</td><td>商业案例、合同草案、年度 rollout 计划</td><td>拿到预算/owner，进入规模化</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quote">
+        <p><b>最后一句：</b>服务器 OS 的选型，不是“选一个内核版本”，而是“选一个十年后还能帮你兜底的伙伴”。CentOS 曾经是那个伙伴，但它已经退役。国产 OS 能不能接班，不看发布会，看<b>合同、认证、POC 和迁移 runbook</b>。</p>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head">
+        <span class="sec-num">附录</span>
+        <h2>来源、口径与方法</h2>
+        <p>所有数据尽量给到官方来源；第三方测算与厂商口径分开标注。截至 2026-12-03。</p>
+      </div>
+
+      <h3>A. 评分方法与数据口径</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>评分模型</h4>
+          <p class="small">第 2 章的 20 项能力评分、第 3 章的 8 维评分，均为作者模型：每项 0–5 分，按“云上生产场景”权重加权。0=缺失，1=极弱，2=弱，3=可用，4=强，5=领先。评分依据：官方生命周期、公开源码、产品文档、可复现 benchmark、认证/案例。评分用于暴露结构性差距，不替代 POC。</p>
+        </div>
+        <div class="card">
+          <h4>数据口径</h4>
+          <p class="small">市场数据：Growth Market Reports（2025）全球服务器 OS 口径，转引自本系列第二篇；中国市场规模为多口径量级，不用于精确预算。厂商数据：标注“厂商口径”的为官方页面/发布会数据，未独立复现。生命周期：以官方页面/endoflife.date 为准，可能随厂商政策变化。</p>
+        </div>
+      </div>
+
+      <h3>B. 主要来源</h3>
+      <div class="grid2">
+        <div class="card tight">
+          <h4>生命周期与基线</h4>
+          <ol class="source-list">
+            <li><a href="https://www.centos.org/centos-stream/" target="_blank" rel="noopener">CentOS Stream 官方页面</a>：midstream 定位、持续交付。</li>
+            <li><a href="https://endoflife.date/centos" target="_blank" rel="noopener">endoflife.date · CentOS</a>：7/8/Stream 9/10 的 EOL。</li>
+            <li><a href="https://endoflife.date/rhel" target="_blank" rel="noopener">endoflife.date · RHEL</a>：RHEL 8/9/10 生命周期。</li>
+            <li><a href="https://access.redhat.com/support/policy/updates/errata" target="_blank" rel="noopener">Red Hat · Product life cycle / errata policy</a>：RHEL 版本生命周期与 ELS。</li>
+            <li><a href="https://www.redhat.com/en/store/linux-platforms" target="_blank" rel="noopener">Red Hat Store</a>：RHEL 订阅公开价。</li>
+            <li><a href="https://endoflife.date/amazon-linux" target="_blank" rel="noopener">endoflife.date · Amazon Linux</a>：AL2023 生命周期。</li>
+            <li><a href="https://endoflife.date/oracle-linux" target="_blank" rel="noopener">endoflife.date · Oracle Linux</a>：OL 10 生命周期。</li>
+            <li><a href="https://endoflife.date/almalinux" target="_blank" rel="noopener">endoflife.date · AlmaLinux</a>：Alma 10 生命周期。</li>
+          </ol>
+        </div>
+        <div class="card tight">
+          <h4>华为 / openEuler</h4>
+          <ol class="source-list">
+            <li><a href="https://www.openeuler.org/zh/download/" target="_blank" rel="noopener">openEuler 下载中心</a>：24.03 LTS SP4、26.09、EOL 标注。</li>
+            <li><a href="https://docs.openeuler.org/zh/docs/24.03_LTS_SP4/server/releasenotes/key_features.html" target="_blank" rel="noopener">openEuler 24.03 LTS SP4 关键特性</a>：AI、超节点、云原生、内核、安全、虚拟化。</li>
+            <li><a href="https://docs.openeuler.org/zh/docs/26.09/server/releasenotes/key_features.html" target="_blank" rel="noopener">openEuler 26.09 关键特性</a>：ram-a-kv、KV Cache、Agent、双内核。</li>
+            <li><a href="https://www.huaweicloud.com/product/hce.html" target="_blank" rel="noopener">Huawei Cloud EulerOS 产品页</a>：+10%、+95%、混部、30MB、10 年、12 OSV。</li>
+            <li><a href="https://www.openeuler.org/zh/" target="_blank" rel="noopener">openEuler 社区首页</a>：26.09/24.03 SP4/SP3 版本说明。</li>
+          </ol>
+        </div>
+        <div class="card tight">
+          <h4>阿里 / Anolis</h4>
+          <ol class="source-list">
+            <li><a href="https://openanolis.cn/" target="_blank" rel="noopener">OpenAnolis 社区首页</a>：1104 伙伴、15 商业发行版、1000 万+ 装机、406 万用户。</li>
+            <li><a href="https://openanolis.cn/anolisos" target="_blank" rel="noopener">Anolis OS 版本页</a>：23.4/23.5、8.10、7、ANCK、多架构。</li>
+            <li><a href="https://help.aliyun.com/zh/alinux/product-overview/what-is-alibaba-cloud-linux-2" target="_blank" rel="noopener">Alibaba Cloud Linux 概述</a>：ACL 2/3/4、qboot、AliyunInit、等保、机密计算。</li>
+            <li><a href="https://help.aliyun.com/zh/alinux/product-overview/end-of-life-announcement" target="_blank" rel="noopener">ACL 2/3 停止支持公告</a>：EOL 时间表。</li>
+            <li><a href="https://help.aliyun.com/zh/alinux/product-overview/alibaba-cloud-linux-pro" target="_blank" rel="noopener">Alibaba Cloud Linux Pro</a>：13 年、240 元/月、0.5 元/小时。</li>
+            <li><a href="https://help.aliyun.com/zh/alinux/product-overview/limits" target="_blank" rel="noopener">ACL 使用限制</a>：1–768 vCPU、0.5–12,288 GiB。</li>
+          </ol>
+        </div>
+        <div class="card tight">
+          <h4>腾讯 / OpenCloudOS</h4>
+          <ol class="source-list">
+            <li><a href="https://cloud.tencent.com/document/product/1397" target="_blank" rel="noopener">TencentOS Server 文档</a>：产品简介、版本、兼容性。</li>
+            <li><a href="https://cloud.tencent.com/document/product/1397/110955" target="_blank" rel="noopener">TencentOS Server 版本支持说明</a>：10+3、EOL 2029/2032/2033/2036、TGCC12、40+ GPU/NPU。</li>
+            <li><a href="https://cloud.tencent.com/document/product/1397/72782" target="_blank" rel="noopener">TencentOS Server 常见问题</a>：兼容性、热补丁、实例类型。</li>
+            <li><a href="https://www.opencloudos.org/" target="_blank" rel="noopener">OpenCloudOS 社区首页</a>：31 理事、500+ 伙伴、1000 万节点、600+ 适配。</li>
+            <li><a href="https://docs.opencloudos.org/release/oc_intro/" target="_blank" rel="noopener">OpenCloudOS 版本介绍</a>：OC8/9/10/11 生命周期、L0–L4。</li>
+            <li><a href="https://docs.opencloudos.org/release/v9.6/" target="_blank" rel="noopener">OpenCloudOS 9.6 发行说明</a>：6.6.119、EEVDF/SCX/Swap Table/mTHP、AI 栈。</li>
+            <li><a href="https://docs.opencloudos.org/faq/" target="_blank" rel="noopener">OpenCloudOS FAQ</a>：生命周期、兼容性。</li>
+          </ol>
+        </div>
+        <div class="card tight">
+          <h4>市场与其他</h4>
+          <ol class="source-list">
+            <li><a href="15_Linux发行版商业模式与内核增强深度调研_2026.html">本系列第二篇：Linux 商业模式与内核增强</a>：全球服务器 OS 167.6 亿美元、Linux 35%→51.3%、RHEL 价格、社区数据。</li>
+            <li><a href="https://aws.amazon.com/linux/amazon-linux-2023/" target="_blank" rel="noopener">Amazon Linux 2023</a>：AWS 云 OS 定位。</li>
+            <li><a href="https://www.oracle.com/linux/" target="_blank" rel="noopener">Oracle Linux</a>：RHEL 兼容 + Ksplice。</li>
+            <li><a href="https://almalinux.org/" target="_blank" rel="noopener">AlmaLinux</a>：RHEL 下游重建。</li>
+            <li><a href="https://rockylinux.org/" target="_blank" rel="noopener">Rocky Linux</a>：RHEL 下游重建。</li>
+            <li><a href="https://www.suse.com/products/server/" target="_blank" rel="noopener">SUSE Linux Enterprise Server</a>：SAP/关键业务。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>C. 版本/生命周期速查</h3>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th>产品</th><th>发布</th><th>EOL/支持到</th><th>扩展</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>CentOS Linux 7</td><td>2014-07-07</td><td class="nowrap">2024-06-30</td><td>—</td><td>已 EOL</td></tr>
+            <tr><td>CentOS Linux 8</td><td>2019-09-24</td><td class="nowrap">2021-12-31</td><td>—</td><td>已 EOL</td></tr>
+            <tr><td>CentOS Stream 9</td><td>2021-09-15</td><td class="nowrap">2027-05-31</td><td>—</td><td>RHEL 上游，非 LTS</td></tr>
+            <tr><td>CentOS Stream 10</td><td>2024-12-12</td><td class="nowrap">2030-05-31</td><td>—</td><td>RHEL 上游</td></tr>
+            <tr><td>RHEL 9</td><td>2022-05-18</td><td class="nowrap">2032-05-31</td><td>2036-05-31</td><td>10 年 + ELS</td></tr>
+            <tr><td>RHEL 10</td><td>2025-05-20</td><td class="nowrap">2035-05-31</td><td>2039-05-31</td><td>10 年 + ELS</td></tr>
+            <tr><td>Amazon Linux 2023</td><td>2023-03-01</td><td class="nowrap">2029-06-30</td><td>—</td><td>约 6 年；支持到 2027-06</td></tr>
+            <tr><td>Oracle Linux 10</td><td>2025-06-26</td><td class="nowrap">2035-06-30</td><td>2038-06-30</td><td>RHEL 兼容 + Ksplice</td></tr>
+            <tr><td>AlmaLinux 10</td><td>2025-05-27</td><td class="nowrap">2035-05-31</td><td>—</td><td>RHEL 下游</td></tr>
+            <tr><td>Rocky Linux 10</td><td>2025-06-11</td><td class="nowrap">2035-05-31</td><td>—</td><td>RHEL 下游</td></tr>
+            <tr><td>openEuler 24.03 LTS SP4</td><td>2026-06-30</td><td class="nowrap">2027-03（页面标注）</td><td>OSV 延保</td><td>社区 LTS；商业版另计</td></tr>
+            <tr><td>ACL 4</td><td>2025-07</td><td class="nowrap">2038-06</td><td>—</td><td>Pro 13 年</td></tr>
+            <tr><td>TOS 4</td><td>—</td><td class="nowrap">2033-04-30</td><td>2036-04-30</td><td>10+3 年</td></tr>
+            <tr><td>OpenCloudOS 9</td><td>2023-04-30</td><td class="nowrap">2033-04-30</td><td>—</td><td>2030 完整支持</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">生命周期以官方页面为准；同一产品线的不同 SP/子版本可能不同。openEuler 社区页面标注的 SP4 EOL 可能指该 SP 的维护窗口，不等于整个 24.03 LTS 的最终生命周期。采购前务必让厂商出具“版本级”支持函。</p>
+
+      <h3>D. 术语表</h3>
+      <div class="grid3">
+        <div class="card tight"><p class="small"><b>HostOS</b>：跑在物理机上的宿主 OS，管理 VM/虚拟化/硬件。</p></div>
+        <div class="card tight"><p class="small"><b>GuestOS</b>：跑在 VM 里的客户 OS/镜像。</p></div>
+        <div class="card tight"><p class="small"><b>ANCK</b>：Anolis Cloud Kernel，阿里自研云内核。</p></div>
+        <div class="card tight"><p class="small"><b>HCE</b>：Huawei Cloud EulerOS，华为云 OS。</p></div>
+        <div class="card tight"><p class="small"><b>ACL</b>：Alibaba Cloud Linux，阿里云 GuestOS。</p></div>
+        <div class="card tight"><p class="small"><b>TOS</b>：TencentOS Server，腾讯服务器 OS。</p></div>
+        <div class="card tight"><p class="small"><b>OC</b>：OpenCloudOS，腾讯发起的开源社区/发行版。</p></div>
+        <div class="card tight"><p class="small"><b>OSV</b>：OS Vendor，基于社区版做商业发行版的厂商。</p></div>
+        <div class="card tight"><p class="small"><b>Livepatch</b>：内核热补丁，不重启修复内核。</p></div>
+        <div class="card tight"><p class="small"><b>SR-IOV</b>：网卡/设备虚拟化，给 VM 直通 VF。</p></div>
+        <div class="card tight"><p class="small"><b>DPU/IPU</b>：基础设施处理器，卸载网络/存储/安全。</p></div>
+        <div class="card tight"><p class="small"><b>CXL</b>：缓存一致性互连，用于内存扩展/池化。</p></div>
+        <div class="card tight"><p class="small"><b>UB</b>：华为灵衢总线，超节点互连。</p></div>
+        <div class="card tight"><p class="small"><b>KV Cache</b>：推理中的键值缓存，决定 TTFT/吞吐。</p></div>
+        <div class="card tight"><p class="small"><b>TTFT</b>：Time To First Token，首 Token 延迟。</p></div>
+        <div class="card tight"><p class="small"><b>NPU</b>：神经网络处理器，如昇腾。</p></div>
+        <div class="card tight"><p class="small"><b>等保</b>：网络安全等级保护，2.0 三级常见。</p></div>
+        <div class="card tight"><p class="small"><b>SBOM</b>：软件物料清单，供应链安全基础。</p></div>
+        <div class="card tight"><p class="small"><b>CRA</b>：欧盟 Cyber Resilience Act，软件供应链法规。</p></div>
+      </div>
+
+      <h3>E. 版本与变更</h3>
+      <div class="callout">
+        <b>v1.0（2026-12-03）：</b>首版。覆盖市场/需求、CentOS 基线、华为/阿里/腾讯三家增强、HostOS/GuestOS 技术拆解、2027–2029 趋势、选型/POC 清单。数据截至 2026-12-03。后续如厂商发布新版本/新生命周期政策，建议每季度复核一次“版本/生命周期/价格”三张表。
+      </div>
+
+      <div class="footer">
+        <p><b>OS系列（三）：服务器OS的现状与趋势</b></p>
+        <p>本报告用于技术选型/研究，不构成投资建议。引用请注明来源；厂商数据以官方页面为准。报告中“作者模型”评分仅用于比较结构性差异，不替代 POC。若发现数据错误，欢迎指出并附官方链接。</p>
+        <p class="tiny">最后更新：2026-12-03 · 阅读时长约 45–60 分钟 · 建议配合本系列第二篇《Linux 商业模式与内核增强》一起阅读。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="backtop" id="backtop" type="button" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  const progress = document.getElementById('progress');
+  const backtop = document.getElementById('backtop');
+  const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+  const targets = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const topbarLinks = Array.from(document.querySelectorAll('.topnav a'));
+
+  function onScroll(){
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if(progress) progress.style.width = p + '%';
+    if(backtop) backtop.classList.toggle('show', window.scrollY > 600);
+
+    let active = null;
+    for(let i = 0; i < targets.length; i++){
+      const r = targets[i].getBoundingClientRect();
+      if(r.top <= 140) active = targets[i];
+      else break;
+    }
+    tocLinks.forEach(a => a.classList.remove('active'));
+    if(active){
+      const id = active.id;
+      const link = tocLinks.find(a => a.getAttribute('href') === '#' + id);
+      if(link) link.classList.add('active');
+    }
+    // top nav coarse active
+    const secIds = ['summary','market','centos','vendors','tech','trends','choice','sources'];
+    let current = 'summary';
+    for(const id of secIds){
+      const el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= 160) current = id;
+    }
+    topbarLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if(backtop){
+    backtop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  }
+
+  const printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.addEventListener('click', () => window.print());
+
+  const copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', async () => {
+      const text = location.href;
+      try{
+        await navigator.clipboard.writeText(text);
+        const old = copyBtn.innerHTML;
+        copyBtn.textContent = '已复制';
+        setTimeout(() => { copyBtn.innerHTML = old; }, 1400);
+      }catch(e){
+        window.prompt('复制链接：', text);
+      }
+    });
+  }
+
+  const mobileNav = document.getElementById('mobileNav');
+  if(mobileNav){
+    mobileNav.addEventListener('change', () => {
+      const el = document.querySelector(mobileNav.value);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      mobileNav.selectedIndex = 0;
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if(id.length > 1 && document.querySelector(id)){
+        e.preventDefault();
+        document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', id);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
