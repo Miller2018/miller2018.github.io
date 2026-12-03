@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -559,6 +559,26 @@ main{min-width:0}
   .market-table td:nth-child(4)::before{content:"付费方"}
   .market-table td:nth-child(5)::before{content:"证据"}
   .market-table td:nth-child(6)::before{content:"判断"}
+}
+
+/* ===== 产品全景表 · 鸟瞰全景图（源自《自研OS全景图（二）》图1） ===== */
+.overview-figure{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow)}
+.overview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:linear-gradient(90deg,var(--teal-pale),transparent 60%)}
+.overview-head h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+.overview-head p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
+.overview-badge{flex:0 0 auto;padding:4px 10px;border:1px solid var(--teal-soft);border-radius:999px;background:#fff;color:var(--teal);font-size:10.5px;font-weight:700;white-space:nowrap}
+.overview-figure .fig{margin:0;border:0;border-radius:0;background:#fff;padding:12px 14px 6px}
+.overview-figure .fig .cap{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.overview-figure .fig svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.overview-figure .src{padding:0 14px 14px;font-size:10.5px}
+.overview-figure{
+  --card:#ffffff;
+  --chip:var(--line-soft);
+  --ink2:#334155;
+  --viz-series-1:var(--rose);
+  --viz-series-2:var(--blue);
+  --viz-series-4:var(--teal);
+  --viz-series-5:#7c3aed;
 }
 </style>
 </head>
@@ -1313,6 +1333,180 @@ main{min-width:0}
       <p>同一产品族合并列出，避免 SKU 级噪声。状态是 2026-12 的判断，具体版本/补丁以官方发布说明为准。搜索框支持产品、厂商、场景关键词。</p>
     </div>
   </div>
+
+  <details class="overview-figure" open>
+    <summary class="overview-head">
+      <div>
+        <h3>鸟瞰：8 类场景 × 代表 OS × 主要供应商</h3>
+        <p>先看这张卡片式全景图，快速建立场景—产品—供应商的整体印象；下方按“层”展开的详细表格用于逐条核对。点击本行可收起 / 展开。</p>
+      </div>
+      <span class="overview-badge">先看图 · 再查表</span>
+    </summary>
+    <div class="fig">
+        <div class="cap">图 1 · 自研 OS 全景总图：场景 × 代表 OS × 主要供应商</div>
+        <svg viewBox="0 0 1240 1010" role="img" aria-label="自研操作系统全景总图">
+          <rect x="0" y="0" width="1240" height="1010" style="fill:var(--card)"/>
+          <text x="26" y="32" style="font-size:15px;font-weight:700;fill:var(--ink)">自研 OS 全景：8 类场景与主要供应商</text>
+          <g style="font-family:'PingFang SC','Microsoft YaHei',sans-serif">
+            <!-- 图例 -->
+            <rect x="900" y="18" width="11" height="11" rx="2" style="fill:var(--viz-series-1)"/><text x="916" y="28" style="font-size:10.5px;fill:var(--muted)">国际商业</text>
+            <rect x="990" y="18" width="11" height="11" rx="2" style="fill:var(--viz-series-2)"/><text x="1006" y="28" style="font-size:10.5px;fill:var(--muted)">国内头部</text>
+            <rect x="1080" y="18" width="11" height="11" rx="2" style="fill:var(--viz-series-4)"/><text x="1096" y="28" style="font-size:10.5px;fill:var(--muted)">开源社区</text>
+            <rect x="1170" y="18" width="11" height="11" rx="2" style="fill:var(--viz-series-5)"/><text x="1186" y="28" style="font-size:10.5px;fill:var(--muted)">初创</text>
+    
+            <!-- 行1 -->
+            <g>
+              <rect x="26" y="48" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="40" y="72" style="font-size:13px;font-weight:700;fill:var(--ink)">① 桌面办公</text>
+              <text x="40" y="89" style="font-size:10px;fill:var(--muted)">兼容存量 · 外设适配 · 交互习惯</text>
+              <rect x="40" y="99" width="258" height="1" style="fill:var(--line)"/>
+              <text x="40" y="116" style="font-size:10.5px;fill:var(--ink2)">Windows 11 · macOS · Ubuntu</text>
+              <text x="40" y="134" style="font-size:10.5px;fill:var(--ink2)">ChromeOS · Zorin OS · Pop!_OS</text>
+              <rect x="40" y="146" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="48" y="160" style="font-size:10px;fill:#fff">Microsoft</text>
+              <rect x="164" y="146" width="92" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="172" y="160" style="font-size:10px;fill:#fff">Apple</text>
+              <rect x="262" y="146" width="20" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="266" y="160" style="font-size:9px;fill:#fff">U</text>
+              <rect x="40" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="48" y="186" style="font-size:10px;fill:#fff">麒麟软件</text>
+              <rect x="164" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="172" y="186" style="font-size:10px;fill:#fff">统信软件</text>
+              <rect x="40" y="198" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="48" y="212" style="font-size:10px;fill:#fff">华为鸿蒙 PC</text>
+              <rect x="164" y="198" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="172" y="212" style="font-size:10px;fill:#fff">Zorin / System76</text>
+              <text x="40" y="238" style="font-size:9.5px;fill:var(--muted)">Win10 停服带来迁移窗口</text>
+              <text x="40" y="253" style="font-size:9.5px;fill:var(--muted)">信创桌面：麒麟约 70% <tspan class="ev c">C</tspan></text>
+              <text x="40" y="268" style="font-size:9.5px;fill:var(--muted)">消费级付费通道几乎不存在</text>
+    
+              <rect x="326" y="48" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="340" y="72" style="font-size:13px;font-weight:700;fill:var(--ink)">② 服务器 / 数据中心</text>
+              <text x="340" y="89" style="font-size:10px;fill:var(--muted)">长期稳定 · CentOS 迁移 · 多架构</text>
+              <rect x="340" y="99" width="258" height="1" style="fill:var(--line)"/>
+              <text x="340" y="116" style="font-size:10.5px;fill:var(--ink2)">RHEL · Rocky · Alma · Ubuntu Server</text>
+              <text x="340" y="134" style="font-size:10.5px;fill:var(--ink2)">openEuler · Anolis · TencentOS · KOS</text>
+              <rect x="340" y="146" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="348" y="160" style="font-size:10px;fill:#fff">Red Hat (IBM)</text>
+              <rect x="464" y="146" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="472" y="160" style="font-size:10px;fill:#fff">麒麟软件</text>
+              <rect x="340" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="348" y="186" style="font-size:10px;fill:#fff">麒麟信安</text>
+              <rect x="464" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="472" y="186" style="font-size:10px;fill:#fff">阿里云 / 龙蜥</text>
+              <rect x="340" y="198" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="348" y="212" style="font-size:10px;fill:#fff">腾讯 / OpenCloudOS</text>
+              <rect x="464" y="198" width="118" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="472" y="212" style="font-size:10px;fill:#fff">openEuler 社区</text>
+              <text x="340" y="238" style="font-size:9.5px;fill:var(--muted)">openEuler 新增份额 57.3%（2025）</text>
+              <text x="340" y="253" style="font-size:9.5px;fill:var(--muted)">RHEL 占企业 Linux 服务器 43.1%</text>
+              <text x="340" y="268" style="font-size:9.5px;fill:var(--muted)">社区版 + 商业发行版双轨</text>
+    
+              <rect x="626" y="48" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="640" y="72" style="font-size:13px;font-weight:700;fill:var(--ink)">③ 移动端</text>
+              <text x="640" y="89" style="font-size:10px;fill:var(--muted)">应用生态 · 跨端协同 · 隐私权限</text>
+              <rect x="640" y="99" width="258" height="1" style="fill:var(--line)"/>
+              <text x="640" y="116" style="font-size:10.5px;fill:var(--ink2)">Android / AOSP · iOS · HarmonyOS</text>
+              <text x="640" y="134" style="font-size:10.5px;fill:var(--ink2)">GrapheneOS（隐私向）</text>
+              <rect x="640" y="146" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="648" y="160" style="font-size:10px;fill:#fff">Google</text>
+              <rect x="764" y="146" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="772" y="160" style="font-size:10px;fill:#fff">Apple</text>
+              <rect x="640" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="648" y="186" style="font-size:10px;fill:#fff">华为 HarmonyOS</text>
+              <rect x="764" y="172" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="772" y="186" style="font-size:10px;fill:#fff">GrapheneOS</text>
+              <text x="640" y="216" style="font-size:9.5px;fill:var(--muted)">鸿蒙终端 1.03 亿台（2026-12）</text>
+              <text x="640" y="231" style="font-size:9.5px;fill:var(--muted)">注册开发者 1200 万 · 应用 46 万</text>
+              <text x="640" y="246" style="font-size:9.5px;fill:var(--muted)">中国手机 OS 份额口径：19% / 24%</text>
+              <text x="640" y="261" style="font-size:9.5px;fill:var(--muted)">（分母不同，见第八章）</text>
+    
+              <rect x="926" y="48" width="288" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="940" y="72" style="font-size:13px;font-weight:700;fill:var(--ink)">④ 嵌入式 / IoT / RTOS</text>
+              <text x="940" y="89" style="font-size:10px;fill:var(--muted)">可裁剪 · 低功耗 · 确定响应</text>
+              <rect x="940" y="99" width="260" height="1" style="fill:var(--line)"/>
+              <text x="940" y="116" style="font-size:10.5px;fill:var(--ink2)">FreeRTOS · Zephyr · ThreadX</text>
+              <text x="940" y="134" style="font-size:10.5px;fill:var(--ink2)">RT-Thread · LiteOS · SylixOS</text>
+              <rect x="940" y="146" width="124" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="948" y="160" style="font-size:10px;fill:#fff">Wind River</text>
+              <rect x="1070" y="146" width="124" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="1078" y="160" style="font-size:10px;fill:#fff">BlackBerry QNX</text>
+              <rect x="940" y="172" width="124" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="948" y="186" style="font-size:10px;fill:#fff">翼辉 SylixOS</text>
+              <rect x="1070" y="172" width="124" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="1078" y="186" style="font-size:10px;fill:#fff">睿赛德 RT-Thread</text>
+              <rect x="940" y="198" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="948" y="212" style="font-size:10px;fill:#fff">Amazon FreeRTOS</text>
+              <rect x="1070" y="198" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="1078" y="212" style="font-size:10px;fill:#fff">Zephyr / Eclipse</text>
+              <text x="940" y="238" style="font-size:9.5px;fill:var(--muted)">Wind River RTOS 全球收入份额 32.8%</text>
+              <text x="940" y="253" style="font-size:9.5px;fill:var(--muted)">RT-Thread 装机 25 亿台 · 开发者 30 万</text>
+              <text x="940" y="268" style="font-size:9.5px;fill:var(--muted)">认证周期 2—3 年构成高壁垒</text>
+            </g>
+    
+            <!-- 行2 -->
+            <g>
+              <rect x="26" y="292" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="40" y="316" style="font-size:13px;font-weight:700;fill:var(--ink)">⑤ 云基础设施 / 容器宿主</text>
+              <text x="40" y="333" style="font-size:10px;fill:var(--muted)">不可变 · 最小攻击面 · 原子回滚</text>
+              <rect x="40" y="343" width="258" height="1" style="fill:var(--line)"/>
+              <text x="40" y="360" style="font-size:10.5px;fill:var(--ink2)">Bottlerocket · Flatcar · Talos Linux</text>
+              <text x="40" y="378" style="font-size:10.5px;fill:var(--ink2)">COS · Fedora CoreOS · MicroOS</text>
+              <rect x="40" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="48" y="404" style="font-size:10px;fill:#fff">AWS</text>
+              <rect x="164" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="172" y="404" style="font-size:10px;fill:#fff">CNCF Flatcar</text>
+              <rect x="40" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="48" y="430" style="font-size:10px;fill:#fff">Sidero / Talos</text>
+              <rect x="164" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="172" y="430" style="font-size:10px;fill:#fff">Google COS</text>
+              <rect x="40" y="442" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="48" y="456" style="font-size:10px;fill:#fff">阿里云 / 腾讯云</text>
+              <text x="40" y="482" style="font-size:9.5px;fill:var(--muted)">Talos：少于 50 个二进制</text>
+              <text x="40" y="497" style="font-size:9.5px;fill:var(--muted)">Ubuntu / Flatcar：2000+</text>
+              <text x="40" y="512" style="font-size:9.5px;fill:var(--muted)">与编排器版本强绑定</text>
+    
+              <rect x="326" y="292" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="340" y="316" style="font-size:13px;font-weight:700;fill:var(--ink)">⑥ 实时 / 安全关键</text>
+              <text x="340" y="333" style="font-size:10px;fill:var(--muted)">确定性调度 · 功能安全 · 隔离</text>
+              <rect x="340" y="343" width="258" height="1" style="fill:var(--line)"/>
+              <text x="340" y="360" style="font-size:10.5px;fill:var(--ink2)">QNX · VxWorks · INTEGRITY</text>
+              <text x="340" y="378" style="font-size:10.5px;fill:var(--ink2)">PikeOS · seL4 · SafeRTOS</text>
+              <rect x="340" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="348" y="404" style="font-size:10px;fill:#fff">BlackBerry QNX</text>
+              <rect x="464" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="472" y="404" style="font-size:10px;fill:#fff">Wind River</text>
+              <rect x="340" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="348" y="430" style="font-size:10px;fill:#fff">Green Hills</text>
+              <rect x="464" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="472" y="430" style="font-size:10px;fill:#fff">SYSGO PikeOS</text>
+              <rect x="340" y="442" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="348" y="456" style="font-size:10px;fill:#fff">翼辉 SylixOS</text>
+              <rect x="464" y="442" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="472" y="456" style="font-size:10px;fill:#fff">RT-Thread Safety</text>
+              <text x="340" y="482" style="font-size:9.5px;fill:var(--muted)">RT-Thread Safety 三认证（厂商口径）</text>
+              <text x="340" y="497" style="font-size:9.5px;fill:var(--muted)">QNX FY25 收入 2.36 亿美元</text>
+              <text x="340" y="512" style="font-size:9.5px;fill:var(--muted)">认证范围须核对原件</text>
+    
+              <rect x="626" y="292" width="286" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="640" y="316" style="font-size:13px;font-weight:700;fill:var(--ink)">⑦ 车用 OS</text>
+              <text x="640" y="333" style="font-size:10px;fill:var(--muted)">车控实时 · 座舱生态 · 全域融合</text>
+              <rect x="640" y="343" width="258" height="1" style="fill:var(--line)"/>
+              <text x="640" y="360" style="font-size:10.5px;fill:var(--ink2)">QNX · VxWorks · Android Automotive</text>
+              <text x="640" y="378" style="font-size:10.5px;fill:var(--ink2)">NeuSAR · FusionOS · 鸿蒙车机</text>
+              <rect x="640" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-1);opacity:.88"/><text x="648" y="404" style="font-size:10px;fill:#fff">QNX</text>
+              <rect x="764" y="390" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="772" y="404" style="font-size:10px;fill:#fff">东软睿驰</text>
+              <rect x="640" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="648" y="430" style="font-size:10px;fill:#fff">诚迈 FusionOS</text>
+              <rect x="764" y="416" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="772" y="430" style="font-size:10px;fill:#fff">斑马智行</text>
+              <rect x="640" y="442" width="118" height="20" rx="4" style="fill:var(--viz-series-5);opacity:.88"/><text x="648" y="456" style="font-size:10px;fill:#fff">睿赛德程翧</text>
+              <rect x="764" y="442" width="118" height="20" rx="4" style="fill:var(--viz-series-2);opacity:.9"/><text x="772" y="456" style="font-size:10px;fill:#fff">华为车机</text>
+              <text x="640" y="482" style="font-size:9.5px;fill:var(--muted)">武汉睿驰 2025 营收近 1 亿</text>
+              <text x="640" y="497" style="font-size:9.5px;fill:var(--muted)">研发人员占比 84.5%</text>
+              <text x="640" y="512" style="font-size:9.5px;fill:var(--muted)">云 OS 在手订单千万级台套</text>
+    
+              <rect x="926" y="292" width="288" height="228" rx="8" style="fill:var(--chip);stroke:var(--line)"/>
+              <text x="940" y="316" style="font-size:13px;font-weight:700;fill:var(--ink)">⑧ 开源根社区 / 治理层</text>
+              <text x="940" y="333" style="font-size:10px;fill:var(--muted)">技术源头 · 兼容性测评 · 生态协同</text>
+              <rect x="940" y="343" width="260" height="1" style="fill:var(--line)"/>
+              <text x="940" y="360" style="font-size:10.5px;fill:var(--ink2)">五大国内根社区 + 国际基金会</text>
+              <rect x="940" y="390" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="948" y="404" style="font-size:10px;fill:#fff">openEuler</text>
+              <rect x="1070" y="390" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="1078" y="404" style="font-size:10px;fill:#fff">OpenHarmony</text>
+              <rect x="940" y="416" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="948" y="430" style="font-size:10px;fill:#fff">龙蜥 Anolis</text>
+              <rect x="1070" y="416" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="1078" y="430" style="font-size:10px;fill:#fff">OpenCloudOS</text>
+              <rect x="940" y="442" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="948" y="456" style="font-size:10px;fill:#fff">openKylin</text>
+              <rect x="1070" y="442" width="124" height="20" rx="4" style="fill:var(--viz-series-4);opacity:.88"/><text x="1078" y="456" style="font-size:10px;fill:#fff">CNCF / Linux 基金会</text>
+              <text x="940" y="482" style="font-size:9.5px;fill:var(--muted)">OpenHarmony 代码 1.5 亿行</text>
+              <text x="940" y="497" style="font-size:9.5px;fill:var(--muted)">贡献者 1.45 万 · 捐赠者 52 家</text>
+              <text x="940" y="512" style="font-size:9.5px;fill:var(--muted)">行业发行版 120+ 家</text>
+            </g>
+    
+            <rect x="26" y="536" width="1188" height="1" style="fill:var(--line)"/>
+            <text x="26" y="562" style="font-size:12.5px;font-weight:700;fill:var(--ink2)">横向观察：三个结构性事实</text>
+            <rect x="26" y="576" width="382" height="96" rx="7" style="fill:#faf6ee;stroke:#ecdcbf"/>
+            <text x="40" y="598" style="font-size:11.5px;font-weight:700;fill:var(--viz-series-1)">① 收入体量差两个数量级</text>
+            <text x="40" y="617" style="font-size:10.5px;fill:var(--ink2)">Microsoft 2817 亿美元 vs 麒麟软件 16.32 亿元。</text>
+            <text x="40" y="635" style="font-size:10.5px;fill:var(--ink2)">国产 OS 厂商的收入底盘来自政企预算，</text>
+            <text x="40" y="652" style="font-size:10.5px;fill:var(--ink2)">不在消费级市场。</text>
+            <rect x="428" y="576" width="382" height="96" rx="7" style="fill:#eef4f8;stroke:#d6e3ed"/>
+            <text x="442" y="598" style="font-size:11.5px;font-weight:700;fill:var(--viz-series-2)">② 同一场景也存在分层</text>
+            <text x="442" y="617" style="font-size:10.5px;fill:var(--ink2)">服务器既有 RHEL 订阅制，也有 openEuler</text>
+            <text x="442" y="635" style="font-size:10.5px;fill:var(--ink2)">社区版 + 20 余家 OSV 商业发行版；</text>
+            <text x="442" y="652" style="font-size:10.5px;fill:var(--ink2)">不是单一替代品，而是生态位分工。</text>
+            <rect x="830" y="576" width="384" height="96" rx="7" style="fill:#eaf2ed;stroke:#d5e5dc"/>
+            <text x="844" y="598" style="font-size:11.5px;font-weight:700;fill:var(--viz-series-4)">③ 新机会集中在"交叉带"</text>
+            <text x="844" y="617" style="font-size:10.5px;fill:var(--ink2)">开源鸿蒙行业发行版、AI + OS、车云协同、</text>
+            <text x="844" y="635" style="font-size:10.5px;fill:var(--ink2)">不可变基础设施——均为大厂尚未完全</text>
+            <text x="844" y="652" style="font-size:10.5px;fill:var(--ink2)">覆盖、初创可切入的缝隙。</text>
+          </g>
+        </svg>
+    <div class="src">图内份额与装机数据为公开披露口径，布局与归类为本报告分析判断；详细条目与口径见下方产品全景表及报告末章。</div>
+  </details>
 
   <div class="product-toolbar">
     <div class="search-box">
