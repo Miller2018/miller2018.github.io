@@ -1,0 +1,2614 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="操作系统行业全景调研报告 2026：全球与中国市场规模、12 个细分场景、约 500 亿美元 OS 软件收入、99 家公司与生存策略。">
+<title>OS 行业全景调研报告 2026：市场盘子、细分场景与厂商策略</title>
+<style>
+:root{
+  --bg:#f5f7f8;
+  --paper:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-soft:#f1f5f9;
+  --teal:#0f766e;
+  --teal-2:#14b8a6;
+  --teal-soft:#ccfbf1;
+  --teal-pale:#f0fdfa;
+  --amber:#b45309;
+  --amber-2:#f59e0b;
+  --amber-soft:#fef3c7;
+  --amber-pale:#fffbeb;
+  --rose:#be123c;
+  --rose-soft:#ffe4e6;
+  --rose-pale:#fff1f2;
+  --blue:#1d4ed8;
+  --blue-soft:#dbeafe;
+  --blue-pale:#eff6ff;
+  --navy:#08111f;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(15,23,42,.055);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.12);
+  --max:1480px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 460px at 92% -8%,rgba(20,184,166,.10),transparent 62%),
+    radial-gradient(760px 520px at -12% 18%,rgba(245,158,11,.065),transparent 62%);
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 4px;color:#334155}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip-link:focus{top:12px}
+
+/* top bar */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-2),var(--amber-2));z-index:80;box-shadow:0 0 12px rgba(20,184,166,.45)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.8)}
+.topbar-inner{max-width:var(--max);margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:18px}
+.site-home{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap;transition:.2s}
+.site-home:hover{border-color:#99f6e4;background:var(--teal-pale);color:var(--teal);text-decoration:none}
+.site-home-arrow{font-size:14px;line-height:1}
+.site-home-text-short{display:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#0e7490);position:relative;box-shadow:0 6px 16px rgba(15,118,110,.28)}
+.brand-mark::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;border-radius:3px;background:#ccfbf1;box-shadow:0 6px 0 rgba(204,251,241,.65),0 12px 0 rgba(204,251,241,.35)}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.08em;line-height:1.2}
+.topnav{display:flex;gap:2px;overflow:auto;scrollbar-width:none;min-width:0}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:7px 10px;border-radius:999px;color:#475569;font-size:12.5px;white-space:nowrap;font-weight:600}
+.topnav a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.topnav a.active{background:var(--teal-soft);color:var(--teal)}
+.mobile-nav{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 8px;font-size:11px;color:#334155;max-width:124px;flex:0 0 auto;min-width:0}
+.mobile-nav:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:650;white-space:nowrap;transition:.2s}
+.btn:hover{border-color:#cbd5e1;background:#f8fafc;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#115e59}
+.btn .icon{width:16px;height:16px}
+
+/* layout */
+.layout{max-width:var(--max);margin:0 auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
+.sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.toc-card{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.toc-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 10px 8px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;color:#475569;font-size:12.5px;line-height:1.4;font-weight:600}
+.toc a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.toc a.active{background:var(--teal-soft);color:var(--teal)}
+.toc .n{width:20px;font-size:10px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.toc a.active .n{color:var(--teal)}
+.sidebar-note{margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#115e59);color:#ccfbf1;font-size:12px;line-height:1.65}
+.sidebar-note b{display:block;color:#fff;margin-bottom:4px}
+main{min-width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#08111f 0%,#0c2424 52%,#123c36 100%);color:#e6fffb;padding:52px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;box-shadow:var(--shadow-lg)}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+  -webkit-mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.34),transparent 66%);filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#5eead4}
+.eyebrow::before{content:"";width:26px;height:1px;background:#5eead4;opacity:.7}
+.hero h1{font-size:clamp(34px,4.2vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.035em;font-weight:850}
+.hero h1 span{color:#5eead4}
+.hero-lead{color:#b9d8d3;font-size:15.5px;max-width:660px;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-tag{border:1px solid rgba(94,234,212,.26);background:rgba(15,118,110,.24);color:#ccfbf1;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:650}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:12px 13px;backdrop-filter:blur(6px)}
+.hero-stat b{display:block;font-size:24px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero-stat span{display:block;font-size:10.5px;color:#8fc7c0;margin-top:3px;letter-spacing:.04em}
+.hero-visual{display:flex;align-items:center;justify-content:center;perspective:900px}
+.stack-visual{width:100%;max-width:390px;display:flex;flex-direction:column;gap:9px;transform:rotate(-2.5deg)}
+.stack-layer{position:relative;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
+.stack-layer:nth-child(1){margin-right:0}
+.stack-layer:nth-child(2){margin-right:16px}
+.stack-layer:nth-child(3){margin-right:32px}
+.stack-layer:nth-child(4){margin-right:48px}
+.stack-layer:nth-child(5){margin-right:64px}
+.stack-tag{width:42px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:850;color:#062a27;background:#5eead4;letter-spacing:.02em}
+.stack-layer:nth-child(2) .stack-tag{background:#99f6e4}
+.stack-layer:nth-child(3) .stack-tag{background:#a7f3d0}
+.stack-layer:nth-child(4) .stack-tag{background:#fde68a}
+.stack-layer:nth-child(5) .stack-tag{background:#fca5a5}
+.stack-name{font-size:13px;font-weight:750;color:#f0fdfa;line-height:1.3}
+.stack-desc{font-size:10.5px;color:#9bc9c2;line-height:1.4;margin-top:2px}
+.hero-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.10);padding-top:18px;margin-top:4px;font-size:11px;color:#8fc7c0}
+.hero-foot .dot-sep{width:3px;height:3px;border-radius:50%;background:#5eead4;opacity:.6}
+
+/* section */
+.section{margin:76px 0 0}
+.section-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.section-num{font-size:42px;font-weight:850;color:#cbd5e1;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;min-width:52px}
+.section-head h2{font-size:clamp(24px,3vw,34px);margin:0;line-height:1.18;letter-spacing:-.025em}
+.section-head p{margin:7px 0 0;color:var(--muted);max-width:900px;font-size:14px}
+.section-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
+.section-kicker::before{content:"";width:18px;height:1px;background:var(--teal);opacity:.65}
+
+/* generic */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:24px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:11.5px;border:1px solid #e2e8f0;white-space:nowrap}
+.chip.teal{background:var(--teal-pale);border-color:#99f6e4;color:#0f766e}
+.chip.amber{background:var(--amber-pale);border-color:#fde68a;color:#92400e}
+.chip.blue{background:var(--blue-pale);border-color:#bfdbfe;color:#1e40af}
+.chip.rose{background:var(--rose-pale);border-color:#fecdd3;color:#9f1239}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:7px;font-size:10.5px;font-weight:750;white-space:nowrap}
+.badge.high{background:#dcfce7;color:#166534}
+.badge.mid{background:#fef3c7;color:#92400e}
+.badge.low{background:#fee2e2;color:#991b1b}
+.badge.info{background:#dbeafe;color:#1e40af}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:10.5px}
+.callout{display:flex;gap:14px;border-radius:15px;padding:16px 18px;border:1px solid;font-size:13.5px;line-height:1.7}
+.callout .icon{flex:0 0 auto;margin-top:2px}
+.callout.teal{background:var(--teal-pale);border-color:#99f6e4}
+.callout.amber{background:var(--amber-pale);border-color:#fde68a}
+.callout.rose{background:var(--rose-pale);border-color:#fecdd3}
+.callout.blue{background:var(--blue-pale);border-color:#bfdbfe}
+.callout b{color:#0f172a}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:28px 0}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+/* summary */
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.summary-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 18px 16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.summary-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.summary-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--teal-pale);color:var(--teal);font-size:11px;font-weight:850;margin-bottom:10px}
+.summary-card h3{font-size:14.5px;line-height:1.4;margin:0 0 6px;letter-spacing:-.01em}
+.summary-card p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65}
+.summary-card::after{content:"";position:absolute;right:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.12),transparent 70%)}
+
+/* stack section */
+.stack-card{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;padding:24px}
+.layer-stack{display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:60px 1.1fr 1.35fr;gap:12px;align-items:center;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.layer:nth-child(1){background:#f0fdfa;border-color:#99f6e4}
+.layer:nth-child(2){background:#f7fefd;border-color:#ccfbf1}
+.layer:nth-child(3){background:#fffdf5;border-color:#fde68a}
+.layer:nth-child(4){background:#fff7f7;border-color:#fecdd3}
+.layer:nth-child(5){background:#f8fafc;border-color:#e2e8f0}
+.layer-tag{width:54px;height:30px;border-radius:8px;display:grid;place-items:center;background:#0f766e;color:#fff;font-size:11px;font-weight:850}
+.layer:nth-child(2) .layer-tag{background:#0d9488}
+.layer:nth-child(3) .layer-tag{background:#b45309}
+.layer:nth-child(4) .layer-tag{background:#be123c}
+.layer:nth-child(5) .layer-tag{background:#475569}
+.layer h4{margin:0;font-size:13px;line-height:1.35}
+.layer p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+.layer .examples{font-size:11.5px;color:#334155;line-height:1.45}
+.layer .examples b{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+/* heatmap */
+.heatmap-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.heatmap{width:100%;border-collapse:separate;border-spacing:0;min-width:780px;font-size:12px}
+.heatmap th{position:sticky;top:0;background:#f8fafc;color:#475569;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+.heatmap th:first-child{text-align:left;padding-left:16px}
+.heatmap td{padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:center}
+.heatmap td:first-child{text-align:left;font-weight:700;color:#1e293b;padding-left:16px;white-space:nowrap}
+.heatmap tr:last-child td{border-bottom:0}
+.heatmap tr:hover td{background:#f8fafc}
+.heat{display:inline-flex;align-items:center;justify-content:center;width:40px;height:26px;border-radius:8px;font-size:10.5px;font-weight:750;letter-spacing:.02em}
+.heat.h{background:#0f766e;color:#fff}
+.heat.m{background:#fde68a;color:#78350f}
+.heat.l{background:#f1f5f9;color:#94a3b8}
+.heat-note{font-size:10.5px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;color:var(--muted)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* scenario */
+.scenario-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.filter-btn{border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;transition:.2s}
+.filter-btn:hover{border-color:#94a3b8;color:var(--ink)}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.scenario-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px 20px 18px 23px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.scenario-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.scenario-card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--accent,var(--teal))}
+.scenario-top{display:flex;align-items:center;gap:11px}
+.scenario-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg,var(--teal-pale));color:var(--icon-fg,var(--teal));flex:0 0 auto}
+.scenario-icon .icon{width:22px;height:22px}
+.scenario-card h3{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.scenario-kicker{font-size:10.5px;color:var(--muted);margin-top:1px}
+.scenario-lead{font-size:13px;color:#334155;margin:13px 0 10px;line-height:1.65}
+.scenario-note{margin:11px 0 0;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line-soft);font-size:11.5px;color:#475569;line-height:1.55}
+.scenario-note b{color:#0f172a}
+.scenario-card details{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.scenario-card summary{cursor:pointer;color:var(--teal);font-weight:750;font-size:12px;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.scenario-card summary::-webkit-details-marker{display:none}
+.scenario-card summary::after{content:"＋";font-size:12px}
+.scenario-card details[open] summary::after{content:"－"}
+.scenario-detail{font-size:12px;color:#475569;line-height:1.7;margin-top:10px}
+.scenario-detail ul{margin:0;padding-left:17px}
+.scenario-detail li{margin:4px 0}
+.mini-table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
+.mini-table th,.mini-table td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+.mini-table th{background:#f8fafc;font-size:10.5px;color:#475569}
+
+/* products */
+.product-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.search-box{position:relative;flex:1;min-width:220px}
+.search-box .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#94a3b8}
+.search-box input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px 9px 35px;font-size:12.5px;color:var(--ink);outline:none}
+.search-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.count-label{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.product-group{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:9px;overflow:hidden;box-shadow:var(--shadow)}
+.product-group summary{cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:750;font-size:13.5px;list-style:none;background:#fff}
+.product-group summary::-webkit-details-marker{display:none}
+.product-group summary:hover{background:#f8fafc}
+.product-group summary .g-num{width:26px;height:26px;border-radius:7px;background:var(--teal-pale);color:var(--teal);display:grid;place-items:center;font-size:10.5px;font-weight:850}
+.product-group summary .g-count{margin-left:auto;background:#f1f5f9;color:#64748b;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700}
+.table-wrap{overflow:auto;border-top:1px solid var(--line-soft)}
+.data-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.data-table th{position:sticky;top:0;z-index:1;background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.data-table td{padding:8px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.55}
+.data-table tr:last-child td{border-bottom:0}
+.data-table tr:hover td{background:#f8fafc}
+.data-table td:first-child{font-weight:650;color:#1e293b;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#94a3b8}
+.status.active::before{background:#16a34a}
+.status.maint::before{background:#d97706}
+.status.eol::before{background:#dc2626}
+.status.early::before{background:#2563eb}
+
+/* charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.chart-card{padding:20px 22px}
+.chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.chart-title h3{font-size:15px;margin:0;letter-spacing:-.01em}
+.chart-title span{font-size:10.5px;color:var(--muted)}
+.chart-sub{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:108px 1fr 78px;gap:9px;align-items:center;margin:6px 0}
+.bar-label{font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#334155}
+.bar-track{height:13px;background:#f1f5f9;border-radius:999px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:999px;background:var(--bar-color,var(--teal));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-value{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.chart-axis{display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;margin:6px 0 0 117px;padding-right:88px}
+
+/* companies */
+.company-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.select-box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12px;color:#334155;outline:none}
+.select-box:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;user-select:none}
+.toggle input{accent-color:var(--teal)}
+.company-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.company-table{width:100%;border-collapse:collapse;min-width:1060px;font-size:11.5px}
+.company-table th{position:sticky;top:0;z-index:2;background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.company-table td{padding:8px 9px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+.company-table tr:hover td{background:#f8fafc}
+.company-name{font-weight:750;color:#0f172a;font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.company-meta{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.key-badge{background:#fef3c7;color:#92400e;border-radius:5px;padding:1px 5px;font-size:9px;font-weight:800;letter-spacing:.04em}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.conf{font-size:9.5px;font-weight:750;padding:1px 5px;border-radius:5px;white-space:nowrap}
+.conf.high{background:#dcfce7;color:#166534}
+.conf.mid{background:#fef3c7;color:#92400e}
+.conf.low{background:#fee2e2;color:#991b1b}
+.table-note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* strategy */
+.profit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.profit-card{padding:18px;border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.profit-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--teal-pale);color:var(--teal);margin-bottom:10px}
+.profit-card h3{font-size:14px;margin:0 0 4px}
+.profit-card p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.55}
+.profit-card .who{display:block;margin-top:8px;font-size:10.5px;color:#334155}
+.strategy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.strategy-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.strategy-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.strategy-card .num-bg{position:absolute;right:10px;top:-14px;font-size:62px;font-weight:900;color:#f1f5f9;line-height:1;letter-spacing:-.06em;pointer-events:none}
+.strategy-card h3{position:relative;font-size:15px;margin:0 0 3px;letter-spacing:-.01em}
+.strategy-card .rep{font-size:10.5px;color:var(--muted);margin-bottom:11px;line-height:1.5}
+.strategy-meta{display:grid;gap:7px;font-size:11.5px;position:relative}
+.strategy-meta div{display:grid;grid-template-columns:58px 1fr;gap:7px}
+.strategy-meta b{color:#64748b;font-size:10px;letter-spacing:.03em;padding-top:2px}
+.strategy-meta span{color:#334155;line-height:1.55}
+.strategy-foot{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--teal);font-weight:650;line-height:1.5;position:relative}
+.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.group-card{padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.group-card h3{font-size:13.5px;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.group-card h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.group-card ul{margin:0;padding-left:16px;font-size:11.5px;color:#475569;line-height:1.65}
+.group-card li{margin:3px 0}
+
+/* timeline */
+.timeline{position:relative;margin-left:8px;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),#cbd5e1)}
+.tl-item{position:relative;margin:0 0 16px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 0 0 3px #fff}
+.tl-item.hot::before{border-color:var(--rose)}
+.tl-item.future::before{border-color:var(--amber-2)}
+.tl-date{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.tl-item.hot .tl-date{color:var(--rose)}
+.tl-item.future .tl-date{color:var(--amber)}
+.tl-body{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:5px;box-shadow:var(--shadow)}
+.tl-body h3{font-size:13.5px;margin:0 0 3px}
+.tl-body p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.6}
+
+/* opportunities */
+.time-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.time-col{padding:16px;border-radius:15px;border:1px solid;background:#fff}
+.time-col.now{border-color:#fecdd3;background:var(--rose-pale)}
+.time-col.mid{border-color:#fde68a;background:var(--amber-pale)}
+.time-col.long{border-color:#bfdbfe;background:var(--blue-pale)}
+.time-col h3{font-size:12.5px;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.time-col p{font-size:10px;color:var(--muted);margin:0 0 9px}
+.time-col .chip{background:#fff}
+.opp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.opp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.opp-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--teal),var(--teal-2),transparent)}
+.opp-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.opp-card h3{font-size:15px;margin:0;line-height:1.35}
+.opp-tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.opp-tag.now{background:var(--rose-soft);color:#9f1239}
+.opp-tag.mid{background:var(--amber-soft);color:#92400e}
+.opp-tag.long{background:var(--blue-soft);color:#1e40af}
+.opp-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;font-size:11.5px}
+.opp-block b{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:3px}
+.opp-block p{margin:0;color:#334155;line-height:1.55}
+.opp-verdict{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--teal);font-weight:650;line-height:1.55}
+.rule-list{counter-reset:rule;display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0;padding:0;list-style:none}
+.rule-list li{position:relative;padding:12px 13px 12px 40px;background:#fff;border:1px solid var(--line);border-radius:11px;font-size:11.5px;color:#334155;line-height:1.6}
+.rule-list li::before{counter-increment:rule;content:counter(rule);position:absolute;left:12px;top:12px;width:19px;height:19px;border-radius:6px;background:var(--teal-pale);color:var(--teal);font-size:10px;font-weight:850;display:grid;place-items:center}
+
+/* risks */
+.fail-table{width:100%;border-collapse:collapse;font-size:12px}
+.fail-table th{background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line)}
+.fail-table td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:#334155}
+.fail-table tr:hover td{background:#fff7f7}
+.china-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.china-card{padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.china-card h3{font-size:13.5px;margin:0 0 7px}
+.china-card p{font-size:11.5px;color:#475569;margin:0 0 5px;line-height:1.6}
+.china-card p b{color:#0f172a}
+.gap-list{margin:0;padding-left:18px;font-size:12px;color:#475569;line-height:1.7}
+.gap-list li{margin:5px 0}
+
+/* decision */
+.question-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
+.question-card{padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center}
+.question-card b{display:block;font-size:18px;color:var(--teal);line-height:1.2;margin-bottom:4px}
+.question-card span{font-size:10.5px;color:#475569;line-height:1.4;display:block}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding:24px}
+.calc-row{display:grid;grid-template-columns:74px 1fr 36px;gap:10px;align-items:center;margin:11px 0}
+.calc-row label{font-size:11.5px;color:#334155;font-weight:650}
+.calc-row input[type=range]{width:100%;accent-color:var(--teal)}
+.calc-row output{font-size:12px;font-weight:800;color:var(--teal);text-align:right;font-variant-numeric:tabular-nums}
+.score-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f8fafc;border:1px solid var(--line);border-radius:15px;padding:20px}
+.score-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) 60%,#e2e8f0 0);position:relative;margin-bottom:12px}
+.score-ring::before{content:"";position:absolute;inset:12px;background:#f8fafc;border-radius:50%}
+.score-ring span{position:relative;font-size:34px;font-weight:850;letter-spacing:-.04em;color:var(--ink)}
+.score-ring small{position:relative;display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.score-verdict{font-size:13px;font-weight:750;color:var(--teal);line-height:1.4}
+.score-hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-card{padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.check-card h3{font-size:13.5px;margin:0 0 9px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check-list li{display:flex;gap:8px;font-size:11.5px;color:#475569;line-height:1.55}
+.check-list input{accent-color:var(--teal);margin-top:3px;flex:0 0 auto}
+
+/* sources */
+.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.source-link{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:11.5px;color:#334155}
+.source-link:hover{border-color:#99f6e4;background:var(--teal-pale);text-decoration:none}
+.source-link .icon{width:15px;height:15px;color:var(--teal);flex:0 0 auto}
+.source-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.footer{margin:64px 0 20px;padding:28px 0 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.backtop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal);box-shadow:var(--shadow-lg);display:grid;place-items:center;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--teal-pale)}
+.backtop .icon{width:18px;height:18px}
+
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr;padding:18px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:1fr;padding:40px}
+  .hero-visual{display:none}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .strategy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profit-grid{grid-template-columns:repeat(2,1fr)}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .question-grid{grid-template-columns:repeat(5,1fr)}
+}
+@media (max-width:860px){
+  .topnav{display:none}
+  .site-home-text-full{display:none}
+  .site-home-text-short{display:inline}
+  .mobile-nav{display:block;margin-left:auto}
+  .top-actions{margin-left:0}
+  .hero{padding:30px 24px;border-radius:22px}
+  .hero h1{font-size:36px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.scenario-grid,.chart-grid,.opp-grid,.group-grid,.check-grid,.china-grid,.source-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr}
+  .strategy-grid{grid-template-columns:1fr}
+  .profit-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .time-board{grid-template-columns:1fr}
+  .stack-card{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .question-grid{grid-template-columns:repeat(2,1fr)}
+  .layer{grid-template-columns:52px 1fr}
+  .layer .examples{grid-column:1/-1}
+  .section{margin-top:54px}
+  .section-head{gap:12px}
+  .section-num{font-size:32px;min-width:40px}
+  .hero-foot{font-size:10px}
+  .opp-body{grid-template-columns:1fr}
+  .rule-list{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .layout{padding:12px}
+  .topbar-inner{padding:0 14px;gap:10px}
+  .site-home{padding:6px 8px}
+  .brand small{display:none}
+  .mobile-nav{width:96px;max-width:96px;padding:6px 4px;font-size:10px}
+  .top-actions .btn span{display:none}
+  .top-actions .btn:first-child{display:none}
+  .top-actions .btn{padding:7px 8px}
+  .hero{padding:26px 18px}
+  .hero h1{font-size:31px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .section-head{display:block}
+  .section-num{font-size:28px;margin-bottom:4px}
+  .scenario-card{padding:17px 15px 15px 19px}
+  .bar-row{grid-template-columns:88px 1fr 68px}
+  .chart-axis{margin-left:97px;padding-right:76px}
+  .question-grid{grid-template-columns:1fr 1fr}
+  .kpi-row{grid-template-columns:1fr}
+  .footer{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  body::before,.topbar,.sidebar,.backtop,.progress,.hero-visual,.no-print{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .hero{background:#fff;color:#000;box-shadow:none;border:1px solid #ddd;padding:24px}
+  .hero h1 span{color:#0f766e}
+  .hero-lead,.hero-tag,.hero-foot{color:#333}
+  .hero-tag{border-color:#ccc;background:#f5f5f5}
+  .hero-stat{background:#f8f8f8;border-color:#ddd}
+  .hero-stat b,.hero-stat span{color:#000}
+  .section{margin-top:32px;break-inside:avoid}
+  .card,.scenario-card,.strategy-card,.opp-card,.tl-body,.group-card,.profit-card,.china-card{box-shadow:none;break-inside:avoid}
+  .scenario-detail{display:block!important}
+  details>summary{display:none}
+  details:not([open])>*{display:block}
+  a{color:#000}
+}
+/* market size */
+.ev{display:inline-block;min-width:17px;padding:0 4px;border-radius:4px;font-size:9.5px;font-weight:800;line-height:15px;text-align:center;vertical-align:1px;font-style:normal;letter-spacing:0}
+.ev.a{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.ev.b{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
+.ev.c{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.ev.i{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.cake-flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:8px;align-items:stretch;margin-top:6px}
+.cake-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.cake-step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cake,var(--teal))}
+.cake-step .ck{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.cake-step b{display:block;font-size:25px;line-height:1.15;letter-spacing:-.03em;margin:5px 0 4px;font-variant-numeric:tabular-nums}
+.cake-step p{margin:0;font-size:11.5px;color:#475569;line-height:1.6}
+.cake-step small{display:block;margin-top:7px;font-size:10px;color:var(--muted)}
+.cake-arrow{display:flex;align-items:center;justify-content:center;color:#94a3b8}
+.cake-arrow svg{width:22px;height:22px}
+.scenario-market{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:10px 0 0;padding:7px 10px;border-radius:9px;background:linear-gradient(90deg,rgba(15,118,110,.07),rgba(15,118,110,0));border:1px solid #e2f3f0;font-size:11px;color:#475569}
+.scenario-market b{color:#0f766e;font-size:12px;font-variant-numeric:tabular-nums}
+.cake-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:#334155}
+.cake-total b{font-size:14px;color:#0f172a}
+.china-vendor td:nth-child(-n+3){white-space:nowrap}
+@media(max-width:820px){
+  .cake-flow{grid-template-columns:1fr}
+  .cake-arrow{transform:rotate(90deg);height:20px}
+}
+.hero-stats-market{grid-template-columns:repeat(2,1fr)}
+.hero-stats-market .hero-stat b{white-space:nowrap}
+@media(max-width:560px){.hero-stats-market{grid-template-columns:repeat(2,1fr)}.hero-stats-market .hero-stat b{font-size:20px}.chart-title span{display:none}}
+@media(max-width:520px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.kpi-row{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .market-table{min-width:0}
+  .market-table thead{display:none}
+  .market-table tbody,.market-table tr,.market-table td{display:block}
+  .market-table tr{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:10px;background:#fff}
+  .market-table tr:hover td{background:transparent}
+  .market-table td{border:0;padding:3px 0;display:grid;grid-template-columns:82px 1fr;gap:8px;line-height:1.55}
+  .market-table td:first-child{display:block;font-size:14px;font-weight:750;color:#0f172a;padding:0 0 6px;white-space:normal;border-bottom:1px dashed var(--line-soft);margin-bottom:4px}
+  .market-table td::before{color:#64748b;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+  .market-table td .ev{justify-self:start}
+  .market-table td:nth-child(2)::before{content:"蛋糕"}
+  .market-table td:nth-child(3)::before{content:"增速"}
+  .market-table td:nth-child(4)::before{content:"付费方"}
+  .market-table td:nth-child(5)::before{content:"证据"}
+  .market-table td:nth-child(6)::before{content:"判断"}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="site-home" href="/" title="返回首页 · Miller's Notes" aria-label="返回首页 · Miller's Notes">
+      <span class="site-home-arrow" aria-hidden="true">←</span><span class="site-home-text-full">返回首页 · Miller's Notes</span><span class="site-home-text-short">首页</span>
+    </a>
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>OS 2026<small>行业全景 · 调研报告</small></span>
+    </a>
+    <nav class="topnav" aria-label="章节导航">
+      <a href="#summary">摘要</a>
+      <a href="#market">市场盘子</a>
+      <a href="#stack">坐标系</a>
+      <a href="#scenarios">场景</a>
+      <a href="#products">产品</a>
+      <a href="#companies">厂商</a>
+      <a href="#strategies">策略</a>
+      <a href="#timeline">时间线</a>
+      <a href="#opportunities">机会</a>
+      <a href="#risks">风险</a>
+      <a href="#decision">决策</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <select class="mobile-nav" id="mobileNav" aria-label="章节跳转">
+      <option value="">目录</option>
+      <option value="#summary">01 十二条主线</option>
+      <option value="#market">02 市场盘子</option>
+      <option value="#stack">03 OS 五层坐标系</option>
+      <option value="#scenarios">04 12 个场景</option>
+      <option value="#products">05 产品全景表</option>
+      <option value="#companies">06 99 家厂商</option>
+      <option value="#strategies">07 生存策略</option>
+      <option value="#timeline">08 2026 时间线</option>
+      <option value="#opportunities">09 10 个增长点</option>
+      <option value="#risks">10 风险与启示</option>
+      <option value="#decision">11 决策框架</option>
+      <option value="#sources">12 数据与来源</option>
+    </select>
+    <div class="top-actions">
+      <button class="btn" id="expandAll" type="button" title="展开或收起产品全景表">
+        <svg class="icon"><use href="#i-expand"/></svg><span>展开产品表</span>
+      </button>
+      <button class="btn primary" id="printBtn" type="button" title="打印或导出 PDF">
+        <svg class="icon"><use href="#i-print"/></svg><span>打印</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="目录">
+    <div class="toc-card">
+      <p class="toc-title">阅读地图</p>
+      <nav class="toc" id="toc">
+        <a href="#summary"><span class="n">01</span>十二条主线</a>
+        <a href="#market"><span class="n">02</span>市场盘子</a>
+        <a href="#stack"><span class="n">03</span>OS 五层坐标系</a>
+        <a href="#scenarios"><span class="n">04</span>12 个场景</a>
+        <a href="#products"><span class="n">05</span>产品全景表</a>
+        <a href="#companies"><span class="n">06</span>99 家厂商</a>
+        <a href="#strategies"><span class="n">07</span>生存策略</a>
+        <a href="#timeline"><span class="n">08</span>2026 时间线</a>
+        <a href="#opportunities"><span class="n">09</span>10 个增长点</a>
+        <a href="#risks"><span class="n">10</span>风险与启示</a>
+        <a href="#decision"><span class="n">11</span>决策框架</a>
+        <a href="#sources"><span class="n">12</span>数据与来源</a>
+      </nav>
+    </div>
+    <div class="sidebar-note">
+      <b>一句话结论</b>
+      操作系统是入口，不是终点。通用内核是公共品，收入分布在场景产品、认证服务、云与硬件四层。
+    </div>
+  </aside>
+
+  <main id="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 17.2 8.5 4 4 0 0 1 17 18H7Z"/></symbol>
+  <symbol id="i-edge" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.12.38.53.6 1 .6H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 16-1-5 2-4h12l2 4-1 5"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="16.5" r="1.2"/><circle cx="16.5" cy="16.5" r="1.2"/><path d="M6 11h12"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-mainframe" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3"/><circle cx="16" cy="15" r="1"/></symbol>
+  <symbol id="i-glasses" viewBox="0 0 24 24"><path d="M3 12h4l2-4h6l2 4h4"/><path d="M7 12v4a3 3 0 0 1-3 3H3v-7M17 12v4a3 3 0 0 0 3 3h1v-7"/><path d="M10 13h4"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 3h6"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 16h6M3 12v4M21 12v4"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5L3 7.5 12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4.9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 15h12v6H6z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+</svg>
+
+<section class="hero" id="top">
+  <div>
+    <span class="eyebrow">OS 系列 · 01 ｜ 2026 行业全景 · 市场结构与厂商策略</span>
+    <h1>OS 行业全景调研报告 <span>2026</span></h1>
+    <p class="hero-lead">从市场规模到细分场景，从产品到公司，从竞争结构到增长机会。把操作系统放回真实的商业坐标系：全球盘子有多大、钱在哪一层、增量从哪里来。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">12 个场景</span>
+      <span class="hero-tag">160+ 产品条目</span>
+      <span class="hero-tag">99 家公司</span>
+      <span class="hero-tag">10 种模式</span>
+      <span class="hero-tag">约 500 亿美元 OS 盘子</span>
+      <span class="hero-tag">10 个增长点</span>
+    </div>
+    <div class="hero-stats hero-stats-market">
+      <div class="hero-stat"><b>12</b><span>核心场景</span></div>
+      <div class="hero-stat"><b>99</b><span>代表性公司</span></div>
+      <div class="hero-stat"><b>≈500 亿美元</b><span>全球 OS 软件与许可收入</span></div>
+      <div class="hero-stat"><b>≈2 万亿美元</b><span>OS 组织的终端与云支出</span></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="stack-visual">
+      <div class="stack-layer"><span class="stack-tag">L4</span><div><div class="stack-name">认证 / 服务</div><div class="stack-desc">功能安全 · 信息安全 · 长期支持</div></div></div>
+      <div class="stack-layer"><span class="stack-tag">L3</span><div><div class="stack-name">生态 / 应用</div><div class="stack-desc">商店 · ISV · 开发者工具</div></div></div>
+      <div class="stack-layer"><span class="stack-tag">L2</span><div><div class="stack-name">平台 / 运行时</div><div class="stack-desc">容器 · AI 运行时 · 座舱</div></div></div>
+      <div class="stack-layer"><span class="stack-tag">L1</span><div><div class="stack-name">发行版 / BSP</div><div class="stack-desc">内核配置 · 驱动 · 镜像</div></div></div>
+      <div class="stack-layer"><span class="stack-tag">L0</span><div><div class="stack-name">内核 / Hypervisor</div><div class="stack-desc">调度 · 内存 · 隔离 · 驱动模型</div></div></div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span>数据核验：2026-12-03 · 营收口径：FY2025/FY2026 或 TTM · 私有公司为区间估计</span>
+    <span>阅读时间约 35 分钟 <span class="dot-sep"></span> 建议先读摘要，再按场景查表</span>
+  </div>
+</section>
+
+<section class="section" id="summary">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-kicker">Executive Summary</div>
+      <h2>先看十二条主线</h2>
+      <p>如果只读一页，读这里。每条都对应后文的场景、产品或公司证据。</p>
+    </div>
+  </div>
+
+  <div class="callout teal" style="margin-bottom:16px">
+    <svg class="icon"><use href="#i-layers"/></svg>
+    <div><b>一句话结论：</b>操作系统是入口，不是终点。通用内核已是公共品，收入分布在场景产品、认证服务、云与硬件四层；增量来自新硬件、新合规与新运维方式。</div>
+  </div>
+
+  <div class="kpi-row" style="margin-bottom:16px">
+    <div class="kpi"><b>≈500 亿美元</b><span>全球 OS 软件与许可收入（2025E）</span></div>
+    <div class="kpi"><b>167.6 亿美元</b><span>服务器 OS，约占 OS 软件收入 1/3</span></div>
+    <div class="kpi"><b>≈275 亿元</b><span>中国 OS 市场（狭义口径，2026E）</span></div>
+    <div class="kpi"><b>≈2 万亿美元</b><span>OS 组织的终端与云支出（数量级）</span></div>
+  </div>
+  <p class="table-note" style="margin:-6px 0 18px">四个数字口径不同，不可相加：前三个是 OS 软件/许可收入，最后一个是 OS 作为入口所组织的终端、云与应用支出。详见 <a href="#market">02 市场盘子</a>。</p>
+
+  <div class="summary-grid">
+    <article class="summary-card"><span class="summary-num">01</span><h3>竞争从“内核代码”转向“场景栈”</h3><p>芯片适配 + OS + 运行时 + 云 + 认证 + 服务，单靠内核无法形成商业护城河。</p></article>
+    <article class="summary-card"><span class="summary-num">02</span><h3>消费端三极 + 鸿蒙第四极</h3><p>iOS、Android、Windows 仍是三极；HarmonyOS 7 与鸿蒙 PC 让中国形成第四极，但海外生态仍是短板。</p></article>
+    <article class="summary-card"><span class="summary-num">03</span><h3>企业 Linux 进入“后 CentOS、后 VMware”</h3><p>RHEL 10.x、Ubuntu 26.04 LTS、SUSE、openEuler 26.09 争夺替换窗口，Rocky/Alma/Oracle Linux 继续分流。</p></article>
+    <article class="summary-card"><span class="summary-num">04</span><h3>云厂商 OS 成为默认基线</h3><p>Amazon Linux/Bottlerocket、Azure Linux、Google COS、Anolis/OpenCloudOS 用“云内最优”压缩传统发行版空间。</p></article>
+    <article class="summary-card"><span class="summary-num">05</span><h3>实时/安全 OS 靠认证定价</h3><p>QNX、VxWorks、INTEGRITY、PikeOS、LynxOS-178、DEOS、seL4 的护城河是证据链与工具链，不是功能列表。</p></article>
+    <article class="summary-card"><span class="summary-num">06</span><h3>汽车 OS 稳定三层</h3><p>安全 RTOS/Hypervisor + 座舱 OS + 智驾 OS/AUTOSAR；中国车企上层自建，底层仍依赖 QNX、Linux、AUTOSAR 与芯片厂。</p></article>
+    <article class="summary-card"><span class="summary-num">07</span><h3>AI 终端进入“系统级智能体”</h3><p>Apple Intelligence、Android/Gemini、HarmonyOS 小艺、Copilot+ PC 把模型调度、隐私与 Agent 权限下沉到 OS。</p></article>
+    <article class="summary-card"><span class="summary-num">08</span><h3>不可变/镜像化 OS 成为云边默认</h3><p>Bottlerocket、Talos、Flatcar、Ubuntu Core、SUSE Linux Micro、Kairos 用“API + 镜像 + 自动回滚”替代 SSH 运维。</p></article>
+    <article class="summary-card"><span class="summary-num">09</span><h3>开源治理与合规成为硬约束</h3><p>RHEL 源码政策、EU CRA（2027 起适用）、出口管制、信创目录都在改变选型逻辑。</p></article>
+    <article class="summary-card"><span class="summary-num">10</span><h3>增量机会在垂直产品化</h3><p>竞争焦点不在“再做一个通用发行版”，而在安全认证、AI 运行时、边缘生命周期、机密计算、RISC-V、机器人。</p></article>
+    <article class="summary-card"><span class="summary-num">11</span><h3>中国信创从“能替代”到“好用”</h3><p>麒麟、统信、openEuler、OpenHarmony 的竞争点转向生态、性能、行业方案与可维护性。</p></article>
+    <article class="summary-card"><span class="summary-num">12</span><h3>大型机/Unix 慢收缩、高粘性</h3><p>z/OS、AIX、NonStop、OS 2200、OpenVMS 的迁移成本与人才断层，反而是长期服务生意的来源。</p></article>
+  </div>
+
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card pad">
+      <div class="chip teal">5 分钟</div>
+      <h3 style="font-size:14px;margin:10px 0 4px">先读摘要</h3>
+      <p class="small muted" style="margin:0">建立 12 条判断，知道哪些结论有争议。</p>
+    </div>
+    <div class="card pad">
+      <div class="chip amber">10 分钟</div>
+      <h3 style="font-size:14px;margin:10px 0 4px">再看场景矩阵</h3>
+      <p class="small muted" style="margin:0">用“场景 × 层级”判断 OS 能力强度，避免跨场景比较。</p>
+    </div>
+    <div class="card pad">
+      <div class="chip blue">工具页</div>
+      <h3 style="font-size:14px;margin:10px 0 4px">需要时查产品/公司</h3>
+      <p class="small muted" style="margin:0">产品表可搜索，公司表可按场景筛选，支持只看重点 30 家。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="market">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-kicker">Market Size</div>
+      <h2>市场盘子：整个蛋糕有多大，切成了几块</h2>
+      <p>操作系统很少按“份”卖。看清盘子要分三层：OS 软件与许可收入（狭义）、OS 作为入口组织的终端与云支出（生态口径）、单一厂商可服务的细分市场（SAM）。三层不可相加，但必须一起看。</p>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-bottom:16px">
+    <div class="chart-title"><h3>三层蛋糕：从 2 万亿美元支出，到 500 亿美元 OS 收入</h3><span>2025E · 数量级</span></div>
+    <p class="chart-sub">最外层是 OS 所组织的硬件、云与应用支出；中间是真正记在“操作系统”科目下的软件与许可收入；最内层是单一厂商在一个细分市场里能触达的可服务市场。层与层之间是“价值捕获率”，不是同一口径的拆分。</p>
+    <div class="cake-flow">
+      <div class="cake-step" style="--cake:#94a3b8">
+        <div class="ck">生态口径 · 最外层</div>
+        <b>≈2 万亿美元</b>
+        <p>OS 作为入口组织的终端、服务器、汽车、设备与公有云支出。</p>
+        <small>PC + 手机 + 服务器 + 汽车电子 + 嵌入式 + 云资源，数量级估算</small>
+      </div>
+      <div class="cake-arrow"><svg class="icon"><use href="#i-arrow"/></svg></div>
+      <div class="cake-step" style="--cake:#0f766e">
+        <div class="ck">狭义口径 · 中间层</div>
+        <b>≈500 亿美元</b>
+        <p>全球 OS 软件、许可、订阅与支持收入，约占外层支出的 2.5%。</p>
+        <small>本报告测算：八个细分收入池相加，见下图</small>
+      </div>
+      <div class="cake-arrow"><svg class="icon"><use href="#i-arrow"/></svg></div>
+      <div class="cake-step" style="--cake:#d97706">
+        <div class="ck">可服务市场 · 最内层</div>
+        <b>55–65 亿美元</b>
+        <p>Linux 服务器 OS 的年度可服务市场，约占 OS 软件收入的 11%–13%。</p>
+        <small>167.6 亿美元 × 35% Linux 价值份额，建模区间</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card chart-card">
+      <div class="chart-title"><h3>500 亿美元怎么切：八个收入池</h3><span>亿美元 · 2025E</span></div>
+      <p class="chart-sub">条形长度按金额，右侧为金额与占 OS 软件收入的比重大致值。服务器是最大单块，桌面是第二块，二者合计超过一半。</p>
+      <div style="display:flex;height:24px;border-radius:6px;overflow:hidden;border:1px solid #e2e8f0;margin:0 0 6px" role="img" aria-label="OS 软件收入结构：服务器 33.5%，桌面 19%，嵌入式 11%，汽车 11%，大型机 10%，网络 7%，其他 5%，XR 3.5%">
+        <div style="width:33.5%;background:#0f766e" title="服务器/数据中心 33.5%"></div>
+        <div style="width:19%;background:#2563eb" title="桌面/工作站 19%"></div>
+        <div style="width:11%;background:#b45309" title="嵌入式/RTOS 11%"></div>
+        <div style="width:11%;background:#d97706" title="汽车 OS 11%"></div>
+        <div style="width:10%;background:#475569" title="大型机/Unix 10%"></div>
+        <div style="width:7%;background:#1d4ed8" title="网络设备 OS 7%"></div>
+        <div style="width:5%;background:#64748b" title="其他/区域专有 5%"></div>
+        <div style="width:3.5%;background:#6d28d9" title="XR/穿戴/TV 3.5%"></div>
+      </div>
+      <p class="table-note" style="margin:0 0 10px">同一块蛋糕的切分：面积即占比。逐项金额见下方条形。</p>
+      <div class="bar-row"><div class="bar-label">服务器/数据中心</div><div class="bar-track"><div class="bar-fill" style="width:100%;--bar-color:#0f766e"></div></div><div class="bar-value">167.6 · 33%</div></div>
+      <div class="bar-row"><div class="bar-label">桌面/工作站</div><div class="bar-track"><div class="bar-fill" style="width:56.7%;--bar-color:#2563eb"></div></div><div class="bar-value">≈95 · 19%</div></div>
+      <div class="bar-row"><div class="bar-label">嵌入式/RTOS</div><div class="bar-track"><div class="bar-fill" style="width:32.8%;--bar-color:#b45309"></div></div><div class="bar-value">≈55 · 11%</div></div>
+      <div class="bar-row"><div class="bar-label">汽车 OS</div><div class="bar-track"><div class="bar-fill" style="width:32.8%;--bar-color:#d97706"></div></div><div class="bar-value">≈55 · 11%</div></div>
+      <div class="bar-row"><div class="bar-label">大型机/Unix</div><div class="bar-track"><div class="bar-fill" style="width:29.8%;--bar-color:#475569"></div></div><div class="bar-value">≈50 · 10%</div></div>
+      <div class="bar-row"><div class="bar-label">网络设备 OS</div><div class="bar-track"><div class="bar-fill" style="width:20.9%;--bar-color:#1d4ed8"></div></div><div class="bar-value">≈35 · 7%</div></div>
+      <div class="bar-row"><div class="bar-label">其他/区域专有</div><div class="bar-track"><div class="bar-fill" style="width:14.9%;--bar-color:#64748b"></div></div><div class="bar-value">≈25 · 5%</div></div>
+      <div class="bar-row"><div class="bar-label">XR/穿戴/TV</div><div class="bar-track"><div class="bar-fill" style="width:10.7%;--bar-color:#6d28d9"></div></div><div class="bar-value">≈18 · 4%</div></div>
+      <div class="cake-total"><span>合计（本报告测算，四舍五入）</span><b>≈500 亿美元</b></div>
+      <p class="table-note" style="margin-top:8px">移动 OS 不在此图：Android 许可免费、iOS 不单独售卖，直接许可收入接近零；其价值体现在应用商店分成与广告，见下表。</p>
+      <details style="margin-top:6px">
+        <summary style="cursor:pointer;font-size:11px;color:#64748b;font-weight:650">测算方法（点开）</summary>
+        <ul class="gap-list" style="font-size:11px;margin-top:8px">
+          <li>服务器：以第三方研究 167.6 亿美元（2025）为锚点。</li>
+          <li>桌面：PC 出货 × 预装单价 + 企业授权 + 商用 Linux 订阅，扣除硬件。</li>
+          <li>嵌入式/RTOS：商业 RTOS + 商业嵌入式 Linux + 工具链收入归因。</li>
+          <li>汽车：QNX、AUTOSAR、Android Automotive、车规 Linux 的授权与中间件。</li>
+          <li>大型机/Unix：IBM z/OS、AIX、i，Oracle Solaris，HPE NonStop 等订阅。</li>
+          <li>网络：Cisco/Juniper/Arista/Nokia 的 NOS 软件与订阅，硬件捆绑部分按比例拆分。</li>
+          <li>XR/穿戴/TV：平台许可与内容分成中可归因到 OS 的部分。</li>
+          <li>其他：区域专有 OS、HPC 与工业专有系统。</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card pad">
+      <h3 style="font-size:15px;margin:0 0 8px">这个盘子怎么看才不走偏</h3>
+      <ul class="gap-list" style="font-size:12px">
+        <li><b>先看科目，再看总额。</b>客户预算里没有“买一个 OS”这一项，只有整机、订阅、支持、认证、云资源、迁移服务。OS 收入是这些科目的切片。</li>
+        <li><b>服务器是最大单块，也是最好的一块。</b>167.6 亿美元里 Linux 价值约 58.7 亿美元；付费意愿来自认证、生命周期与 24×7 支持，不是内核拷贝。</li>
+        <li><b>桌面第二，但增长最慢。</b>盘子约 95 亿美元，靠 OEM 预装与企业授权；短期变量是 Win10 退役后的换机与 AI PC。</li>
+        <li><b>移动盘子最大，却几乎不在 OS 科目里。</b>应用商店消费在 1,500 亿美元量级，OS 以“抽成+广告+预装”捕获价值。</li>
+        <li><b>增量不在存量池。</b>汽车、边缘、机器人、AI 基础设施与合规认证的增速，普遍是服务器 OS 的 2–4 倍，但基数小、口径碎。</li>
+      </ul>
+      <div class="callout amber" style="margin-top:12px">
+        <svg class="icon"><use href="#i-warning"/></svg>
+        <div><b>口径纪律：</b>500 亿美元是本报告按“软件与许可收入”测算的量级，不是任何一家机构的官方数字；不同机构对“OS 市场”是否含嵌入式、集成服务、云资源，差异可达 2 倍。</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;margin:28px 0 6px;letter-spacing:-.01em">12 个细分场景：各自的蛋糕、增速与付费方式</h3>
+  <p class="small muted" style="margin:0 0 12px">同一场景的“蛋糕”可能是 OS 许可、整机预装、云资源或应用分成，口径不同，<b>不可纵向相加</b>；只用于判断量级、增速与谁在付钱。</p>
+  <div class="table-wrap">
+    <table class="data-table market-table">
+      <thead><tr><th>场景</th><th>蛋糕量级（2025–2026）</th><th>增速</th><th>谁在付钱</th><th>证据</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>服务器/数据中心</td><td>167.6 亿美元（2034 年 292.9 亿）</td><td>6.4%</td><td>订阅、支持、认证、云计量</td><td><span class="ev b">B</span></td><td>OS 软件最大单块；Linux 价值份额 35% → 51.3%</td></tr>
+        <tr><td>桌面/工作站</td><td>约 95 亿美元（许可+预装+企业授权）</td><td>低个位数</td><td>OEM 预装、企业授权、支持</td><td><span class="ev c">C</span></td><td>存量替换；AI PC 与 Win10 退役是短期变量</td></tr>
+        <tr><td>移动/平板</td><td>许可≈0；应用商店消费约 1,500 亿美元</td><td>低个位数</td><td>商店分成、广告、预装</td><td><span class="ev b">B</span></td><td>盘子最大，但不在 OS 许可里；生态即收入</td></tr>
+        <tr><td>云/云原生</td><td>OS 不单独计价；公有云支出约 7,000 亿美元</td><td>15%+</td><td>云资源、托管 K8s、镜像市场</td><td><span class="ev b">B</span></td><td>OS 被折进云价格，独立 OSV 卖“跨云一致性”</td></tr>
+        <tr><td>汽车</td><td>约 50–60 亿美元（OS+中间件）</td><td>10–12%</td><td>版税、项目授权、车规认证</td><td><span class="ev c">C</span></td><td>SDV 增量最大；Tier1、芯片厂与车企三方强势</td></tr>
+        <tr><td>嵌入式/MCU/IoT</td><td>约 55 亿美元（RTOS+商业嵌入式 Linux）</td><td>8–10%</td><td>版税、授权、芯片绑定</td><td><span class="ev c">C</span></td><td>量大价低；OS 占 BOM 约 1–3%</td></tr>
+        <tr><td>边缘/分支</td><td>约 30–40 亿美元</td><td>12–15%</td><td>设备费、订阅、云管理</td><td><span class="ev c">C</span></td><td>管理费大于 OS 费；碎片化严重</td></tr>
+        <tr><td>实时/工业</td><td>约 25–35 亿美元</td><td>6–8%</td><td>授权、认证、长期支持</td><td><span class="ev c">C</span></td><td>认证即壁垒；毛利率可达 80%+</td></tr>
+        <tr><td>网络</td><td>约 35 亿美元（NOS 软件+订阅）</td><td>5–7%</td><td>随设备捆绑、软件订阅</td><td><span class="ev c">C</span></td><td>白盒与解耦长期侵蚀，软件价值占比上升</td></tr>
+        <tr><td>大型机/关键业务</td><td>约 45–60 亿美元</td><td>0–2%</td><td>订阅、长期支持、托管</td><td><span class="ev c">C</span></td><td>慢收缩、高粘性；迁移成本就是收入</td></tr>
+        <tr><td>XR/空间计算/穿戴</td><td>约 18 亿美元</td><td>15–20%</td><td>随硬件、内容分成</td><td><span class="ev c">C</span></td><td>基数小、形态未定；OS 随硬件分化</td></tr>
+        <tr><td>AI 终端/机器人</td><td>约 5–10 亿美元（OS/中间件）</td><td>25%+</td><td>平台授权、云服务、工具链</td><td><span class="ev i">推断</span></td><td>早期；标准与安全框架都未定</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">证据等级：<span class="ev a">A</span> 财报/官方披露；<span class="ev b">B</span> 第三方研究/权威媒体；<span class="ev c">C</span> 数据库/工商/本报告测算；<span class="ev i">推断</span> 研究判断。表中“蛋糕”不是同一科目，禁止加总。</p>
+
+  <h3 style="font-size:18px;margin:28px 0 10px;letter-spacing:-.01em">中国盘子：275 亿元，还是 586 亿元？</h3>
+  <div class="kpi-row" style="margin-bottom:12px">
+    <div class="kpi"><b>≈275 亿元</b><span>2026 中国 OS 市场，狭义口径</span></div>
+    <div class="kpi"><b>≈586 亿元</b><span>宽口径，含嵌入式与技术服务</span></div>
+    <div class="kpi"><b>≈38 亿美元</b><span>275 亿元折美元，约占全球 OS 软件 7%–8%</span></div>
+    <div class="kpi"><b>26.6 亿元</b><span>三家专业 OS 厂商 2025 年营收合计</span></div>
+  </div>
+  <div class="grid-2">
+    <div class="card pad">
+      <h3 style="font-size:14px;margin:0 0 8px">头部厂商：收入在恢复，但体量仍小</h3>
+      <table class="mini-table china-vendor" style="font-size:11.5px">
+        <thead><tr><th>厂商</th><th>2025 营收</th><th>同比</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>麒麟软件</td><td>16.32 亿元</td><td>+13.47%</td><td>桌面信创份额约 70%，服务器 80%–90% <span class="ev c">C</span></td></tr>
+          <tr><td>统信软件</td><td>7.18 亿元</td><td>+62.15%</td><td>首次盈利，净利 2.38 亿元</td></tr>
+          <tr><td>麒麟信安</td><td>3.10 亿元</td><td>+8.36%</td><td>OS 占主营 66.61%，仍亏损</td></tr>
+          <tr><td>三家合计</td><td>26.60 亿元</td><td>—</td><td>约占狭义市场 9.7% <span class="ev i">推断</span></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note">营收为 2025 年年报/公开披露口径；与全球厂商相比差 1–2 个数量级，说明国内市场的付费结构仍是“项目+集成”为主。</p>
+    </div>
+    <div class="card pad">
+      <h3 style="font-size:14px;margin:0 0 8px">结构差异：中国盘子的三个特征</h3>
+      <ul class="gap-list" style="font-size:12px">
+        <li><b>桌面占比高。</b>政企办公与信创整机是主要入口，服务器由 openEuler、麒麟、统信、Anolis 等分食；桌面单价低、服务重。</li>
+        <li><b>项目制多于订阅制。</b>收入集中在集采、行业项目与迁移服务，续费与云计量占比低，现金流波动大。</li>
+        <li><b>单价与付费意愿低于北美。</b>同样的服务器节点，国内订阅价格通常是北美的几分之一；规模靠“量”和“政策窗口”，不靠单价。</li>
+      </ul>
+      <div class="callout teal" style="margin-top:12px">
+        <svg class="icon"><use href="#i-chart"/></svg>
+        <div><b>量级结论：</b>中国 OS 市场约占全球的 7%–8%，但增速与政策确定性更高；真正的增量在服务器、汽车、边缘与行业方案，而不是通用桌面。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:16px">
+    <svg class="icon"><use href="#i-arrow"/></svg>
+    <div><b>下一块增量从哪里来：</b>未来 3–5 年，OS 软件盘子的增量主要来自四条线——AI 基础设施与云原生节点、汽车 SDV 与舱驾融合、边缘/机器人生命周期管理、合规与安全认证。传统服务器订阅与桌面授权只提供“稳定底盘”，不提供“增长弹性”。</div>
+  </div>
+</section>
+
+<section class="section" id="stack">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-kicker">Coordinate System</div>
+      <h2>先建立一张坐标系：OS 的五层价值</h2>
+      <p>“操作系统”不是二元概念，而是 L0–L4 的分层光谱。只改桌面和预装软件，不应按内核估值；做了内核但缺生态，也不等于商业成功。</p>
+    </div>
+  </div>
+
+  <div class="card stack-card">
+    <div class="layer-stack">
+      <div class="layer">
+        <span class="layer-tag">L0</span>
+        <div><h4>内核 / Hypervisor</h4><p>调度、内存、隔离、驱动模型</p></div>
+        <div class="examples"><b>代表</b>Linux、QNX、VxWorks、seL4、Zircon</div>
+      </div>
+      <div class="layer">
+        <span class="layer-tag">L1</span>
+        <div><h4>发行版 / BSP</h4><p>内核配置、驱动、包管理、镜像</p></div>
+        <div class="examples"><b>代表</b>RHEL、Ubuntu、SUSE、Yocto、Android</div>
+      </div>
+      <div class="layer">
+        <span class="layer-tag">L2</span>
+        <div><h4>平台 / 运行时</h4><p>容器、AI 运行时、座舱、云原生</p></div>
+        <div class="examples"><b>代表</b>Bottlerocket、Talos、Android Automotive、HarmonyOS</div>
+      </div>
+      <div class="layer">
+        <span class="layer-tag">L3</span>
+        <div><h4>生态 / 应用</h4><p>应用商店、ISV、开发者工具</p></div>
+        <div class="examples"><b>代表</b>iOS、Android、Windows、HarmonyOS</div>
+      </div>
+      <div class="layer">
+        <span class="layer-tag">L4</span>
+        <div><h4>认证 / 服务</h4><p>功能安全、信息安全、长期支持</p></div>
+        <div class="examples"><b>代表</b>QNX、Wind River、Green Hills、SYSGO</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="callout amber">
+        <svg class="icon"><use href="#i-warning"/></svg>
+        <div><b>技术自主度 ≠ 商业价值。</b>L0 技术门槛最高，但单独变现难；L3/L4 更靠近收入。评估一家 OS 公司，先问它把 OS 变成了什么收费载体。</div>
+      </div>
+      <div class="card pad" style="box-shadow:none">
+        <div class="chip teal">评估三问</div>
+        <ol class="small" style="margin:10px 0 0;padding-left:18px;color:#334155;line-height:1.8">
+          <li><b>你卖的是哪一层？</b>内核、发行版、平台、生态还是认证？</li>
+          <li><b>谁付钱？</b>企业、政府、开发者、车企、云厂商还是硬件客户？</li>
+          <li><b>护城河是什么？</b>生态、认证、云绑定、成本、渠道还是政策？</li>
+        </ol>
+      </div>
+      <div class="card pad" style="box-shadow:none;background:#f8fafc">
+        <div class="small muted">读法建议</div>
+        <p class="small" style="margin:6px 0 0;color:#334155">后文的场景矩阵会用“L0–L4 的 OS 能力强度”做示意，而不是市场份额。强度高不等于市场大，只表示该场景对 OS 层的能力要求更硬。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="scenarios">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-kicker">Scenario Map</div>
+      <h2>12 个场景：先判断“需不需要 OS 级能力”</h2>
+      <p>同一个 OS 在不同场景的评价体系完全不同：桌面看生态，服务器看认证，云原生看自动化，嵌入式看 BOM 与供货，实时看证书，汽车看功能安全与 OTA。</p>
+    </div>
+  </div>
+
+  <div class="heatmap-wrap" style="margin-bottom:14px">
+    <table class="heatmap">
+      <thead>
+        <tr><th>场景</th><th>L0 内核</th><th>L1 发行版</th><th>L2 平台</th><th>L3 生态</th><th>L4 认证/服务</th><th>一句话</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>桌面/工作站</td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td class="muted">生态决定上限</td></tr>
+        <tr><td>移动/平板</td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td class="muted">商店与开发者</td></tr>
+        <tr><td>服务器/数据中心</td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td class="muted">认证与生命周期</td></tr>
+        <tr><td>云/云原生</td><td><span class="heat l">弱</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat m">中</span></td><td class="muted">自动化与镜像</td></tr>
+        <tr><td>边缘/分支</td><td><span class="heat l">弱</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td class="muted">远程生命周期</td></tr>
+        <tr><td>嵌入式/MCU/IoT</td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat l">弱</span></td><td><span class="heat h">强</span></td><td class="muted">BOM 与供货</td></tr>
+        <tr><td>实时/工业</td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat m">中</span></td><td><span class="heat l">弱</span></td><td><span class="heat h">强</span></td><td class="muted">认证证据</td></tr>
+        <tr><td>汽车</td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td class="muted">安全 + 生态</td></tr>
+        <tr><td>网络</td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td class="muted">协议与芯片</td></tr>
+        <tr><td>大型机/关键业务</td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat l">弱</span></td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td class="muted">迁移成本</td></tr>
+        <tr><td>XR/空间计算/穿戴</td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td class="muted">内容与光学</td></tr>
+        <tr><td>AI 终端/机器人</td><td><span class="heat m">中</span></td><td><span class="heat m">中</span></td><td><span class="heat h">强</span></td><td><span class="heat h">强</span></td><td><span class="heat m">中</span></td><td class="muted">Agent 与 NPU</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend" style="margin-bottom:16px">
+    <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>强：OS 层是核心竞争力</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#fde68a"></span>中：OS 重要但非唯一</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#f1f5f9"></span>弱：应用/中间件更关键</span>
+    <span class="muted">示意：OS 能力强度，不是市场份额</span>
+  </div>
+
+  <div class="scenario-toolbar" role="group" aria-label="场景筛选">
+    <button class="filter-btn active" data-filter="all" type="button">全部 12</button>
+    <button class="filter-btn" data-filter="consumer" type="button">消费/桌面</button>
+    <button class="filter-btn" data-filter="enterprise" type="button">企业/服务器</button>
+    <button class="filter-btn" data-filter="cloud" type="button">云/边缘</button>
+    <button class="filter-btn" data-filter="embedded" type="button">嵌入式/实时</button>
+    <button class="filter-btn" data-filter="auto" type="button">汽车</button>
+    <button class="filter-btn" data-filter="network" type="button">网络</button>
+    <button class="filter-btn" data-filter="ai" type="button">AI/机器人</button>
+  </div>
+
+  <div class="scenario-grid" id="scenarioGrid">
+    <article class="scenario-card" data-cat="consumer" style="--accent:#0f766e;--icon-bg:#ccfbf1;--icon-fg:#0f766e">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-desktop"/></svg></div>
+        <div><h3>桌面 / 工作站</h3><div class="scenario-kicker">应用生态 · 外设 · 集中管理 · TCO</div></div>
+      </div>
+      <p class="scenario-lead">Windows 的“后 Win10 时代”与 AI PC。</p>
+      <div class="chip-row"><span class="chip">Windows 11 26H2</span><span class="chip">macOS 27</span><span class="chip">Ubuntu 26.04 LTS</span><span class="chip">麒麟 / UOS</span><span class="chip">ChromeOS</span></div>
+      <div class="scenario-market"><b>≈95 亿美元</b><span>OS 许可+预装 · 低个位数增长</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>Win10 于 2025-10-14 终止支持；AI PC 成为换机理由；鸿蒙 PC 开始试水。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>Windows：</b>Win10 已 EOL；主线是 Windows 11 25H2/26H2/26H1，企业端还有 Server 2025。Win10 退役带来硬件与 ESU 生意，也把 AI PC 推成换机理由。</li>
+            <li><b>macOS：</b>macOS 27 “Golden Gate” 于 2026 年秋季发布，核心叙事是 Apple Intelligence 与 Siri 重构；软硬一体仍是高端创意与开发者的默认选择。</li>
+            <li><b>Linux 桌面：</b>Ubuntu 26.04 LTS 是企业桌面/开发工作站基线；Fedora、Debian、openSUSE 覆盖开发者；麒麟、UOS、Deepin、openKylin 覆盖信创与国产化。</li>
+            <li><b>ChromeOS：</b>教育与轻办公的 TCO 优势仍在，但 AI PC 与 Windows 换机挤压上限。</li>
+            <li><b>鸿蒙 PC：</b>HarmonyOS 7 已发布，鸿蒙 PC 处于早期生态建设期；卖点是分布式协同与国产化，短板是专业应用与外设。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>应用兼容性 &gt; 桌面美观；AD/Intune/域、外设驱动、安全基线、信创目录、5 年 TCO。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="consumer" style="--accent:#2563eb;--icon-bg:#dbeafe;--icon-fg:#1d4ed8">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-mobile"/></svg></div>
+        <div><h3>移动 / 平板</h3><div class="scenario-kicker">应用生态 · 芯片 · 续航 · 商店</div></div>
+      </div>
+      <p class="scenario-lead">三极 + 鸿蒙第四极。</p>
+      <div class="chip-row"><span class="chip">iOS 27</span><span class="chip">Android 17</span><span class="chip">HarmonyOS 7</span><span class="chip">One UI</span><span class="chip">HyperOS</span></div>
+      <div class="scenario-market"><b>许可≈0</b><span>价值在约 1,500 亿美元应用商店消费</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>端侧 AI 深化；鸿蒙独立生态成形；折叠屏继续试探高端。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>iOS 27：</b>2026 年 9 月发布，重点在 Apple Intelligence、Siri、隐私与跨设备协同；高端市场与开发者收入仍是护城河。</li>
+            <li><b>Android 17：</b>Google 将其定位为“向智能系统过渡”，强调自适应优先（adaptive-first）与 AI 能力下沉；GMS 仍是海外生态核心。</li>
+            <li><b>HarmonyOS 7：</b>华为 2026 年发布，覆盖手机、平板、穿戴、座舱与 PC；国内形成独立应用生态，海外仍受 GMS 缺失限制。</li>
+            <li><b>其他：</b>三星 One UI/Tizen、小米 HyperOS、OPPO ColorOS、vivo OriginOS、荣耀 MagicOS、传音 HiOS 等，本质是 Android 深度定制 + 区域市场服务。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>GMS/HMS、开发者工具、应用商店分成、系统更新年限、端侧 AI 能力、芯片绑定。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="enterprise" style="--accent:#0f766e;--icon-bg:#ccfbf1;--icon-fg:#0f766e">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-server"/></svg></div>
+        <div><h3>服务器 / 数据中心</h3><div class="scenario-kicker">认证 · RAS · 生命周期 · 性能</div></div>
+      </div>
+      <p class="scenario-lead">后 CentOS、后 VMware 的替换窗口。</p>
+      <div class="chip-row"><span class="chip">RHEL 10.1</span><span class="chip">Ubuntu 26.04</span><span class="chip">SUSE</span><span class="chip">openEuler 26.09</span><span class="chip">Windows Server 2025</span></div>
+      <div class="scenario-market"><b>167.6 亿美元</b><span>2025 · CAGR 6.4% · OS 软件最大单块</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>RHEL 10 代际推进；VMware 替代窗口；AI 集群成为新负载。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>RHEL 10.x：</b>RHEL 10.1 已进入 2026 年主线，10 年生命周期 + ELS；RHEL 源码政策促使 Rocky、Alma、Oracle Linux 等兼容发行版继续分流。</li>
+            <li><b>Ubuntu 26.04 LTS：</b>5 年标准支持 + ESM（最长 12 年），云镜像与开发者体验是优势；Canonical 的商业模式是订阅 + 云市场 + 服务。</li>
+            <li><b>SUSE：</b>SLE + SUSE Linux Micro + Rancher；2026 年重点打“VMware 替代”与欧洲主权云，Coriolis 迁移工具是抓手。</li>
+            <li><b>openEuler 26.09：</b>中国服务器/云/边缘的主力开源发行版，强调多样性算力（x86/Arm/RISC-V/LoongArch）与全场景。</li>
+            <li><b>云厂商 OS：</b>Amazon Linux 2023、Azure Linux、Google COS、Anolis、OpenCloudOS 在各自云内具备“零成本 + 深度集成”优势。</li>
+            <li><b>Windows Server 2025：</b>在混合云、AD、SQL Server、.NET 场景仍是默认选项。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>ISV 认证、10 年补丁、RAS、性能、云镜像、许可证审计、迁移工具。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="cloud" style="--accent:#0891b2;--icon-bg:#cffafe;--icon-fg:#0e7490">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+        <div><h3>云 / 云原生</h3><div class="scenario-kicker">密度 · 自动化 · 不可变 · 成本</div></div>
+      </div>
+      <p class="scenario-lead">不可变、API 化、最小攻击面。</p>
+      <div class="chip-row"><span class="chip">Bottlerocket</span><span class="chip">Talos Linux</span><span class="chip">Flatcar</span><span class="chip">Google COS</span><span class="chip">Azure Linux</span></div>
+      <div class="scenario-market"><b>不单独计价</b><span>公有云支出约 7,000 亿美元 · 增长 15%+</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>OS 从“登录运维的服务器”变成“控制器管理的不可变节点”；镜像供应链成为竞争点。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>Bottlerocket：</b>AWS 的容器优化 OS，镜像化、自动更新、只读根文件系统；适合 EKS/ECS 节点。</li>
+            <li><b>Talos Linux：</b>Sidero Labs 的 Kubernetes 专用 OS，无 SSH、全 API 管理、不可变；适合自建 K8s 与边缘集群。</li>
+            <li><b>Flatcar：</b>CNCF/微软生态的 Container Linux 继承者，自动更新、镜像化；适合多集群与边缘。</li>
+            <li><b>Google COS / Azure Linux：</b>各自云的容器宿主，强调安全启动、自动更新与最小化。</li>
+            <li><b>Ubuntu Core / SUSE Linux Micro / Kairos：</b>把“OS 当镜像”做成产品，适合边缘与设备集群。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>节点自愈、镜像签名、CVE 响应、K8s 版本节奏、云厂商锁定、离线能力。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="cloud" style="--accent:#14b8a6;--icon-bg:#ccfbf1;--icon-fg:#0f766e">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-edge"/></svg></div>
+        <div><h3>边缘 / 分支</h3><div class="scenario-kicker">无人值守 · 远程更新 · 断网</div></div>
+      </div>
+      <p class="scenario-lead">无人值守的“设备舰队”。</p>
+      <div class="chip-row"><span class="chip">Ubuntu Core</span><span class="chip">SUSE Linux Micro</span><span class="chip">balenaOS</span><span class="chip">Torizon OS</span><span class="chip">Kairos</span></div>
+      <div class="scenario-market"><b>30–40 亿美元</b><span>增长 12–15% · 管理费大于 OS 费</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>边缘 K8s 与 A/B 更新成熟；设备身份、回滚、远程诊断成为硬需求。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>Ubuntu Core：</b>snap 化、事务更新、回滚；Canonical 的边缘/IoT 主打。</li>
+            <li><b>SUSE Linux Micro：</b>不可变、轻量、边缘/边缘 K8s；与 Rancher 协同。</li>
+            <li><b>balenaOS：</b>设备舰队管理 + 容器化应用；适合分布式 IoT/数字标牌。</li>
+            <li><b>Torizon OS：</b>Toradex 的工业 Linux，强调长期支持、OTA、容器与安全。</li>
+            <li><b>Kairos / Wind River Linux / Yocto：</b>把任意 Linux 变成不可变边缘 OS，或做定制 BSP 与长期支持。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>OTA/A-B、回滚、设备身份、离线、硬件寿命（10 年+）、远程诊断、供应链。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="embedded" style="--accent:#b45309;--icon-bg:#fef3c7;--icon-fg:#b45309">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-chip"/></svg></div>
+        <div><h3>嵌入式 / MCU / IoT</h3><div class="scenario-kicker">内存 · 功耗 · BOM · 实时</div></div>
+      </div>
+      <p class="scenario-lead">RTOS 的“碎片化长期战”。</p>
+      <div class="chip-row"><span class="chip">Zephyr 4.5</span><span class="chip">FreeRTOS</span><span class="chip">ThreadX</span><span class="chip">NuttX</span><span class="chip">RT-Thread</span><span class="chip">OpenHarmony</span></div>
+      <div class="scenario-market"><b>≈55 亿美元</b><span>RTOS+商业嵌入式 Linux · 增长 8–10%</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>RISC-V、Matter、AI MCU、功能安全；竞争从“内核”转向“芯片+协议栈+云”。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>Zephyr 4.5：</b>Linux 基金会旗下，可裁剪、支持多架构、认证与安全子系统；2026 年仍是“开源 RTOS 首选”。</li>
+            <li><b>FreeRTOS / ThreadX：</b>FreeRTOS 轻量、移植广，AWS IoT 联动；ThreadX 认证历史长，Azure RTOS 资产在工业/医疗/汽车有存量。</li>
+            <li><b>NuttX / RT-Thread：</b>NuttX POSIX 兼容、无人机/航天/小米生态；RT-Thread 组件丰富、中文社区强，商业模式是开源 + 商业支持/芯片合作。</li>
+            <li><b>OpenHarmony：</b>OpenAtom 基金会，分布式软总线、国产化；在设备/行业终端扩张。</li>
+            <li><b>芯片厂商 SDK：</b>ESP-IDF、MCUXpresso、STM32Cube、ModusToolbox、Renesas FSP 实质是“芯片绑定 OS + 工具链”。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>认证、内存占用、工具链、芯片供货、长期维护、社区活跃度。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="embedded" style="--accent:#be123c;--icon-bg:#ffe4e6;--icon-fg:#be123c">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <div><h3>实时 / 工业</h3><div class="scenario-kicker">确定性 · 安全认证 · 隔离</div></div>
+      </div>
+      <p class="scenario-lead">认证是硬通货。</p>
+      <div class="chip-row"><span class="chip">QNX</span><span class="chip">VxWorks</span><span class="chip">INTEGRITY</span><span class="chip">PikeOS</span><span class="chip">LynxOS-178</span><span class="chip">seL4</span></div>
+      <div class="scenario-market"><b>25–35 亿美元</b><span>授权+认证+支持 · 毛利 80%+</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>QNX 品牌转向 qnx.software，主打 Physical AI；PREEMPT_RT 主线化，但“可认证 Linux”仍需证据链。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>QNX：</b>微内核、功能安全/信息安全认证、汽车/工业/医疗；2026 年品牌转向 qnx.software，主打“Physical AI”与安全关键系统。</li>
+            <li><b>VxWorks：</b>Wind River，航空/国防/汽车/工业；VxWorks 653 与 Helix 虚拟化平台覆盖混合关键性。</li>
+            <li><b>INTEGRITY：</b>Green Hills，最高安全等级（DO-178C DAL A、ISO 26262 ASIL D 等），INTEGRITY-178 tuMP 是多核安全 RTOS 标杆。</li>
+            <li><b>PikeOS / LynxOS-178 / DEOS：</b>分离内核与航空电子专用，ARINC 653/DO-178C。</li>
+            <li><b>seL4：</b>形式化验证微内核，安全/国防/研究；商业化靠支持与集成。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>认证等级、WCET、CPU/板卡支持、工具链、长期支持、故障注入/证据包。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="auto" style="--accent:#d97706;--icon-bg:#fef3c7;--icon-fg:#b45309">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-car"/></svg></div>
+        <div><h3>汽车</h3><div class="scenario-kicker">功能安全 · OTA · 座舱生态 · 成本</div></div>
+      </div>
+      <p class="scenario-lead">三层架构与“车企上层自建”。</p>
+      <div class="chip-row"><span class="chip">QNX</span><span class="chip">Android Automotive</span><span class="chip">AGL</span><span class="chip">AUTOSAR</span><span class="chip">DriveOS</span><span class="chip">SkyOS / XOS</span></div>
+      <div class="scenario-market"><b>50–60 亿美元</b><span>OS+中间件 · 增长 10–12%</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>舱驾融合、中央计算、区域控制器、SDV；Tier1 与芯片厂整合加剧。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <table class="mini-table">
+            <thead><tr><th>层</th><th>典型 OS/中间件</th><th>玩家</th><th>关键能力</th></tr></thead>
+            <tbody>
+              <tr><td>安全/实时层</td><td>QNX、VxWorks、INTEGRITY、PikeOS、AUTOSAR Classic</td><td>QNX、Wind River、Green Hills、SYSGO、Elektrobit、ETAS、Vector</td><td>功能安全、实时、隔离</td></tr>
+              <tr><td>座舱层</td><td>Android Automotive、AGL、Linux、HyperOS、HarmonyOS Cockpit</td><td>Google、Linux Foundation、车企、华为、小米</td><td>应用生态、语音、地图、OTA</td></tr>
+              <tr><td>智驾层</td><td>Linux + RTOS、DriveOS、AUTOSAR Adaptive、定制 OS</td><td>NVIDIA、QNX、车企、Apex.AI、TTTech</td><td>算力调度、传感器、安全冗余</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>QNX 仍是座舱/智驾安全内核的默认选项；Android Automotive 占据座舱应用生态；AGL 是开源备选；AUTOSAR Adaptive 是欧洲 Tier1 的共通语言。</li>
+            <li>中国车企：NIO SkyOS、XPeng XOS、Li Auto Star Ring OS、BYD DiLink、Xiaomi HyperOS、华为 HarmonyOS Cockpit，本质是“上层自建 + 底层 QNX/Linux/AUTOSAR + 芯片”。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>功能安全、芯片绑定、OTA、供应链、工具链、认证周期。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="network" style="--accent:#1d4ed8;--icon-bg:#dbeafe;--icon-fg:#1d4ed8">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-network"/></svg></div>
+        <div><h3>网络</h3><div class="scenario-kicker">转发性能 · 协议栈 · 可靠性</div></div>
+      </div>
+      <p class="scenario-lead">白盒解耦与 SONiC 的长期侵蚀。</p>
+      <div class="chip-row"><span class="chip">IOS-XE / NX-OS</span><span class="chip">Junos</span><span class="chip">EOS</span><span class="chip">SR Linux</span><span class="chip">VRP / Comware</span><span class="chip">SONiC</span></div>
+      <div class="scenario-market"><b>≈35 亿美元</b><span>NOS 软件+订阅 · 增长 5–7%</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>AI 网络（RoCE/InfiniBand）、800G、白盒、可编程、网络数字孪生。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>存量阵营：</b>Cisco IOS-XE/NX-OS 企业与数据中心存量最大；Juniper Junos 路由与 AI 运维；Arista EOS 云数据中心可编程。</li>
+            <li><b>运营商/云：</b>Nokia SR Linux 开放、云原生、模型驱动；华为 VRP、H3C Comware、中兴 ROS、锐捷 RGOS 是中国市场主力。</li>
+            <li><b>白盒阵营：</b>SONiC、Cumulus、Arrcus ArcOS、DriveNets NetworkOS、IP Infusion OcNOS、Pica8 PicOS，靠“软件+订阅+支持”生存。</li>
+            <li><b>中小网络：</b>MikroTik RouterOS 是性价比之王。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>协议、芯片、可编程、支持、供应链、TCO。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="enterprise" style="--accent:#475569;--icon-bg:#f1f5f9;--icon-fg:#475569">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-mainframe"/></svg></div>
+        <div><h3>大型机 / 关键业务</h3><div class="scenario-kicker">RAS · 吞吐 · 合规 · 迁移</div></div>
+      </div>
+      <p class="scenario-lead">高粘性、慢收缩。</p>
+      <div class="chip-row"><span class="chip">z/OS</span><span class="chip">AIX</span><span class="chip">IBM i</span><span class="chip">NonStop</span><span class="chip">OS 2200</span><span class="chip">OpenVMS</span></div>
+      <div class="scenario-market"><b>45–60 亿美元</b><span>慢收缩 0–2% · 迁移成本即收入</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>人才断层、云迁移、混合架构；迁移成本高，长期支持与托管服务是生意。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>IBM：</b>z/OS 金融/政府核心，RAS 与事务吞吐；AIX/IBM i 承载 ERP/数据库/行业应用；通过 Linux on Z 与混合云延续。</li>
+            <li><b>Oracle / HPE：</b>Solaris 数据库/SPARC 存量；NonStop/HP-UX 金融/电信/工业关键业务。</li>
+            <li><b>Unisys / Fujitsu / NEC / Hitachi：</b>OS 2200、MCP、BS2000、ACOS、VOS3 在航空/金融/政府/日本/欧洲区域市场。</li>
+            <li><b>OpenVMS / Stratus VOS：</b>高可用/工业，靠长期支持与托管。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>迁移成本、ISV、技能储备、长期支持、合规。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="consumer" style="--accent:#6d28d9;--icon-bg:#ede9fe;--icon-fg:#6d28d9">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-glasses"/></svg></div>
+        <div><h3>XR / 空间计算 / 穿戴</h3><div class="scenario-kicker">延迟 · 功耗 · 显示 · 交互</div></div>
+      </div>
+      <p class="scenario-lead">OS 随硬件形态分化。</p>
+      <div class="chip-row"><span class="chip">visionOS</span><span class="chip">Horizon OS</span><span class="chip">Pico OS</span><span class="chip">Lumin OS</span><span class="chip">watchOS</span><span class="chip">Wear OS</span></div>
+      <div class="scenario-market"><b>≈18 亿美元</b><span>随硬件/内容分成 · 增长 15–20%</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>空间计算与 AI 助手结合；内容生态、光学与功耗仍是瓶颈。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>visionOS：</b>Apple 空间计算，生态与手势/眼动交互领先；价格与内容仍是瓶颈。</li>
+            <li><b>Horizon OS：</b>Meta 开放给第三方硬件，目标是把 Quest 生态做成“XR 的 Android”。</li>
+            <li><b>Pico OS / Lumin OS：</b>字节跳动消费/企业 VR；Magic Leap 企业 AR。</li>
+            <li><b>穿戴/TV：</b>watchOS、Wear OS、Zepp OS、Tizen、HarmonyOS Wear；Roku OS、webOS、Tizen、Fire OS 靠广告与内容分成。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>内容生态、光学/显示、功耗、开发者工具、隐私。</div>
+        </div>
+      </details>
+    </article>
+
+    <article class="scenario-card" data-cat="ai" style="--accent:#0f766e;--icon-bg:#ccfbf1;--icon-fg:#0f766e">
+      <div class="scenario-top">
+        <div class="scenario-icon"><svg class="icon"><use href="#i-robot"/></svg></div>
+        <div><h3>AI 终端 / 机器人</h3><div class="scenario-kicker">模型调度 · 隐私 · 实时 · 工具链</div></div>
+      </div>
+      <p class="scenario-lead">OS 的下一层抽象。</p>
+      <div class="chip-row"><span class="chip">Copilot+ PC</span><span class="chip">Apple Intelligence</span><span class="chip">Android / Gemini</span><span class="chip">HarmonyOS 小艺</span><span class="chip">ROS 2</span><span class="chip">Isaac ROS</span></div>
+      <div class="scenario-market"><b>5–10 亿美元</b><span>OS/中间件 · 增长 25%+ · 标准未定</span></div>
+      <div class="scenario-note"><b>2026 变化：</b>Agent 权限模型、模型调度、NPU 抽象、隐私沙箱、端云协同；机器人从 ROS 走向安全实时 OS。</div>
+      <details><summary>展开场景细节</summary>
+        <div class="scenario-detail">
+          <ul>
+            <li><b>Copilot+ PC：</b>微软把 NPU、端侧模型、Recall/Agent 能力下沉到 Windows；卖点是本地 AI + 企业管控。</li>
+            <li><b>Apple Intelligence：</b>端云协同、隐私计算、Siri 重构；OS 级个人上下文是差异化。</li>
+            <li><b>Android/Gemini / HarmonyOS 小艺：</b>把助手做成系统级入口，覆盖手机/车/XR/家居。</li>
+            <li><b>机器人：</b>ROS 2、Isaac ROS、Apex.OS、QNX/Linux RT；竞争点是实时、安全、工具链与仿真。</li>
+          </ul>
+          <div class="mini-callout" style="margin-top:8px"><b>选型关键：</b>NPU 支持、模型 runtime、隐私、功耗、开发框架、生态。</div>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
+<section class="section" id="products">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <div>
+      <div class="section-kicker">Product Landscape</div>
+      <h2>产品全景表：按“层”查，而不是按品牌查</h2>
+      <p>同一产品族合并列出，避免 SKU 级噪声。状态是 2026-12 的判断，具体版本/补丁以官方发布说明为准。搜索框支持产品、厂商、场景关键词。</p>
+    </div>
+  </div>
+
+  <div class="product-toolbar">
+    <div class="search-box">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="productSearch" type="search" placeholder="搜索产品 / 厂商 / 场景，例如 QNX、车、RISC-V、白盒" aria-label="搜索产品">
+    </div>
+    <span class="count-label">显示 <b id="productCount">--</b> 条</span>
+    <button class="btn" id="toggleProducts" type="button">全部展开</button>
+  </div>
+  <div class="legend" style="margin-bottom:12px">
+    <span class="legend-item"><span class="status active">活跃</span></span>
+    <span class="legend-item"><span class="status maint">维护</span></span>
+    <span class="legend-item"><span class="status eol">EOL</span></span>
+    <span class="legend-item"><span class="status early">早期</span></span>
+    <span class="muted">状态按 2026-12 公开信息判断，不替代官方支持矩阵</span>
+  </div>
+
+  <details class="product-group" open>
+    <summary><span class="g-num">4.1</span>通用内核与平台<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品/产品族</th><th>所属</th><th>基础/内核</th><th>许可/模式</th><th>主场景</th><th>2026 状态/备注</th></tr></thead>
+        <tbody>
+          <tr><td>Windows NT（Win11 26H2/Server 2025）</td><td>Microsoft</td><td>NT 内核</td><td>商业</td><td>桌面/服务器</td><td>活跃；Win10 已 EOL</td></tr>
+          <tr><td>XNU/Darwin（macOS 27/iOS 27）</td><td>Apple</td><td>XNU + Mach</td><td>商业/部分开源</td><td>桌面/移动/穿戴/XR</td><td>活跃；AI 深化</td></tr>
+          <tr><td>Linux 内核 6.x</td><td>社区</td><td>Linux</td><td>GPLv2</td><td>全场景</td><td>活跃；6.12 LTS 基线</td></tr>
+          <tr><td>Android 17</td><td>Google/AOSP</td><td>Linux</td><td>Apache/GPL</td><td>移动/车/XR</td><td>活跃；adaptive-first</td></tr>
+          <tr><td>HarmonyOS 7</td><td>华为</td><td>鸿蒙内核/多设备</td><td>商业/OpenHarmony</td><td>手机/平板/PC/车/IoT</td><td>活跃；国内生态</td></tr>
+          <tr><td>Fuchsia（Zircon）</td><td>Google</td><td>Zircon</td><td>BSD/MIT</td><td>Nest/XR</td><td>活跃但小众</td></tr>
+          <tr><td>QNX SDP 8</td><td>BlackBerry</td><td>QNX Neutrino</td><td>商业</td><td>汽车/工业/医疗</td><td>活跃；qnx.software</td></tr>
+          <tr><td>VxWorks 7</td><td>Wind River</td><td>VxWorks</td><td>商业</td><td>航空/国防/汽车</td><td>活跃；653/Helix</td></tr>
+          <tr><td>INTEGRITY-178 tuMP</td><td>Green Hills</td><td>INTEGRITY</td><td>商业</td><td>航空/国防/汽车</td><td>活跃；最高安全等级</td></tr>
+          <tr><td>PikeOS</td><td>SYSGO</td><td>分离内核</td><td>商业</td><td>航空/汽车/工业</td><td>活跃；欧洲认证</td></tr>
+          <tr><td>LynxOS-178</td><td>Lynx</td><td>LynxOS</td><td>商业</td><td>航空</td><td>活跃；DO-178C</td></tr>
+          <tr><td>DEOS</td><td>DDC-I</td><td>DEOS</td><td>商业</td><td>航空</td><td>活跃；ARINC 653</td></tr>
+          <tr><td>seL4</td><td>seL4 Foundation</td><td>L4</td><td>BSD</td><td>安全/国防</td><td>活跃；形式化验证</td></tr>
+          <tr><td>Zephyr 4.5</td><td>Linux Foundation</td><td>Zephyr</td><td>Apache</td><td>MCU/IoT</td><td>活跃；认证生态</td></tr>
+          <tr><td>FreeRTOS</td><td>Amazon</td><td>FreeRTOS</td><td>MIT</td><td>MCU/IoT</td><td>活跃；AWS IoT</td></tr>
+          <tr><td>ThreadX</td><td>Eclipse</td><td>ThreadX</td><td>MIT</td><td>MCU/IoT</td><td>活跃；Azure RTOS 资产</td></tr>
+          <tr><td>NuttX</td><td>Apache</td><td>NuttX</td><td>Apache</td><td>MCU/无人机/航天</td><td>活跃</td></tr>
+          <tr><td>RT-Thread</td><td>RT-Thread</td><td>RT-Thread</td><td>Apache</td><td>MCU/IoT</td><td>活跃；国产</td></tr>
+          <tr><td>RTEMS</td><td>社区</td><td>RTEMS</td><td>GPL/LGPL</td><td>航天/仪器</td><td>活跃；ESA/NASA</td></tr>
+          <tr><td>SafeRTOS</td><td>Wittenstein</td><td>SafeRTOS</td><td>商业</td><td>医疗/工业</td><td>活跃；SIL3</td></tr>
+          <tr><td>µ-velOSity / embOS / Micrium OS</td><td>Green Hills/SEGGER/Silicon Labs</td><td>专有</td><td>商业</td><td>MCU</td><td>活跃/维护</td></tr>
+          <tr><td>Mbed OS</td><td>Arm</td><td>Mbed</td><td>Apache</td><td>IoT</td><td>EOL（2026）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.2</span>桌面发行版<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>许可/模式</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>Windows 11 26H2 / 26H1 / 25H2</td><td>Microsoft</td><td>NT</td><td>商业/订阅</td><td>桌面/工作站</td><td>活跃</td></tr>
+          <tr><td>Windows 10 22H2</td><td>Microsoft</td><td>NT</td><td>商业</td><td>桌面</td><td>2025-10-14 EOL；LTSC/IoT 例外</td></tr>
+          <tr><td>macOS 27 Golden Gate</td><td>Apple</td><td>Darwin</td><td>商业</td><td>工作站</td><td>2026 秋</td></tr>
+          <tr><td>Ubuntu Desktop 26.04 LTS</td><td>Canonical</td><td>Debian</td><td>免费/Pro</td><td>桌面/开发</td><td>2026 LTS</td></tr>
+          <tr><td>Fedora Workstation</td><td>Red Hat</td><td>Linux</td><td>免费</td><td>开发者</td><td>活跃</td></tr>
+          <tr><td>Debian 13/14</td><td>社区</td><td>Linux</td><td>自由</td><td>桌面/服务器</td><td>活跃</td></tr>
+          <tr><td>Arch Linux / EndeavourOS</td><td>社区</td><td>Linux</td><td>自由</td><td>开发者</td><td>活跃</td></tr>
+          <tr><td>openSUSE Leap/Tumbleweed</td><td>SUSE</td><td>Linux</td><td>自由</td><td>桌面/服务器</td><td>活跃</td></tr>
+          <tr><td>Linux Mint</td><td>社区</td><td>Ubuntu LTS</td><td>自由</td><td>桌面</td><td>活跃</td></tr>
+          <tr><td>Pop!_OS</td><td>System76</td><td>Ubuntu</td><td>自由</td><td>开发者</td><td>活跃</td></tr>
+          <tr><td>elementary OS</td><td>elementary</td><td>Ubuntu LTS</td><td>自由/付费</td><td>桌面</td><td>活跃</td></tr>
+          <tr><td>Zorin OS</td><td>Zorin</td><td>Ubuntu LTS</td><td>免费/付费</td><td>Windows 迁移</td><td>活跃</td></tr>
+          <tr><td>Manjaro</td><td>Manjaro</td><td>Arch</td><td>自由</td><td>桌面</td><td>活跃</td></tr>
+          <tr><td>Deepin 25</td><td>Deepin</td><td>Debian</td><td>自由</td><td>国产桌面</td><td>活跃</td></tr>
+          <tr><td>openKylin</td><td>OpenKylin</td><td>Linux</td><td>自由</td><td>国产桌面</td><td>活跃</td></tr>
+          <tr><td>银河麒麟 V10</td><td>麒麟软件</td><td>Linux</td><td>商业</td><td>信创桌面/服务器</td><td>活跃</td></tr>
+          <tr><td>统信 UOS V20</td><td>统信软件</td><td>Linux</td><td>商业</td><td>信创桌面/服务器</td><td>活跃</td></tr>
+          <tr><td>红旗 Linux / 中科方德 / 普华</td><td>各家</td><td>Linux</td><td>商业</td><td>信创</td><td>活跃/区域</td></tr>
+          <tr><td>ChromeOS / ChromeOS Flex</td><td>Google</td><td>Linux</td><td>商业</td><td>教育/轻办公</td><td>活跃</td></tr>
+          <tr><td>HarmonyOS PC</td><td>华为</td><td>鸿蒙</td><td>商业</td><td>国产 PC</td><td>早期</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.3</span>服务器 / 企业 Linux<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>许可/模式</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>RHEL 10.1</td><td>Red Hat</td><td>Linux</td><td>订阅</td><td>企业服务器</td><td>活跃；10 年</td></tr>
+          <tr><td>CentOS Stream 10</td><td>Red Hat</td><td>RHEL 上游</td><td>免费</td><td>开发/预览</td><td>活跃</td></tr>
+          <tr><td>CentOS Linux 7/8</td><td>Red Hat</td><td>RHEL</td><td>免费</td><td>服务器</td><td>EOL</td></tr>
+          <tr><td>AlmaLinux 10</td><td>AlmaLinux OS Foundation</td><td>RHEL 兼容</td><td>免费</td><td>服务器</td><td>活跃</td></tr>
+          <tr><td>Rocky Linux 10</td><td>RESF</td><td>RHEL 兼容</td><td>免费</td><td>服务器</td><td>活跃</td></tr>
+          <tr><td>Oracle Linux 10</td><td>Oracle</td><td>RHEL 兼容</td><td>免费/订阅</td><td>数据库/云</td><td>活跃</td></tr>
+          <tr><td>SUSE Linux Enterprise 15 SP7（及后续代）/ SUSE Linux Micro</td><td>SUSE</td><td>Linux</td><td>订阅</td><td>企业/边缘</td><td>活跃</td></tr>
+          <tr><td>openSUSE Leap 16</td><td>SUSE</td><td>Linux</td><td>免费</td><td>企业/桌面</td><td>活跃</td></tr>
+          <tr><td>Ubuntu Server 26.04 LTS</td><td>Canonical</td><td>Debian</td><td>免费/Pro</td><td>云/企业</td><td>活跃</td></tr>
+          <tr><td>Debian 13</td><td>社区</td><td>Linux</td><td>自由</td><td>服务器</td><td>活跃</td></tr>
+          <tr><td>Amazon Linux 2023</td><td>AWS</td><td>Linux</td><td>免费（云内）</td><td>AWS</td><td>活跃</td></tr>
+          <tr><td>Azure Linux 3.0</td><td>Microsoft</td><td>Linux</td><td>免费（云内）</td><td>Azure</td><td>活跃</td></tr>
+          <tr><td>Google COS</td><td>Google</td><td>Linux</td><td>免费（云内）</td><td>GCP</td><td>活跃</td></tr>
+          <tr><td>openEuler 26.09</td><td>OpenAtom</td><td>Linux</td><td>开源</td><td>服务器/云/边缘</td><td>活跃；多样性算力</td></tr>
+          <tr><td>Anolis OS 23/25</td><td>OpenAnolis</td><td>Linux</td><td>开源</td><td>云/服务器</td><td>活跃</td></tr>
+          <tr><td>OpenCloudOS 9/10</td><td>Tencent/基金会</td><td>Linux</td><td>开源</td><td>云/服务器</td><td>活跃</td></tr>
+          <tr><td>TencentOS Server</td><td>腾讯</td><td>Linux</td><td>免费</td><td>腾讯云</td><td>活跃</td></tr>
+          <tr><td>EulerOS</td><td>华为</td><td>Linux</td><td>商业</td><td>企业</td><td>活跃</td></tr>
+          <tr><td>银河麒麟服务器 / UOS 服务器</td><td>麒麟/统信</td><td>Linux</td><td>商业</td><td>信创</td><td>活跃</td></tr>
+          <tr><td>Photon OS</td><td>Broadcom/VMware</td><td>Linux</td><td>开源</td><td>虚拟化/云</td><td>活跃</td></tr>
+          <tr><td>Garden Linux</td><td>SAP</td><td>Debian</td><td>开源</td><td>云/容器</td><td>活跃</td></tr>
+          <tr><td>Flatcar</td><td>CNCF/微软</td><td>Linux</td><td>开源</td><td>云/边缘</td><td>活跃</td></tr>
+          <tr><td>Bottlerocket</td><td>AWS</td><td>Linux</td><td>开源</td><td>容器节点</td><td>活跃</td></tr>
+          <tr><td>Talos Linux</td><td>Sidero Labs</td><td>Linux</td><td>开源</td><td>K8s</td><td>活跃</td></tr>
+          <tr><td>Kairos</td><td>Spectro Cloud/CNCF</td><td>Linux</td><td>开源</td><td>边缘/K8s</td><td>活跃</td></tr>
+          <tr><td>Fedora CoreOS</td><td>Red Hat</td><td>Linux</td><td>开源</td><td>容器节点</td><td>活跃</td></tr>
+          <tr><td>SUSE Linux Micro</td><td>SUSE</td><td>Linux</td><td>订阅</td><td>边缘/容器</td><td>活跃</td></tr>
+          <tr><td>Ubuntu Core</td><td>Canonical</td><td>Ubuntu</td><td>免费/订阅</td><td>边缘/IoT</td><td>活跃</td></tr>
+          <tr><td>RancherOS / k3OS</td><td>Rancher</td><td>Linux</td><td>开源</td><td>容器</td><td>已弃用</td></tr>
+          <tr><td>EuroLinux / Virtuozzo Linux / Springdale</td><td>各家</td><td>RHEL 兼容</td><td>免费/订阅</td><td>服务器</td><td>活跃/区域</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.4</span>嵌入式 / 边缘<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>许可/模式</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>Yocto Project</td><td>Linux Foundation</td><td>Linux</td><td>开源</td><td>定制嵌入式</td><td>活跃</td></tr>
+          <tr><td>Buildroot</td><td>社区</td><td>Linux</td><td>开源</td><td>嵌入式</td><td>活跃</td></tr>
+          <tr><td>OpenWrt</td><td>社区</td><td>Linux</td><td>开源</td><td>路由/网关</td><td>活跃</td></tr>
+          <tr><td>prplOS / RDK</td><td>prpl/RDK</td><td>Linux</td><td>开源</td><td>家庭网关/机顶盒</td><td>活跃</td></tr>
+          <tr><td>balenaOS</td><td>balena</td><td>Linux</td><td>开源/订阅</td><td>IoT 舰队</td><td>活跃</td></tr>
+          <tr><td>Torizon OS</td><td>Toradex</td><td>Linux</td><td>开源/订阅</td><td>工业</td><td>活跃</td></tr>
+          <tr><td>Foundries.io Linux microPlatform</td><td>Qualcomm/Foundries</td><td>Linux</td><td>开源/订阅</td><td>工业/IoT</td><td>活跃</td></tr>
+          <tr><td>Wind River Linux</td><td>Wind River</td><td>Linux</td><td>商业</td><td>工业/网络</td><td>活跃</td></tr>
+          <tr><td>Mentor Embedded Linux</td><td>Siemens</td><td>Linux</td><td>商业</td><td>工业</td><td>活跃</td></tr>
+          <tr><td>Timesys Linux</td><td>Timesys</td><td>Linux</td><td>商业</td><td>工业</td><td>活跃</td></tr>
+          <tr><td>OpenHarmony</td><td>OpenAtom</td><td>鸿蒙</td><td>开源</td><td>IoT/终端</td><td>活跃</td></tr>
+          <tr><td>OneOS</td><td>中国移动</td><td>RTOS</td><td>商业/免费</td><td>IoT</td><td>活跃</td></tr>
+          <tr><td>TuyaOS</td><td>Tuya</td><td>RTOS/Linux</td><td>商业</td><td>IoT</td><td>活跃</td></tr>
+          <tr><td>ESP-IDF</td><td>Espressif</td><td>FreeRTOS</td><td>开源</td><td>WiFi/BLE</td><td>活跃</td></tr>
+          <tr><td>MCUXpresso SDK</td><td>NXP</td><td>裸机/RTOS</td><td>免费</td><td>MCU</td><td>活跃</td></tr>
+          <tr><td>STM32Cube</td><td>ST</td><td>裸机/RTOS</td><td>免费</td><td>MCU</td><td>活跃</td></tr>
+          <tr><td>ModusToolbox</td><td>Infineon</td><td>裸机/RTOS</td><td>免费</td><td>MCU</td><td>活跃</td></tr>
+          <tr><td>Renesas FSP/Synergy</td><td>Renesas</td><td>裸机/RTOS</td><td>免费</td><td>MCU</td><td>活跃</td></tr>
+          <tr><td>SimpleLink SDK</td><td>TI</td><td>裸机/RTOS</td><td>免费</td><td>MCU</td><td>活跃</td></tr>
+          <tr><td>RIOT / Contiki-NG / Mynewt</td><td>社区/Apache</td><td>RTOS</td><td>开源</td><td>IoT</td><td>活跃/小众</td></tr>
+          <tr><td>eCos / Nucleus</td><td>eCosCentric/Siemens</td><td>RTOS</td><td>商业</td><td>嵌入式</td><td>维护</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.5</span>实时 / 安全<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>认证/特点</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>QNX OS for Safety</td><td>QNX</td><td>ISO 26262 / IEC 61508 / DO-178C 等</td><td>汽车/工业/医疗</td><td>活跃</td></tr>
+          <tr><td>VxWorks 653 / Helix</td><td>Wind River</td><td>ARINC 653 / 多 OS 隔离</td><td>航空/汽车</td><td>活跃</td></tr>
+          <tr><td>INTEGRITY-178 tuMP</td><td>Green Hills</td><td>DO-178C DAL A / ASIL D</td><td>航空/国防/汽车</td><td>活跃</td></tr>
+          <tr><td>PikeOS</td><td>SYSGO</td><td>分离内核 / 多认证</td><td>航空/汽车/工业</td><td>活跃</td></tr>
+          <tr><td>LynxOS-178</td><td>Lynx</td><td>DO-178C</td><td>航空</td><td>活跃</td></tr>
+          <tr><td>DEOS</td><td>DDC-I</td><td>ARINC 653</td><td>航空</td><td>活跃</td></tr>
+          <tr><td>SafeRTOS</td><td>Wittenstein</td><td>IEC 61508 SIL3</td><td>医疗/工业</td><td>活跃</td></tr>
+          <tr><td>seL4</td><td>seL4 Foundation</td><td>形式化验证</td><td>安全/国防</td><td>活跃</td></tr>
+          <tr><td>RTEMS</td><td>社区</td><td>航天/仪器</td><td>航天</td><td>活跃</td></tr>
+          <tr><td>PREEMPT_RT</td><td>Linux 社区</td><td>实时补丁主线化</td><td>工业/机器人</td><td>活跃；认证需证据</td></tr>
+          <tr><td>Xenomai/EVL</td><td>社区</td><td>双内核实时</td><td>工业</td><td>活跃</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.6</span>汽车<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>层级</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>QNX</td><td>BlackBerry</td><td>安全/座舱/智驾</td><td>汽车</td><td>默认安全内核</td></tr>
+          <tr><td>Android Automotive OS</td><td>Google</td><td>座舱</td><td>车机</td><td>生态强</td></tr>
+          <tr><td>AGL</td><td>Linux Foundation</td><td>座舱</td><td>车机</td><td>开源备选</td></tr>
+          <tr><td>AUTOSAR Classic/Adaptive</td><td>AUTOSAR</td><td>基础软件</td><td>ECU/域控</td><td>标准</td></tr>
+          <tr><td>NVIDIA DriveOS</td><td>NVIDIA</td><td>智驾</td><td>自动驾驶</td><td>芯片绑定</td></tr>
+          <tr><td>EB corbos</td><td>Elektrobit</td><td>座舱/智驾</td><td>汽车</td><td>AUTOSAR/OS</td></tr>
+          <tr><td>MotionWise</td><td>TTTech Auto</td><td>调度/中间件</td><td>智驾</td><td>安全调度</td></tr>
+          <tr><td>Sonatus Vehicle OS</td><td>Sonatus</td><td>数据/云</td><td>SDV</td><td>数据驱动</td></tr>
+          <tr><td>Apex.OS</td><td>Apex.AI</td><td>安全 ROS</td><td>智驾/机器人</td><td>开发者友好</td></tr>
+          <tr><td>Tesla OS</td><td>Tesla</td><td>整车</td><td>汽车</td><td>垂直整合</td></tr>
+          <tr><td>NIO SkyOS / XPeng XOS / Li Auto Star Ring OS</td><td>车企</td><td>整车/座舱</td><td>中国汽车</td><td>上层自建</td></tr>
+          <tr><td>BYD DiLink / Xiaomi HyperOS / HarmonyOS Cockpit</td><td>车企/华为</td><td>座舱</td><td>中国汽车</td><td>生态</td></tr>
+          <tr><td>AliOS/Zebra</td><td>阿里/斑马</td><td>座舱</td><td>中国汽车</td><td>互联网生态</td></tr>
+          <tr><td>VW.OS / MB.OS / BMW iDrive OS</td><td>车企</td><td>整车</td><td>欧洲汽车</td><td>自建/延期</td></tr>
+          <tr><td>GM Ultifi / Ford SYNC / Rivian OS / Lucid OS</td><td>车企</td><td>整车</td><td>美国汽车</td><td>软件定义</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.7</span>网络<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>IOS-XE</td><td>Cisco</td><td>Linux</td><td>企业/分支</td><td>活跃</td></tr>
+          <tr><td>NX-OS</td><td>Cisco</td><td>Linux</td><td>数据中心</td><td>活跃</td></tr>
+          <tr><td>Junos</td><td>Juniper</td><td>FreeBSD</td><td>路由/运营商</td><td>活跃</td></tr>
+          <tr><td>EOS</td><td>Arista</td><td>Linux</td><td>数据中心</td><td>活跃；AI 网络</td></tr>
+          <tr><td>SR Linux / SROS</td><td>Nokia</td><td>Linux/专有</td><td>运营商</td><td>活跃</td></tr>
+          <tr><td>VRP</td><td>华为</td><td>专有</td><td>运营商/企业</td><td>活跃</td></tr>
+          <tr><td>Comware</td><td>H3C</td><td>专有/Linux</td><td>企业/运营商</td><td>活跃</td></tr>
+          <tr><td>ROS</td><td>中兴</td><td>专有</td><td>运营商</td><td>活跃</td></tr>
+          <tr><td>RGOS</td><td>锐捷</td><td>专有</td><td>企业/教育</td><td>活跃</td></tr>
+          <tr><td>RouterOS</td><td>MikroTik</td><td>Linux</td><td>中小网络</td><td>活跃</td></tr>
+          <tr><td>SONiC</td><td>Linux Foundation</td><td>Linux</td><td>白盒</td><td>活跃</td></tr>
+          <tr><td>Cumulus Linux</td><td>NVIDIA</td><td>Linux</td><td>白盒</td><td>活跃</td></tr>
+          <tr><td>ArcOS</td><td>Arrcus</td><td>Linux</td><td>运营商/云</td><td>活跃</td></tr>
+          <tr><td>NetworkOS</td><td>DriveNets</td><td>Linux</td><td>运营商</td><td>活跃</td></tr>
+          <tr><td>OcNOS</td><td>IP Infusion</td><td>Linux</td><td>白盒</td><td>活跃</td></tr>
+          <tr><td>PicOS</td><td>Pica8</td><td>Linux</td><td>白盒</td><td>活跃</td></tr>
+          <tr><td>EdgeOS/UniFi</td><td>Ubiquiti</td><td>Linux</td><td>企业/家庭</td><td>活跃</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.8</span>大型机 / Unix<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>z/OS</td><td>IBM</td><td>专有</td><td>金融/政府</td><td>活跃</td></tr>
+          <tr><td>AIX</td><td>IBM</td><td>Unix</td><td>企业</td><td>活跃</td></tr>
+          <tr><td>IBM i</td><td>IBM</td><td>专有</td><td>企业</td><td>活跃</td></tr>
+          <tr><td>Solaris</td><td>Oracle</td><td>Unix</td><td>数据库/关键业务</td><td>维护</td></tr>
+          <tr><td>HP-UX</td><td>HPE</td><td>Unix</td><td>关键业务</td><td>维护</td></tr>
+          <tr><td>NonStop OS</td><td>HPE</td><td>专有</td><td>金融/电信</td><td>活跃</td></tr>
+          <tr><td>OS 2200</td><td>Unisys</td><td>专有</td><td>航空/金融/政府</td><td>活跃</td></tr>
+          <tr><td>MCP</td><td>Unisys</td><td>专有</td><td>金融/政府</td><td>活跃</td></tr>
+          <tr><td>BS2000</td><td>Fujitsu</td><td>专有</td><td>欧洲大型机</td><td>活跃</td></tr>
+          <tr><td>ACOS</td><td>NEC</td><td>专有</td><td>日本大型机</td><td>维护</td></tr>
+          <tr><td>VOS3</td><td>Hitachi</td><td>专有</td><td>日本大型机</td><td>维护</td></tr>
+          <tr><td>OpenVMS</td><td>VMS Software</td><td>专有</td><td>关键业务</td><td>活跃</td></tr>
+          <tr><td>Stratus VOS</td><td>Stratus</td><td>专有</td><td>工业/金融</td><td>活跃</td></tr>
+          <tr><td>GCOS</td><td>Bull/Atos</td><td>专有</td><td>欧洲大型机</td><td>维护</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="product-group">
+    <summary><span class="g-num">4.9</span>XR / 穿戴 / TV<span class="g-count">--</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>所属</th><th>基础</th><th>主场景</th><th>2026 备注</th></tr></thead>
+        <tbody>
+          <tr><td>visionOS</td><td>Apple</td><td>Darwin</td><td>XR</td><td>活跃</td></tr>
+          <tr><td>Horizon OS</td><td>Meta</td><td>Android</td><td>XR</td><td>活跃；开放授权</td></tr>
+          <tr><td>Pico OS</td><td>ByteDance</td><td>Android</td><td>XR</td><td>活跃</td></tr>
+          <tr><td>Lumin OS</td><td>Magic Leap</td><td>Android/Linux</td><td>企业 AR</td><td>活跃</td></tr>
+          <tr><td>watchOS</td><td>Apple</td><td>Darwin</td><td>穿戴</td><td>活跃</td></tr>
+          <tr><td>Wear OS</td><td>Google</td><td>Android</td><td>穿戴</td><td>活跃</td></tr>
+          <tr><td>Tizen</td><td>Samsung</td><td>Linux</td><td>穿戴/家电/车</td><td>活跃</td></tr>
+          <tr><td>webOS</td><td>LG</td><td>Linux</td><td>TV/家电/车</td><td>活跃</td></tr>
+          <tr><td>Roku OS</td><td>Roku</td><td>Linux</td><td>TV/流媒体</td><td>活跃</td></tr>
+          <tr><td>Fire OS</td><td>Amazon</td><td>Android</td><td>TV/平板</td><td>活跃</td></tr>
+          <tr><td>Zepp OS</td><td>Zepp</td><td>RTOS</td><td>穿戴</td><td>活跃</td></tr>
+          <tr><td>HarmonyOS Wear</td><td>华为</td><td>鸿蒙</td><td>穿戴</td><td>活跃</td></tr>
+          <tr><td>Fitbit OS / Garmin OS</td><td>Google/Garmin</td><td>专有</td><td>穿戴</td><td>活跃</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section class="section" id="companies">
+  <div class="section-head">
+    <div class="section-num">06</div>
+    <div>
+      <div class="section-kicker">Company Database</div>
+      <h2>99 家厂商：规模、卖点与生存策略</h2>
+      <p>营收优先用 SEC 10-K/20-F，非美股用 CompaniesMarketCap 交叉核对；私有公司为区间估计，已标置信度。可按公司、OS、卖点、场景搜索，也可只看重点 30 家。</p>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="card chart-card">
+      <div class="chart-title"><h3>营收规模（对数刻度）</h3><span>USD B · 代表性公司</span></div>
+      <p class="chart-sub">用对数刻度是为了同时看见千亿巨头与十亿级专业公司。不同财年/口径不可直接做增长率比较。</p>
+      <div id="revenueChart"></div>
+      <div class="chart-axis"><span>1</span><span>10</span><span>100</span><span>1000</span></div>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#0f766e"></span>平台/云</span>
+        <span><span class="legend-dot" style="background:#2563eb"></span>企业/网络</span>
+        <span><span class="legend-dot" style="background:#d97706"></span>汽车/硬件</span>
+        <span><span class="legend-dot" style="background:#64748b"></span>其他</span>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-title"><h3>人均营收（估算）</h3><span>USD M / 人</span></div>
+      <p class="chart-sub">平台型公司人均营收显著高于硬件/制造/服务型公司。华为营收按汇率估算，口径不一，仅作量级参考。</p>
+      <div id="perEmployeeChart"></div>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#0f766e"></span>平台/软件</span>
+        <span><span class="legend-dot" style="background:#d97706"></span>硬件/汽车</span>
+        <span><span class="legend-dot" style="background:#64748b"></span>企业/服务</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="company-toolbar">
+    <div class="search-box" style="max-width:360px">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="companySearch" type="search" placeholder="搜索公司 / OS / 卖点，例如 麒麟、QNX、认证" aria-label="搜索公司">
+    </div>
+    <select class="select-box" id="companyCategory" aria-label="按场景筛选">
+      <option value="all">全部场景</option>
+      <option value="全场景">全场景</option>
+      <option value="桌面">桌面/工作站</option>
+      <option value="移动">移动/平板</option>
+      <option value="云/服务器">云/服务器</option>
+      <option value="边缘/嵌入式">边缘/嵌入式</option>
+      <option value="实时/工业">实时/工业</option>
+      <option value="汽车">汽车</option>
+      <option value="网络">网络</option>
+      <option value="大型机">大型机/Unix</option>
+      <option value="XR/穿戴">XR/穿戴/TV</option>
+      <option value="其他">其他</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="onlyKey"> 只看重点 30 家</label>
+    <span class="count-label">显示 <b id="companyCount">--</b> / 99 家</span>
+  </div>
+
+  <noscript><div class="callout amber" style="margin-bottom:12px"><svg class="icon"><use href="#i-warning"/></svg><div>公司表、搜索与筛选需要 JavaScript；静态正文仍可阅读。请在浏览器中启用 JavaScript 后查看 99 家公司表。</div></div></noscript>
+
+  <div class="company-wrap">
+    <table class="company-table">
+      <thead>
+        <tr><th>公司</th><th>营收</th><th>人员</th><th>核心 OS / 产品</th><th>卖点 / 定位</th><th>生存策略</th><th>来源 / 置信度</th></tr>
+      </thead>
+      <tbody id="companyBody"></tbody>
+    </table>
+  </div>
+  <p class="table-note">口径：美股营收优先 SEC XBRL；非美股用 CompaniesMarketCap；私有公司为区间估计。人员优先 10-K/年报，部分为 Wikidata/公开信息。完整字段（国家、类型、营收口径、目标市场）见 <code>11_OS厂商数据库_2026.csv</code>。</p>
+</section>
+<section class="section" id="strategies">
+  <div class="section-head">
+    <div class="section-num">07</div>
+    <div>
+      <div class="section-kicker">Business Models</div>
+      <h2>生存策略：OS 本身很少单独赚钱</h2>
+      <p>真正的大利润在 OS 之上的四层：芯片/硬件、平台/生态、云/基础设施、认证/服务。评估一家 OS 公司，不要只看“内核是不是自己写的”，要看它把 OS 变成了什么收费载体。</p>
+    </div>
+  </div>
+
+  <div class="profit-grid">
+    <div class="profit-card">
+      <div class="profit-icon"><svg class="icon"><use href="#i-chip"/></svg></div>
+      <h3>芯片 / 硬件</h3>
+      <p>硬件溢价、算力、规模摊薄。代表：NVIDIA、Apple、Qualcomm、Samsung、BYD。</p>
+      <span class="who">特征：规模、周期、资本开支</span>
+    </div>
+    <div class="profit-card">
+      <div class="profit-icon" style="background:#dbeafe;color:#1d4ed8"><svg class="icon"><use href="#i-users"/></svg></div>
+      <h3>平台 / 生态</h3>
+      <p>商店抽成、广告、订阅、预装。代表：Microsoft、Apple、Google、Meta、华为。</p>
+      <span class="who">特征：双边网络、切换成本</span>
+    </div>
+    <div class="profit-card">
+      <div class="profit-icon" style="background:#cffafe;color:#0e7490"><svg class="icon"><use href="#i-cloud"/></svg></div>
+      <h3>云 / 基础设施</h3>
+      <p>云资源、托管服务、支持。代表：AWS、Azure、GCP、阿里云、腾讯云。</p>
+      <span class="who">特征：规模效应、锁定</span>
+    </div>
+    <div class="profit-card">
+      <div class="profit-icon" style="background:#fef3c7;color:#b45309"><svg class="icon"><use href="#i-shield"/></svg></div>
+      <h3>认证 / 服务</h3>
+      <p>功能安全、信息安全、长期支持。代表：QNX、Wind River、Green Hills、SYSGO、Red Hat。</p>
+      <span class="who">特征：高毛利、强粘性</span>
+    </div>
+  </div>
+
+  <div class="callout amber" style="margin-bottom:16px">
+    <svg class="icon"><use href="#i-coins"/></svg>
+    <div><b>结论：</b>通用 OS 的“内核”很难直接收费；收费点通常在认证、支持、云、生态、硬件。如果只卖“一个更快的 Linux”，大概率会被云厂商的免费 OS 和 Red Hat/Ubuntu 的订阅吞掉。</div>
+  </div>
+
+  <div class="strategy-grid">
+    <article class="strategy-card">
+      <span class="num-bg">01</span>
+      <h3>平台生态税</h3>
+      <div class="rep">Microsoft · Apple · Google · Meta · 华为</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>用 OS 锁定用户/开发者，再用商店、广告、订阅、云服务变现。</span></div>
+        <div><b>成立条件</b><span>巨大装机量、开发者生态、品牌/渠道。</span></div>
+        <div><b>风险</b><span>反垄断、DMA/CRA、Web/跨端迁移、AI 助手绕过 OS 入口。</span></div>
+      </div>
+      <div class="strategy-foot">最赚钱，但新进入者几乎无法复制；只能在平台上做补位。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">02</span>
+      <h3>云补贴</h3>
+      <div class="rep">AWS · Azure · GCP · 阿里云 · 腾讯云</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>OS 免费甚至补贴迁移；通过云资源、托管服务、支持赚钱。</span></div>
+        <div><b>成立条件</b><span>云规模、数据中心、芯片/网络自建能力。</span></div>
+        <div><b>风险</b><span>锁定反感、多云/混合云、反垄断、价格战。</span></div>
+      </div>
+      <div class="strategy-foot">云厂商 OS 是默认选项；第三方发行版必须做云厂商不愿做的能力。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">03</span>
+      <h3>订阅支持</h3>
+      <div class="rep">Red Hat · SUSE · Canonical · CloudLinux · TuxCare</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>OS 开源，靠订阅提供认证、补丁、SLA、工具、法律赔偿。</span></div>
+        <div><b>成立条件</b><span>企业信任、认证矩阵、支持网络、长期资金。</span></div>
+        <div><b>风险</b><span>免费克隆（Rocky/Alma）、云厂商 OS、上游社区变化。</span></div>
+      </div>
+      <div class="strategy-foot">最经典的 OS 商业模式，但需要规模；小公司只能做细分（如免重启补丁）。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">04</span>
+      <h3>认证与安全</h3>
+      <div class="rep">QNX · Wind River · Green Hills · SYSGO · Lynx · DDC-I</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>卖“证据链”而不是功能：DO-178C、ISO 26262、IEC 61508、CC EAL。</span></div>
+        <div><b>成立条件</b><span>认证积累、行业关系、工具链、稳定团队。</span></div>
+        <div><b>风险</b><span>周期长、芯片迭代、Linux+RT/seL4 替代、车企自建。</span></div>
+      </div>
+      <div class="strategy-foot">最难被云厂商替代；但天花板有限，增长靠汽车/工业/医疗/航空电子化。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">05</span>
+      <h3>垂直整合</h3>
+      <div class="rep">Apple · 华为 · Samsung · Tesla · BYD · NIO · XPeng · Li Auto</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>芯片 + OS + 硬件 + 云/服务一体，追求体验、成本、差异化。</span></div>
+        <div><b>成立条件</b><span>硬件规模、芯片能力、渠道、品牌。</span></div>
+        <div><b>风险</b><span>重资产、周期、生态封闭、监管。</span></div>
+      </div>
+      <div class="strategy-foot">车企/手机厂的“整车 OS”多数是上层自建 + 底层采购；L0 全栈自建很少，且不一定划算。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">06</span>
+      <h3>基金会中立</h3>
+      <div class="rep">Zephyr · openEuler · OpenHarmony · Rocky · Alma · seL4 · RTEMS</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>中立治理降低厂商顾虑，成员分摊成本；再用认证/服务/集成变现。</span></div>
+        <div><b>成立条件</b><span>成员投入、治理规则、技术领先、生态。</span></div>
+        <div><b>风险</b><span>资金不足、碎片化、被大厂事实控制、商业化弱。</span></div>
+      </div>
+      <div class="strategy-foot">适合做“行业公共品”；要商业回报，需要独立商业实体（如 SUSE 对 openSUSE）。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">07</span>
+      <h3>长尾 / 主权</h3>
+      <div class="rep">麒麟 · 统信 · Jolla · Murena · Purism · System76 · elementary · Zorin</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>用本地合规、数据主权、隐私、国产化获得非市场保护；靠项目/授权/硬件/订阅。</span></div>
+        <div><b>成立条件</b><span>本地政策/渠道、细分用户、低成本运营。</span></div>
+        <div><b>风险</b><span>市场小、技术差距、生态不足、政策变化。</span></div>
+      </div>
+      <div class="strategy-foot">适合“区域冠军”或“小而美”；不要指望全球通用市场。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">08</span>
+      <h3>白盒 / 解耦</h3>
+      <div class="rep">Arrcus · DriveNets · IP Infusion · Pica8 · Cumulus · SONiC</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>把网络 OS 与硬件解耦，跑在 merchant silicon 白盒上；靠协议栈、自动化、支持收费。</span></div>
+        <div><b>成立条件</b><span>芯片支持、协议栈、客户关系、支持能力。</span></div>
+        <div><b>风险</b><span>客户自建、价格战、芯片厂整合、Cisco/Juniper 反击。</span></div>
+      </div>
+      <div class="strategy-foot">长期趋势，但赢家可能是芯片厂/云厂商；独立网络 OS 需要细分场景。</div>
+    </article>
+
+    <article class="strategy-card">
+      <span class="num-bg">09</span>
+      <h3>硬件捆绑</h3>
+      <div class="rep">MikroTik · Toradex · Pine64 · System76 · Purism</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>OS 与硬件一起卖，靠性价比/集成/社区；用配件/支持/订阅补充。</span></div>
+        <div><b>成立条件</b><span>供应链、成本控制、社区。</span></div>
+        <div><b>风险</b><span>规模小、供应链波动、被大厂价格战挤压。</span></div>
+      </div>
+      <div class="strategy-foot">适合“垂直硬件 + 开源软件”的小而美；很难做大。</div>
+    </article>
+
+    <article class="strategy-card" style="border-color:#99f6e4;background:linear-gradient(180deg,#f0fdfa,#fff)">
+      <span class="num-bg">10</span>
+      <h3>开发工具 / 运行时 <span class="badge info" style="vertical-align:middle">补充</span></h3>
+      <div class="rep">Docker · Unikraft · NanoVMs · Edgeless · Fortanix</div>
+      <div class="strategy-meta">
+        <div><b>怎么赚</b><span>从 OS 层上移到开发者工具、容器运行时、机密计算、SDK；靠订阅/云/授权。</span></div>
+        <div><b>成立条件</b><span>开发者体验、标准/生态、性能与安全。</span></div>
+        <div><b>风险</b><span>大厂内置（Docker/K8s/云）、标准碎片化、付费意愿。</span></div>
+      </div>
+      <div class="strategy-foot">当“内核”不赚钱时，工具链和运行时是更现实的收费层。</div>
+    </article>
+  </div>
+
+  <details class="product-group" style="margin-top:16px">
+    <summary><span class="g-num">6.1</span>模式对照表：收入、毛利、护城河与风险<span class="g-count">10 种</span></summary>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>模式</th><th>收入来源</th><th>毛利特征</th><th>护城河</th><th>主要风险</th><th>代表</th></tr></thead>
+        <tbody>
+          <tr><td>平台生态</td><td>商店/广告/订阅/预装</td><td>高</td><td>开发者/用户锁定</td><td>监管/迁移</td><td>Apple/Google/Microsoft/华为</td></tr>
+          <tr><td>云补贴</td><td>云资源/托管/支持</td><td>中高</td><td>规模/集成</td><td>锁定反感/价格战</td><td>AWS/Azure/GCP/阿里/腾讯</td></tr>
+          <tr><td>订阅支持</td><td>订阅/认证/支持</td><td>高</td><td>认证矩阵/信任</td><td>免费克隆/云 OS</td><td>Red Hat/SUSE/Canonical</td></tr>
+          <tr><td>认证安全</td><td>授权/项目/认证</td><td>高</td><td>证据链/行业关系</td><td>周期/芯片迭代</td><td>QNX/Wind River/Green Hills/SYSGO</td></tr>
+          <tr><td>垂直整合</td><td>硬件/服务/软件</td><td>中高</td><td>体验/成本</td><td>重资产/周期</td><td>Apple/华为/Tesla/BYD</td></tr>
+          <tr><td>基金会</td><td>会员/捐赠/服务</td><td>低/中</td><td>中立/生态</td><td>资金/碎片化</td><td>Zephyr/openEuler/OpenHarmony</td></tr>
+          <tr><td>长尾主权</td><td>项目/授权/服务</td><td>中</td><td>本地合规/渠道</td><td>市场小/技术差距</td><td>麒麟/统信/Jolla</td></tr>
+          <tr><td>白盒解耦</td><td>软件/订阅/支持</td><td>中高</td><td>协议栈/客户</td><td>价格战/客户自建</td><td>Arrcus/DriveNets/IP Infusion</td></tr>
+          <tr><td>硬件捆绑</td><td>硬件/配件/订阅</td><td>中</td><td>成本/社区</td><td>供应链/规模</td><td>MikroTik/Toradex/Pine64</td></tr>
+          <tr><td>开发工具/运行时</td><td>订阅/云/授权</td><td>高</td><td>开发者/标准</td><td>大厂内置</td><td>Docker/Unikraft/Edgeless/Fortanix</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="callout teal">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <div><b>共性与反常识：</b>OS 是入口，不是终点；认证/支持比内核更难复制；云厂商的免费 OS 是最大变量；开源不是商业模式，是获客；项目制能活，但估值低；生态需要 5–10 年。</div>
+    </div>
+    <div class="callout rose">
+      <svg class="icon"><use href="#i-warning"/></svg>
+      <div><b>最常见的死法：</b>只做“国产替代”没有生态；只靠项目制；认证版本与生产版本脱节；开源无商业闭环；绑定单一大客户；过度定制导致无法升级。</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;margin:28px 0 12px;letter-spacing:-.01em">谁在用这些策略：10 个公司族群</h3>
+  <div class="group-grid">
+    <div class="group-card"><h3><span class="dot"></span>平台巨头</h3><ul><li>Microsoft：Windows 生态 + Azure + Copilot；企业渠道与订阅锁定。</li><li>Apple：软硬一体 + 服务；iOS/macOS/visionOS 高端溢价。</li><li>Google：Android/ChromeOS/COS + 广告/云；开源扩大入口。</li><li>华为：HarmonyOS + 芯片 + 政企；国产化与分布式体验。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#2563eb"></span>企业 Linux</h3><ul><li>Red Hat：RHEL 标准 + 认证矩阵 + OpenShift；订阅标杆。</li><li>SUSE：欧洲主权 + VMware 替代 + Rancher。</li><li>Canonical：Ubuntu 品牌 + 云镜像 + IoT。</li><li>麒麟/统信：信创目录 + 行业方案；生态与性能是短板。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#0891b2"></span>云 OS</h3><ul><li>AWS：Amazon Linux/Bottlerocket/FreeRTOS；云内免费 + 深度集成。</li><li>Azure：Azure Linux + Windows Server；混合云优势。</li><li>Google：COS + Android/ChromeOS；AI/云协同。</li><li>阿里/腾讯：Anolis/OpenCloudOS；中国云 + 国产化。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#be123c"></span>实时 / 安全</h3><ul><li>QNX：汽车/工业/医疗安全内核；认证与芯片绑定。</li><li>Wind River：VxWorks/Helix/Linux；航空/国防/汽车。</li><li>Green Hills：INTEGRITY；最高安全等级。</li><li>SYSGO/Lynx/DDC-I：欧洲/航空专用；市场窄但粘性高。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#d97706"></span>汽车</h3><ul><li>Tesla：垂直整合 + OTA；软件定义汽车。</li><li>NIO/XPeng/Li Auto/BYD：上层自建 + 底层采购；座舱/智驾差异化。</li><li>Sonatus/TTTech/Elektrobit/ETAS/Vector：Tier1/中间件；认证、工具链、车企关系。</li><li>Apex.AI：安全 ROS；开发者友好。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#1d4ed8"></span>网络</h3><ul><li>Cisco/Juniper：存量 + 订阅 + 支持；白盒与云网络威胁。</li><li>Arista：云数据中心 + EOS；客户集中与 AI 资本开支周期。</li><li>Nokia：运营商 + SR Linux；运营商投资周期。</li><li>NVIDIA：Cumulus + Spectrum-X；AI 网络绑定 GPU。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#475569"></span>大型机 / Unix</h3><ul><li>IBM：z/OS/AIX/IBM i；关键业务与混合云。</li><li>HPE：NonStop/HP-UX；关键业务。</li><li>Unisys：OS 2200/MCP；航空/金融/政府。</li><li>Fujitsu/NEC/Hitachi：日本/欧洲区域大型机；本地服务。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#6d28d9"></span>桌面 / 移动长尾</h3><ul><li>Jolla：Sailfish OS；欧洲主权 + 兼容 Android。</li><li>KaiOS：功能机/新兴市场；预装/广告。</li><li>Murena/Purism：隐私/自由；硬件 + 订阅/众筹。</li><li>System76/elementary/Zorin/Endless/Manjaro/Pine64：开发者/教育/桌面；社区/硬件/捐赠。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#b45309"></span>嵌入式</h3><ul><li>Zephyr/FreeRTOS/ThreadX/NuttX/RT-Thread：开源/半商业 RTOS；芯片厂、认证、社区。</li><li>OpenHarmony/OneOS/TuyaOS：国产/行业 IoT；政策、模组、云。</li><li>Espressif/NXP/ST/Infineon/Renesas：芯片厂 SDK；芯片 + 工具链。</li></ul></div>
+    <div class="group-card"><h3><span class="dot" style="background:#0f766e"></span>XR / 穿戴</h3><ul><li>Apple visionOS：高端空间计算；生态与体验。</li><li>Meta Horizon OS：开放授权；社交/广告/硬件补贴。</li><li>Pico/Magic Leap：消费/企业 VR/AR；字节/企业。</li><li>Roku/Sonos/Zepp：TV/音频/穿戴；广告/硬件/健康服务。</li></ul></div>
+  </div>
+</section>
+<section class="section" id="timeline">
+  <div class="section-head">
+    <div class="section-num">08</div>
+    <div>
+      <div class="section-kicker">2026 Timeline</div>
+      <h2>2026 关键变化：哪些事件真正改变选型</h2>
+      <p>只列会影响采购、迁移、认证或生态的事件。日期为公开信息或季度判断，具体补丁/支持矩阵以官方发布说明为准。</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item hot">
+      <div class="tl-date">2025-10-14</div>
+      <div class="tl-body"><h3>Windows 10 终止支持</h3><p>企业进入换机/ESU/信创评估窗口；AI PC 成为换机叙事，Windows 11 26H2/26H1 承接升级。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026-04</div>
+      <div class="tl-body"><h3>Ubuntu 26.04 LTS</h3><p>企业服务器/开发工作站的新基线；5 年标准支持 + ESM，云镜像与开发者体验继续领先。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026 年中</div>
+      <div class="tl-body"><h3>RHEL 10.1 与 VMware 替代窗口</h3><p>RHEL 10 代际推进；Broadcom 收购后的 VMware 涨价/不确定性，推动 SUSE/Canonical/Red Hat 迁移方案。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026-09</div>
+      <div class="tl-body"><h3>iOS 27 / macOS 27 / Android 17</h3><p>端侧 AI 与系统级助手成为主线；Apple Intelligence、Gemini、隐私与 Agent 权限下沉到 OS。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026-09</div>
+      <div class="tl-body"><h3>openEuler 26.09</h3><p>多样性算力（x86/Arm/RISC-V/LoongArch）与全场景继续推进；中国服务器/云/边缘的主力开源发行版。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026 秋</div>
+      <div class="tl-body"><h3>Windows 11 26H2</h3><p>AI PC、企业管控、安全基线更新；与 26H1 形成新硬件/主流两轨，IT 需重做镜像与兼容测试。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026-11</div>
+      <div class="tl-body"><h3>HarmonyOS 7</h3><p>手机/平板/穿戴/座舱/PC 多设备协同；鸿蒙 PC 进入早期生态建设，国内应用适配是关键。</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2026</div>
+      <div class="tl-body"><h3>Mbed OS EOL</h3><p>Arm 的 Mbed OS 进入生命周期终点，IoT 客户需要迁移到 Zephyr/FreeRTOS/芯片 SDK 或商业 RTOS。</p></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-date">2027-12</div>
+      <div class="tl-body"><h3>EU Cyber Resilience Act 适用</h3><p>含数字元素产品需满足安全设计、漏洞管理、SBOM、更新支持等义务；OS/固件供应链合规成为硬约束。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="opportunities">
+  <div class="section-head">
+    <div class="section-num">09</div>
+    <div>
+      <div class="section-kicker">Opportunities</div>
+      <h2>10 个增长点：竞争重心正在迁移</h2>
+      <p>增量来自新硬件、新合规、新运维方式，以及头部厂商覆盖不足的长尾工程。下面的时间窗口是研究判断，不是精确预测。</p>
+    </div>
+  </div>
+
+  <div class="time-board">
+    <div class="time-col now">
+      <h3><svg class="icon" style="width:16px;height:16px"><use href="#i-warning"/></svg> 立即（0–18 个月）</h3>
+      <p>需求已出现，客户愿意付费</p>
+      <div class="chip-row"><span class="chip">边缘不可变 OS</span><span class="chip">后 VMware 迁移</span><span class="chip">OS 供应链安全</span></div>
+    </div>
+    <div class="time-col mid">
+      <h3><svg class="icon" style="width:16px;height:16px"><use href="#i-gear"/></svg> 中期（1–3 年）</h3>
+      <p>标准/认证/生态仍在形成</p>
+      <div class="chip-row"><span class="chip">汽车 SDV</span><span class="chip">安全认证 Linux</span><span class="chip">机密计算</span><span class="chip">主权云</span></div>
+    </div>
+    <div class="time-col long">
+      <h3><svg class="icon" style="width:16px;height:16px"><use href="#i-robot"/></svg> 长期（3 年+）</h3>
+      <p>天花板高，但需要耐心资本</p>
+      <div class="chip-row"><span class="chip">AI Agent OS</span><span class="chip">RISC-V</span><span class="chip">机器人 OS</span></div>
+    </div>
+  </div>
+
+  <div class="opp-grid">
+    <article class="opp-card">
+      <div class="opp-head"><h3>01 · AI Agent OS / AI PC 运行时</h3><span class="opp-tag long">长期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>端侧模型、NPU、Agent 权限、隐私、上下文管理都需要 OS 级抽象。</p></div>
+        <div class="opp-block"><b>机会</b><p>Agent 运行时、模型调度、权限沙箱、端云协同、AI 应用商店。</p></div>
+        <div class="opp-block"><b>代表</b><p>Copilot+、Apple Intelligence、Gemini/Android、华为小艺；新进入者可做 runtime/沙箱/评测。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅、SDK 授权、商店分成；风险是大厂内置、标准碎片化、模型迭代快。</p></div>
+      </div>
+      <div class="opp-verdict">最大机会，但最难；更现实的切入点是“跨 OS 的 Agent 中间件”，而不是新 OS。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>02 · 机密计算 OS</h3><span class="opp-tag mid">中期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>多租户、数据主权、AI 隐私、合规，推动 TEE/机密容器从“可选”变“必需”。</p></div>
+        <div class="opp-block"><b>机会</b><p>机密容器、TEE、远程证明、密钥管理、机密 AI 推理。</p></div>
+        <div class="opp-block"><b>代表</b><p>Edgeless Systems、Fortanix、Anjuna；AMD SEV/Intel TDX/Arm CCA 生态。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅、云服务、授权；风险是芯片支持、性能开销、标准不统一。</p></div>
+      </div>
+      <div class="opp-verdict">适合云/金融/医疗；技术门槛高，市场教育成本也高。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>03 · 边缘不可变 OS + 舰队管理</h3><span class="opp-tag now">立即</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>边缘节点爆发、无人值守、远程更新、断网运行，传统 Linux 运维方式失效。</p></div>
+        <div class="opp-block"><b>机会</b><p>不可变 OS、A/B 更新、设备身份、边缘 K8s、远程诊断。</p></div>
+        <div class="opp-block"><b>代表</b><p>Sidero Talos、Spectro Kairos、balenaOS、Torizon、SUSE Micro、Ubuntu Core。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅/设备费/云服务；风险是碎片化、客户自建、硬件寿命。</p></div>
+      </div>
+      <div class="opp-verdict">需求真实，但竞争激烈；差异化在“行业 + 硬件 + 生命周期”。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>04 · 汽车 SDV 中间件 / OS</h3><span class="opp-tag mid">中期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>舱驾融合、中央计算、OTA、功能安全，让汽车从“ECU 集合”变成“软件平台”。</p></div>
+        <div class="opp-block"><b>机会</b><p>安全 Hypervisor、确定性调度、SOA 中间件、OTA、数据闭环。</p></div>
+        <div class="opp-block"><b>代表</b><p>QNX、TTTech MotionWise、Sonatus、Apex.AI、Elektrobit、ETAS。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>授权/项目/服务；风险是车企自建、周期长、认证成本。</p></div>
+      </div>
+      <div class="opp-verdict">市场大，但 Tier1 与芯片厂强势；更现实的切入点是细分环节（测试、OTA、安全监控）。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>05 · RISC-V OS / 工具链</h3><span class="opp-tag long">长期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>芯片多样化、出口管制、成本压力，推动 RISC-V 从 MCU 走向应用处理器。</p></div>
+        <div class="opp-block"><b>机会</b><p>RISC-V 发行版、BSP、工具链、认证、AI 加速器支持。</p></div>
+        <div class="opp-block"><b>代表</b><p>openEuler、Ubuntu、Debian、Fedora、Zephyr、RT-Thread；芯片厂生态。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>支持/认证/芯片合作；风险是生态不成熟、碎片化、性能。</p></div>
+      </div>
+      <div class="opp-verdict">长期机会，短期靠政策和芯片厂推动。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>06 · 安全认证 Linux</h3><span class="opp-tag mid">中期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>工业/汽车/医疗想用 Linux 的成本优势，但缺认证证据与长期支持。</p></div>
+        <div class="opp-block"><b>机会</b><p>认证 Linux、实时补丁、安全加固、证据包、工具链。</p></div>
+        <div class="opp-block"><b>代表</b><p>Wind River Linux、ELISA、Ubuntu Pro、Red Hat 安全认证。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅 + 认证服务；风险是认证成本高、Linux 社区变化快。</p></div>
+      </div>
+      <div class="opp-verdict">适合有行业关系的团队；纯技术团队难卖。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>07 · 后 VMware 迁移 OS / 虚拟化</h3><span class="opp-tag now">立即</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>Broadcom 收购后涨价/客户流失，企业被迫重新评估虚拟化与云原生平台。</p></div>
+        <div class="opp-block"><b>机会</b><p>迁移工具、替代虚拟化、超融合、云原生平台。</p></div>
+        <div class="opp-block"><b>代表</b><p>SUSE（Coriolis/Virtualization）、Canonical、Red Hat、Nutanix、Proxmox。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅 + 迁移服务；风险是迁移复杂、客户观望、云厂商竞争。</p></div>
+      </div>
+      <div class="opp-verdict">窗口期 2–3 年；服务商机会大于产品公司。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>08 · 主权云 OS</h3><span class="opp-tag mid">中期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>数据本地化、地缘政治、合规，让“主权云”从口号变成采购要求。</p></div>
+        <div class="opp-block"><b>机会</b><p>区域 OS、主权云、加密、认证、本地支持。</p></div>
+        <div class="opp-block"><b>代表</b><p>麒麟、统信、openEuler、Jolla、SUSE（欧洲）。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>项目/订阅/服务；风险是市场规模、技术差距、政策变化。</p></div>
+      </div>
+      <div class="opp-verdict">区域冠军模式；不要指望全球扩张。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>09 · 机器人 OS</h3><span class="opp-tag long">长期</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>具身智能、ROS 2、实时与安全需求，让机器人需要“OS + 中间件 + 工具链”。</p></div>
+        <div class="opp-block"><b>机会</b><p>机器人 OS、实时调度、仿真、安全框架、OTA。</p></div>
+        <div class="opp-block"><b>代表</b><p>NVIDIA Isaac ROS、Open Robotics、Apex.AI、QNX、Wind River。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>平台/授权/云服务；风险是标准未定、烧钱、硬件碎片化。</p></div>
+      </div>
+      <div class="opp-verdict">长期大机会；短期靠工业/物流/医疗机器人。</div>
+    </article>
+
+    <article class="opp-card">
+      <div class="opp-head"><h3>10 · OS 供应链安全</h3><span class="opp-tag now">立即</span></div>
+      <div class="opp-body">
+        <div class="opp-block"><b>为什么现在</b><p>CRA、SBOM、签名、可复现构建、漏洞管理，正在成为 OS 的“出厂合格证”。</p></div>
+        <div class="opp-block"><b>机会</b><p>OS 安全扫描、SBOM、签名、合规、补丁管理。</p></div>
+        <div class="opp-block"><b>代表</b><p>TuxCare、Chainguard、Anchore、Snyk；OS 厂商内置。</p></div>
+        <div class="opp-block"><b>模式/风险</b><p>订阅/审计/服务；风险是客户付费意愿、大厂内置。</p></div>
+      </div>
+      <div class="opp-verdict">合规驱动，适合 B2B 安全公司。</div>
+    </article>
+  </div>
+
+  <h3 style="font-size:18px;margin:28px 0 12px;letter-spacing:-.01em">新进入者的八条规律</h3>
+  <ol class="rule-list">
+    <li><b>不要做通用 OS。</b>生态、驱动、认证、支持成本极高，新进入者难以承受。</li>
+    <li><b>绑定一个新硬件/新场景。</b>AI PC、机器人、RISC-V、汽车域控、XR、边缘设备；新场景尚未形成既定格局。</li>
+    <li><b>开源获客，企业版变现。</b>开源建立信任和开发者；企业版卖支持、认证、托管、合规。</li>
+    <li><b>认证/合规是护城河。</b>DO-178C/ISO 26262/IEC 61508/CC/CRA；证书需要时间，难以复制。</li>
+    <li><b>做头部厂商覆盖不足的长尾工程。</b>BSP、长尾硬件、行业集成、旧系统迁移、离线/低功耗。</li>
+    <li><b>现金流优先。</b>OS 项目周期长；先用服务/咨询建立收入，再产品化。</li>
+    <li><b>并购整合是主要出口。</b>芯片厂、Tier1、云厂商、工业巨头都需要 OS/中间件能力，行业整合会持续发生。</li>
+    <li><b>避免与云厂商免费 OS 正面竞争。</b>做跨云、认证、行业合规、边缘/离线。</li>
+  </ol>
+</section>
+
+<section class="section" id="risks">
+  <div class="section-head">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-kicker">Failure Modes & China</div>
+      <h2>风险、失败模式与中国启示</h2>
+      <p>OS 公司很少死于“技术不够”，更多死于生态、现金流、认证与客户结构。中国操作系统产业的瓶颈也不在内核，而在生态与可维护性。</p>
+    </div>
+  </div>
+
+  <div class="card" style="overflow:hidden">
+    <table class="fail-table">
+      <thead><tr><th>失败模式</th><th>表现</th><th>根因</th><th>避免方式</th></tr></thead>
+      <tbody>
+        <tr><td><b>只做“国产替代”</b></td><td>靠政策拿项目，产品无生态</td><td>没有解决“好用”问题</td><td>先做行业方案，再扩通用</td></tr>
+        <tr><td><b>只靠项目制</b></td><td>收入不稳定、毛利低</td><td>没有产品化/订阅</td><td>把重复需求产品化</td></tr>
+        <tr><td><b>认证版本与生产版本脱节</b></td><td>证书有，量产不敢用</td><td>认证与工程脱节</td><td>认证版本 = 量产版本</td></tr>
+        <tr><td><b>开源无商业闭环</b></td><td>社区大、收入小</td><td>没有企业版/支持</td><td>设计开源边界</td></tr>
+        <tr><td><b>绑定单一大客户</b></td><td>客户流失即死亡</td><td>没有多元化</td><td>拓展 3 个以上行业</td></tr>
+        <tr><td><b>过度定制</b></td><td>无法升级、维护成本高</td><td>为客户改内核</td><td>用插件/配置代替改内核</td></tr>
+        <tr><td><b>低估云厂商免费 OS</b></td><td>产品被云内 OS 替代</td><td>没有跨云/认证差异</td><td>做云厂商不愿做的</td></tr>
+        <tr><td><b>低估许可证/合规</b></td><td>法律风险、客户流失</td><td>忽视 GPL/出口管制/CRA</td><td>早期法务介入</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:18px;margin:26px 0 12px;letter-spacing:-.01em">对中国操作系统产业的启示</h3>
+  <div class="china-grid">
+    <div class="china-card"><h3>桌面</h3><p><b>瓶颈：</b>不是内核，是办公套件、浏览器、外设、行业软件、AD/域、打印/扫描。</p><p><b>打法：</b>先打教育、政务、金融柜面、能源、医疗；兼容 Windows 应用用 Wine/虚拟化/云桌面过渡。</p><p><b>不要做：</b>正面打通用办公；忽视集中管控/补丁/资产/审计。</p></div>
+    <div class="china-card"><h3>服务器</h3><p><b>现状：</b>openEuler/Anolis/OpenCloudOS 已有规模；竞争点是 ISV 认证、性能、云原生、AI 集群。</p><p><b>打法：</b>兼容 RHEL/社区生态，做差异化（多样性算力、安全、云）；订阅 + 服务 + 云。</p><p><b>不要做：</b>重复造 RHEL；低价项目制。</p></div>
+    <div class="china-card"><h3>嵌入式</h3><p><b>机会：</b>RT-Thread/OpenHarmony/OneOS；绑定芯片/模组/行业。</p><p><b>门槛：</b>工业/医疗/汽车的功能安全认证；组件、文档、社区、开发板比内核更重要。</p><p><b>打法：</b>开源获客 + 商业支持 + 芯片合作。</p></div>
+    <div class="china-card"><h3>汽车</h3><p><b>打法：</b>上层自建，底层合作；座舱/智驾应用自建，安全内核/AUTOSAR 采购。</p><p><b>不要做：</b>全部替换 QNX/AUTOSAR；认证成本和风险极高。</p><p><b>差异化：</b>语音、地图、生态、OTA、数据闭环。</p></div>
+    <div class="china-card"><h3>安全 / 工业</h3><p><b>门槛：</b>DO-178C/ISO 26262/IEC 61508/CC。</p><p><b>打法：</b>与 QNX/Wind River 合作，或做 Linux 安全加固；不要从零做安全内核。</p><p><b>核心：</b>证据链——测试、工具、文档、长期支持。</p></div>
+    <div class="china-card" style="background:#f8fafc"><h3>一句话</h3><p>中国操作系统产业的机会不在“再做一个内核”，而在“把 OS 做成行业方案 + 管理工具 + 认证服务”。</p><p>先把“能替代”做成“敢生产”，再把“敢生产”做成“愿意买”。</p></div>
+  </div>
+
+  <h3 style="font-size:18px;margin:26px 0 10px;letter-spacing:-.01em">信息缺口与下一步</h3>
+  <div class="card pad">
+    <ul class="gap-list">
+      <li>2026 最新版本的具体补丁号、支持截止日期、硬件兼容列表需逐一复核。</li>
+      <li>麒麟/统信 2024–2025 审计报告或招标数据，用于替换估计值。</li>
+      <li>QNX/Wind River/Green Hills/SYSGO 的证书编号与认证版本。</li>
+      <li>对 10–15 家候选公司做 RFI：收入结构、客户数、毛利率、续费率、认证成本。</li>
+      <li>汽车 OS 供应商的量产车型/项目定点和召回记录。</li>
+      <li>开源项目的治理结构、会员、商业实体、许可证变化。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="decision">
+  <div class="section-head">
+    <div class="section-num">11</div>
+    <div>
+      <div class="section-kicker">Decision Framework</div>
+      <h2>决策框架：五个问题 + 一张评分表</h2>
+      <p>评分不是结论，是把“感觉”变成可讨论的结构。真正的决策仍要靠 RFI、代码、认证与基准测试。</p>
+    </div>
+  </div>
+
+  <div class="question-grid">
+    <div class="question-card"><b>01</b><span>它卖的是什么？<br>内核/发行版/认证/云/硬件/生态</span></div>
+    <div class="question-card"><b>02</b><span>谁付钱？<br>企业/政府/开发者/车企/云厂商</span></div>
+    <div class="question-card"><b>03</b><span>为什么是它？<br>技术/认证/渠道/成本/政策</span></div>
+    <div class="question-card"><b>04</b><span>能持续吗？<br>订阅/复购/锁定/生态</span></div>
+    <div class="question-card"><b>05</b><span>退出是什么？<br>IPO/并购/现金流</span></div>
+  </div>
+
+  <div class="card calc">
+    <div>
+      <h3 style="font-size:15px;margin:0 0 4px">互动评分：拖动五个维度</h3>
+      <p class="small muted" style="margin:0 0 14px">1 = 很弱，5 = 很强；权重按技术 20%、生态 25%、商业 25%、合规 15%、团队 15%。</p>
+      <div class="calc-row"><label for="tech">技术</label><input id="tech" type="range" min="1" max="5" step="0.5" value="3"><output id="techOut">3</output></div>
+      <div class="calc-row"><label for="eco">生态</label><input id="eco" type="range" min="1" max="5" step="0.5" value="3"><output id="ecoOut">3</output></div>
+      <div class="calc-row"><label for="biz">商业</label><input id="biz" type="range" min="1" max="5" step="0.5" value="3"><output id="bizOut">3</output></div>
+      <div class="calc-row"><label for="comp">合规</label><input id="comp" type="range" min="1" max="5" step="0.5" value="3"><output id="compOut">3</output></div>
+      <div class="calc-row"><label for="team">团队</label><input id="team" type="range" min="1" max="5" step="0.5" value="3"><output id="teamOut">3</output></div>
+    </div>
+    <div class="score-panel">
+      <div class="score-ring" id="scoreRing"><span id="scoreValue">3.0<small>加权分</small></span></div>
+      <div class="score-verdict" id="scoreVerdict">细分机会，需验证</div>
+      <div class="score-hint" id="scoreHint">3.0–4.0：细分机会，需验证</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;overflow:hidden">
+    <table class="fail-table">
+      <thead><tr><th>维度</th><th>权重</th><th>关键证据</th></tr></thead>
+      <tbody>
+        <tr><td><b>技术</b></td><td>20%</td><td>内核/实时/安全/性能/芯片支持</td></tr>
+        <tr><td><b>生态</b></td><td>25%</td><td>ISV/开发者/社区/认证</td></tr>
+        <tr><td><b>商业</b></td><td>25%</td><td>收入结构/毛利/复购/客户集中度</td></tr>
+        <tr><td><b>合规</b></td><td>15%</td><td>认证/许可证/出口管制/CRA</td></tr>
+        <tr><td><b>团队</b></td><td>15%</td><td>内核/认证/行业/销售</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="check-card">
+      <h3>选型检查清单（用户侧）</h3>
+      <ul class="check-list">
+        <li><input type="checkbox"> 场景是否明确：桌面/服务器/边缘/汽车/实时？</li>
+        <li><input type="checkbox"> 关键应用的 ISV 认证与版本矩阵是否齐全？</li>
+        <li><input type="checkbox"> 10 年生命周期、补丁节奏、CVE 响应是否有 SLA？</li>
+        <li><input type="checkbox"> 迁移成本：应用、驱动、外设、脚本、培训？</li>
+        <li><input type="checkbox"> 供应链：芯片/板卡/整机/授权是否有备选？</li>
+        <li><input type="checkbox"> 安全：SBOM、签名、可信启动、合规（CRA/等保）？</li>
+      </ul>
+    </div>
+    <div class="check-card">
+      <h3>投资/合作检查清单（供给侧）</h3>
+      <ul class="check-list">
+        <li><input type="checkbox"> 收入结构：订阅/项目/硬件/云，复购与毛利？</li>
+        <li><input type="checkbox"> 客户集中度：前三大客户占比？行业是否多元？</li>
+        <li><input type="checkbox"> 认证资产：证书、证据包、工具链是否可复用？</li>
+        <li><input type="checkbox"> 生态：开发者、ISV、芯片/整机伙伴数量与质量？</li>
+        <li><input type="checkbox"> 团队：内核/认证/行业/销售是否完整？</li>
+        <li><input type="checkbox"> 退出：IPO/并购/现金流，谁可能是买家？</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal" style="margin-top:16px">
+    <svg class="icon"><use href="#i-check"/></svg>
+    <div><b>结论口径：</b>&gt;4.0 可重点跟踪/投资；3.0–4.0 细分机会，需验证；&lt;3.0 仅作全景覆盖，不建议投入。评分只用于结构化讨论，不替代尽调。</div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="section-head">
+    <div class="section-num">12</div>
+    <div>
+      <div class="section-kicker">Data & Sources</div>
+      <h2>数据口径与来源</h2>
+      <p>能拿一手就用一手；拿不到就用可复核的二手，并标注“估计/置信度”。不把厂商 marketing 当事实，不引用未注明口径的市场份额。</p>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="chart-title"><h3>证据等级与口径冲突</h3><span>本报告统一标注</span></div>
+    <p class="chart-sub">规模数字越大，越容易“看起来都对”。下表把已识别的口径冲突并列保留，不取平均值、不做二次加工。</p>
+    <div class="legend" style="margin-bottom:10px">
+      <span class="legend-item"><span class="ev a">A</span>财报 / 官方公告 / 监管披露</span>
+      <span class="legend-item"><span class="ev b">B</span>第三方研究 / 权威媒体</span>
+      <span class="legend-item"><span class="ev c">C</span>数据库 / 工商 / 本报告测算</span>
+      <span class="legend-item"><span class="ev i">推断</span>研究判断，非事实</span>
+    </div>
+    <div class="table-wrap" style="border-top:0">
+      <table class="data-table" style="min-width:640px">
+        <thead><tr><th>指标</th><th>冲突口径</th><th>处理方式</th></tr></thead>
+        <tbody>
+          <tr><td>2026 中国 OS 市场</td><td>约 275 亿元（中商，狭义）/ 约 586 亿元（宽口径，含嵌入式与技术服务）</td><td>并列呈现；口径不同不可合并，只用于判断量级。</td></tr>
+          <tr><td>服务器 OS 收入</td><td>167.6 亿美元（第三方建模）/ 五家厂商归因合计 145.15 亿美元 + 其他厂商池 22.45 亿美元</td><td>厂商池不可逐项相加；167.6 亿作为市场锚点。</td></tr>
+          <tr><td>Linux 服务器份额</td><td>约 45%（装机/工作负载）/ 约 35%（收入价值，2025）</td><td>两个口径都成立：Linux 装机多、单价低、免费/云/OEM 占比高。</td></tr>
+          <tr><td>全球 OS 软件收入</td><td>约 500 亿美元（本报告测算）/ 第三方“OS 市场”常见 450–700 亿美元</td><td>差异来自是否含嵌入式、集成服务、云资源；本报告只用软件与许可口径。</td></tr>
+          <tr><td>鸿蒙中国手机份额</td><td>18.6% / 19%（Counterpoint 2026Q1 转述）/ 24%</td><td>分母与统计时点不同，并列保留，不取平均。</td></tr>
+          <tr><td>QNX 年度营收</td><td>2.36 亿美元（FY2025 财报）/ 23.6 亿美元（部分转述误写）</td><td>以 BlackBerry 财报 2.36 亿美元为准。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">未取得原文的第三方报告只用于量级判断：服务器 OS 167.6 亿美元（Growth Market Reports，2025）、公有云支出约 7,000 亿美元（Gartner，2025）、桌面/移动份额（Statcounter，2026-11）、中国 OS 市场（中商产业研究院，2026）。引用时保留报告名与年份，不替代一手披露。</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card pad">
+      <h3 style="font-size:14px;margin:0 0 8px">口径</h3>
+      <ul class="gap-list" style="font-size:11.5px">
+        <li><b>营收：</b>美股优先 SEC XBRL 10-K/20-F；非美股用 CompaniesMarketCap 交叉核对；私有公司为区间估计。</li>
+        <li><b>人员：</b>优先 10-K/年报；其次 Wikidata/官方 about；无法核验的用区间。</li>
+        <li><b>版本：</b>以 2026-12-03 可访问的官方页面/发布说明为准；未能打开官方页的标注“需复核”。</li>
+        <li><b>不采用：</b>未注明口径的“市场份额”“装机量”“自主化率”。</li>
+      </ul>
+    </div>
+    <div class="card pad">
+      <h3 style="font-size:14px;margin:0 0 8px">限制</h3>
+      <ul class="gap-list" style="font-size:11.5px">
+        <li>部分官网为 JS 渲染，版本用“官方页面 + 搜索摘要”交叉核验。</li>
+        <li>私有公司财务不公开；CSV 中区间为量级估计，不是审计数据。</li>
+        <li>不同财年/口径的营收不可直接做增长率比较。</li>
+        <li>本页为研究材料，不构成投资建议。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="source-grid" style="margin-top:14px">
+    <a class="source-link" href="https://learn.microsoft.com/en-us/windows/release-health/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Microsoft Windows release health</span></a>
+    <a class="source-link" href="https://www.apple.com/os/macos/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Apple macOS</span></a>
+    <a class="source-link" href="https://developer.android.com/about" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Android Developers</span></a>
+    <a class="source-link" href="https://consumer.huawei.com/cn/harmonyos-7/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>HarmonyOS 7</span></a>
+    <a class="source-link" href="https://ubuntu.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Ubuntu</span></a>
+    <a class="source-link" href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Red Hat Enterprise Linux</span></a>
+    <a class="source-link" href="https://www.openeuler.org/zh/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler</span></a>
+    <a class="source-link" href="https://docs.zephyrproject.org/latest/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Zephyr Docs</span></a>
+    <a class="source-link" href="https://qnx.software/en" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>QNX</span></a>
+    <a class="source-link" href="https://www.suse.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>SUSE</span></a>
+    <a class="source-link" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>SEC EDGAR</span></a>
+    <a class="source-link" href="https://companiesmarketcap.com/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>CompaniesMarketCap</span></a>
+    <a class="source-link" href="https://gs.statcounter.com/os-market-share" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Statcounter OS share</span></a>
+    <a class="source-link" href="https://www.gartner.com/en/newsroom" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Gartner Newsroom</span></a>
+  </div>
+  <p class="table-note">完整来源、CIK、营收标签、员工数口径与异常说明见 <code>13_数据来源与核验说明.md</code>；原始公司数据见 <code>11_OS厂商数据库_2026.csv</code>。</p>
+</section>
+
+<footer class="footer">
+  <div>
+    <b>OS 行业全景调研报告 2026</b>
+    <div>内容整合自前期 OS 全景图与厂商策略底稿；数据核验 2026-12-03。</div>
+  </div>
+  <div style="text-align:right">
+    <div>OS 系列 · 第 1 篇 ｜ 12 个场景 · 160+ 产品条目 · 99 家公司 · 10 个增长点</div>
+    <div class="muted">研究材料，不构成投资建议。</div>
+  </div>
+</footer>
+</main>
+</div>
+
+<button class="backtop" id="backTop" type="button" aria-label="回到顶部">
+  <svg class="icon"><use href="#i-arrow" style="transform:rotate(-90deg);transform-origin:center"/></svg>
+</button>
+
+<script id="company-data" type="application/json">[["Microsoft","美国","1975","上市","3318亿美元","FY2026（截至2026-06）","223,000","FY2026 10-K","Windows 11 26H2、Windows Server 2025、Azure Linux、ThreadX","全场景","生态+云+AI+企业渠道","全球","平台锁定、订阅、云","SEC 10-K；高"],["Apple","美国","1976","上市","4788亿美元","FY2026（截至2026-09）","167,000","FY2026 10-K","iOS 27、iPadOS 27、macOS 27、watchOS、visionOS","消费/创意/穿戴/XR","软硬一体、隐私、体验","全球高端","硬件溢价+服务","SEC 10-K；高"],["Alphabet（Google）","美国","1998","上市","4028亿美元","FY2025","190,820","FY2025 10-K","Android 17、ChromeOS、Fuchsia、Google COS","移动/桌面/云/XR","生态、AI、云","全球","广告+云+服务","SEC 10-K；高"],["Amazon","美国","1994","上市","7169亿美元","FY2025","1,576,000","FY2025 10-K","Amazon Linux 2023、Bottlerocket、FreeRTOS、Firecracker","云/边缘/IoT","云内最优、规模","全球","云补贴+生态","SEC 10-K；高"],["Meta","美国","2004","上市","2010亿美元","FY2025","78,865","FY2025 10-K","Horizon OS","XR","社交+空间计算","全球","广告+硬件补贴","SEC 10-K；高"],["华为","中国","1987","私有","约8600亿元","2024年报","约208,000","2024年报","HarmonyOS 7、openEuler、OpenHarmony","全场景","分布式、国产替代、芯片协同","中国/新兴市场","政企+终端+生态","年报/公开；中"],["三星电子","韩国","1969","上市","2357亿美元","2025","约267,000","2024年报","Tizen、One UI","手机/家电/车","垂直整合、屏幕/芯片","全球","硬件+生态","CMC/年报；中"],["小米","中国","2010","上市","548亿美元","TTM 2026","约45,000","2024年报","HyperOS、Vela","手机/IoT/车","人车家全生态","中国/全球","硬件+互联网服务","CMC/年报；中"],["阿里巴巴","中国","1999","上市","1504亿美元","TTM 2026","约200,000","2024年报","Anolis OS、AliOS","云/服务器/车","云+电商+芯片适配","中国/全球","云+生态","CMC/年报；中"],["腾讯","中国","1998","上市","996亿美元","TTM 2026","约110,000","2024年报","OpenCloudOS、TencentOS","云/游戏/社交","云+内容","中国/全球","云+投资","CMC/年报；中"],["IBM","美国","1911","上市","675亿美元","FY2025","约270,000","2024年报估计","z/OS、AIX、IBM i、RHEL","大型机/企业","关键业务+混合云","全球","订阅+服务+Red Hat","SEC/年报；高"],["Oracle","美国","1977","上市","674亿美元","FY2026","141,000","FY2026 10-K","Oracle Linux、Solaris","数据库/云","数据库+云","全球","订阅+云","SEC 10-K；高"],["Canonical","英国","2004","私有","3.45亿美元","2025","1,342","2025年报","Ubuntu 26.04、Ubuntu Core","云/桌面/IoT","开源品牌+云合作","全球","订阅+云市场+服务","Wikidata/公开；中"],["Red Hat","美国","1993","IBM子公司","未单独披露","—","约20,000","估计","RHEL 10.x、Fedora、CoreOS","企业服务器","企业级开源标准","全球","订阅+认证+服务","IBM 年报；中"],["SUSE","德国/卢森堡","1992","私有（EQT）","6.58亿美元","FY22","约2,000","公开","SLE、SUSE Linux Micro、Rancher","企业/边缘/云","欧洲主权+VMware替代","欧洲/全球","订阅+迁移方案","公开/估计；中"],["麒麟软件","中国","2019（合并）","私有","16.32亿元","2025","约3,000","年报/公开","银河麒麟","信创桌面/服务器","国产安全+生态","中国政企","信创目录+服务","公开/估计；中"],["统信软件","中国","2019","私有","7.18亿元","2025","约3,000","年报/公开","UOS","信创桌面/服务器","国产桌面+迁移","中国政企","信创+渠道","公开/估计；中"],["openEuler","中国","2019","基金会","N/A","—","社区","—","openEuler 26.09","服务器/云/边缘","中立+多样性算力","中国/全球","基金会+成员","官方；高"],["OpenCloudOS","中国","2021","基金会/腾讯","N/A","—","社区","—","OpenCloudOS","服务器/云","云原生+国产","中国","腾讯+基金会","官方；中"],["OpenAnolis","中国","2020","基金会/阿里","N/A","—","社区","—","Anolis OS","服务器/云","云+芯片适配","中国","阿里+基金会","官方；中"],["Rocky Linux（RESF）","美国","2020","基金会","N/A","—","社区","—","Rocky Linux","服务器","RHEL 兼容","全球","捐赠+支持伙伴","官方；高"],["AlmaLinux（OS Foundation）","美国","2020","基金会","N/A","—","社区","—","AlmaLinux","服务器","RHEL 兼容","全球","捐赠+CloudLinux","官方；高"],["CloudLinux","美国","2009","私有","0.5–1亿美元","估计","约500","估计","CloudLinux、AlmaLinux、KernelCare","托管/服务器","兼容+补丁","全球主机商","订阅","公开/估计；中"],["CIQ","美国","2021","私有","<5000万美元","估计","50–100","估计","Rocky 支持","企业Linux","RHEL 替代支持","北美","支持订阅","公开/估计；低"],["TuxCare","美国","2021（品牌）","私有","0.5–2亿美元","估计","约300","估计","KernelCare、ELTS","服务器","免重启补丁+长周期","全球","订阅","公开/估计；低"],["Sidero Labs","美国","2019","私有","<2000万美元","估计","30–60","估计","Talos Linux","云原生/K8s","不可变+API","全球","开源+企业订阅","公开/估计；低"],["Spectro Cloud","美国","2019","私有","2000–1亿美元","估计","约200","估计","Kairos","边缘/K8s","边缘OS+集群","全球","VC+订阅","公开/估计；低"],["Mirantis","美国","2011","私有","1–3亿美元","估计","约500","估计","Docker、k0s","云原生","企业容器","全球","订阅+服务","公开/估计；低"],["Docker","美国","2010","私有","1–3亿美元","估计","约500","估计","Docker Engine","开发者","容器标准","全球","订阅+桌面","公开/估计；中"],["NanoVMs","美国","2017","私有","<1000万美元","估计","<50","估计","Nanos","云/边缘","极小攻击面","北美","VC+企业","公开/估计；低"],["Unikraft","德国","2021","私有/基金会","<1000万美元","估计","<50","估计","Unikraft","云/边缘","unikernel 工具链","欧洲","研究+VC","公开/估计；低"],["Edgeless Systems","德国","2020","私有","<2000万美元","估计","约50","估计","Constellation","机密计算","confidential K8s","欧洲","VC+企业","公开/估计；低"],["Fortanix","美国","2016","私有","0.5–2亿美元","估计","约200","估计","Confidential Computing","云安全","数据主权","全球","VC+订阅","公开/估计；低"],["Flatcar","美国","2019","社区/微软","N/A","—","社区","—","Flatcar Container Linux","云/边缘","不可变+自动更新","全球","社区+云厂商","官方；中"],["Zephyr","美国","2016","基金会","N/A","—","社区","—","Zephyr 4.5","MCU/IoT","可裁剪+认证","全球","基金会+成员","官方；高"],["FreeRTOS","美国","2003","开源/亚马逊","N/A","—","社区","—","FreeRTOS","MCU/IoT","轻量+生态","全球","亚马逊战略","官方；高"],["Eclipse ThreadX","美国","1997/2023","基金会","N/A","—","社区","—","ThreadX","MCU/IoT","认证历史+Azure","全球","基金会","官方；高"],["NuttX","美国","2007","基金会","N/A","—","社区","—","NuttX","MCU/IoT","POSIX+无人机","全球","社区+小米","官方；高"],["RT-Thread","中国","2006","私有","<2000万美元","估计","100–200","估计","RT-Thread","MCU/IoT","国产RTOS+组件","中国","开源+商业","公开/估计；中"],["OpenHarmony","中国","2020","基金会","N/A","—","社区","—","OpenHarmony","IoT/终端","分布式+国产","中国","基金会+华为","官方；高"],["OneOS","中国","2020","国企","未披露","—","约500","估计","OneOS","IoT","运营商+连接","中国","运营商战略","公开；低"],["Tuya","中国","2014","上市","约3亿美元","2024","约2,000","估计","TuyaOS","IoT","云模组+OS","全球","云+模组","公开/估计；中"],["Particle","美国","2011","私有","2000–1亿美元","估计","约200","估计","Device OS","IoT","蜂窝+云","全球","订阅+硬件","公开/估计；低"],["Espressif","中国","2008","上市","约200亿元","2024","约1,000","估计","ESP-IDF","IoT/WiFi","芯片+SDK","全球","芯片+生态","公开/估计；中"],["NXP","荷兰","2006","上市","约130亿美元","2024","约34,000","2024","MCUXpresso、Zephyr","汽车/IoT","芯片+SDK","全球","芯片+软件","公开；高"],["STMicroelectronics","瑞士","1987","上市","约120亿美元","2024","约50,000","2024","STM32Cube","MCU","芯片+生态","全球","芯片+软件","公开；高"],["Infineon","德国","1999","上市","约150亿欧元","FY2024","约58,000","2024","ModusToolbox","汽车/IoT","芯片+安全","全球","芯片+软件","公开；高"],["Renesas","日本","2002","上市","约1.5万亿日元","2024","约20,000","2024","Synergy、FSP","汽车/MCU","芯片+软件","全球","芯片+软件","公开；高"],["QNX（BlackBerry）","加拿大","1980","子公司","约2亿美元+","QNX/IoT段估计","BlackBerry 1,749","FY2026 10-K","QNX SDP 8、QNX OS for Safety","汽车/工业/医疗","微内核+安全认证","全球","授权+服务","SEC 10-K；高"],["Wind River","美国","1981","私有（TPG）","2–5亿美元","估计","约2,000","估计","VxWorks、Helix、Wind River Linux","航空/国防/汽车","实时+认证","全球","订阅+服务","公开/估计；中"],["Green Hills","美国","1982","私有","0.5–2亿美元","估计","约1,000","估计","INTEGRITY、µ-velOSity","航空/国防/汽车","最高安全等级","全球","授权+服务","公开/估计；中"],["SYSGO","德国","1991","私有（Thales）","2000–1亿欧元","估计","约300","估计","PikeOS","航空/汽车/工业","分离内核+认证","欧洲","授权+认证","公开/估计；中"],["Lynx","美国","1988","私有","1000–5000万美元","估计","约200","估计","LynxOS-178","航空/国防","DO-178C","美国","授权+服务","公开/估计；低"],["DDC-I","美国","1985","私有","<5000万美元","估计","约100","估计","DEOS","航空/国防","ARINC 653","美国","授权+服务","公开/估计；低"],["seL4 Foundation","澳大利亚","2018","基金会","N/A","—","社区","—","seL4","安全/国防","形式化验证","全球","基金会+研究","官方；高"],["RTEMS","美国","1988","社区","N/A","—","社区","—","RTEMS","航天/仪器","开源+认证","全球","社区+ESA/NASA","官方；高"],["Wittenstein SafeRTOS","德国","2007","私有","2000–1亿欧元","估计","约500","估计","SafeRTOS","医疗/工业","SIL3","欧洲","授权+认证","公开/估计；低"],["Tesla","美国","2003","上市","948亿美元","FY2025","134,785","FY2025 10-K","Tesla OS","汽车","垂直整合+OTA","全球","卖车+软件","SEC 10-K；高"],["NIO","中国","2014","上市","123亿美元","FY2025","约30,000","估计","SkyOS","汽车","高端+换电","中国/欧洲","卖车+服务","CMC/年报；中"],["XPeng","中国","2014","上市","108亿美元","FY2025","13,550","Wikidata","XOS","汽车","智驾+性价比","中国/欧洲","卖车+技术输出","CMC/Wikidata；中"],["Li Auto","中国","2015","上市","158亿美元","FY2025","31,591","Wikidata","Star Ring OS","汽车","家庭+增程","中国","卖车+生态","CMC/Wikidata；中"],["BYD","中国","1995","上市","1079亿美元","FY2024","约900,000","2024年报","DiLink","汽车","垂直整合+规模","全球","卖车+电池","CMC/年报；中"],["Sonatus","美国","2018","私有","<5000万美元","估计","约200","估计","Vehicle OS","汽车","SDV数据+云","全球","VC+Tier1","公开/估计；低"],["TTTech Auto","奥地利","2018","私有（Qualcomm）","1–5亿美元","估计","约1,000","估计","MotionWise","汽车","安全中间件+调度","欧洲/全球","授权+服务","公开/估计；中"],["Elektrobit","德国","1984","Continental子公司","2–10亿美元","估计","约3,000","估计","EB corbos","汽车","AUTOSAR+OS","全球","授权+服务","公开/估计；中"],["ETAS","德国","1994","Bosch子公司","5–10亿美元","估计","约4,000","估计","RTA-OS","汽车","AUTOSAR OS+工具","全球","授权+服务","公开/估计；中"],["Vector","德国","1988","私有","约10亿美元","估计","约4,000","估计","MICROSAR","汽车","AUTOSAR 工具链","全球","授权+服务","公开/估计；中"],["Apex.AI","美国","2017","私有","<2000万美元","估计","约100","估计","Apex.OS","汽车/机器人","安全ROS","全球","VC+授权","公开/估计；低"],["Cisco","美国","1984","上市","633亿美元","FY2026","约82,400","FY2026 10-K","IOS-XE、NX-OS","网络","企业网络标准","全球","硬件+订阅","SEC 10-K；中高"],["Juniper","美国","1996","上市/被HPE收购","约56亿美元","2024","约12,000","2024","Junos","网络","路由+AI","全球","硬件+订阅","公开；中"],["Arista","美国","2004","上市","90亿美元","FY2025","5,115","FY2025 10-K","EOS","数据中心网络","可编程+云","全球","硬件+软件","SEC 10-K；高"],["Nokia","芬兰","1865","上市","227亿美元","2025","约75,000","2024","SR Linux","运营商/云","开放+云原生","全球","设备+软件","CMC/年报；中"],["NVIDIA","美国","1993","上市","2159亿美元","FY2026","42,000","FY2026 10-K","DriveOS、Cumulus、DGX OS","AI/汽车/网络","GPU+软件栈","全球","芯片+平台","SEC 10-K；高"],["Arrcus","美国","2016","私有","<5000万美元","估计","约200","估计","ArcOS","网络","解耦+高性能","全球","VC+订阅","公开/估计；低"],["DriveNets","以色列","2015","私有","0.5–2亿美元","估计","约400","估计","NetworkOS","运营商","云原生路由","全球","VC+订阅","公开/估计；低"],["IP Infusion","美国","1999","私有","2000–1亿美元","估计","约300","估计","OcNOS","网络","白盒+解耦","全球","授权+服务","公开/估计；低"],["MikroTik","拉脱维亚","1996","私有","1–5亿美元","估计","约300","估计","RouterOS","网络/中小","性价比","新兴市场","硬件+软件","公开/估计；中"],["HPE","美国","2015","上市","343亿美元","FY2025","约67,000","FY2025 10-K","NonStop、HP-UX","关键业务","关键业务+边缘","全球","硬件+服务","SEC 10-K；中高"],["Unisys","美国","1986","上市","19.5亿美元","FY2025","约15,000","FY2025 10-K","OS 2200、MCP","金融/政府","关键业务+安全","全球","服务+软件","SEC 10-K；中"],["Fujitsu","日本","1935","上市","约260亿美元","FY2023","约120,000","2024","BS2000","大型机/企业","日本+欧洲","日本/欧洲","硬件+服务","公开；中"],["NEC","日本","1899","上市","约200亿美元","FY2024","约110,000","2024","ACOS","大型机/企业","日本","日本","硬件+服务","公开；中"],["Hitachi","日本","1910","上市","686亿美元","FY2025","约270,000","2024","VOS3","大型机/工业","日本","日本/全球","硬件+服务","CMC/年报；中"],["VMS Software","美国","2014","私有","<5000万美元","估计","约100","估计","OpenVMS","关键业务","迁移+长期支持","全球","授权+服务","公开/估计；低"],["Stratus","美国","1980","私有","0.5–2亿美元","估计","约500","估计","Stratus VOS","工业/金融","高可用","全球","硬件+服务","公开/估计；低"],["Jolla","芬兰","2011","私有","<2000万美元","估计","约50","估计","Sailfish OS","移动/车","欧洲主权+兼容","欧洲/俄罗斯","授权+服务","公开/估计；低"],["KaiOS Technologies","美国/印度","2016","私有","2000–1亿美元","估计","约200","估计","KaiOS","功能机/新兴市场","轻量+应用","印度/非洲","广告+预装","公开/估计；低"],["Murena","法国","2018","私有","<1000万美元","估计","<50","估计","/e/OS","隐私手机","去谷歌","欧洲","硬件+订阅","公开/估计；低"],["Purism","美国","2014","私有","<500万美元","估计","约30","Wikidata","PureOS","隐私/自由","自由硬件","美国","硬件+众筹","Wikidata；低"],["System76","美国","2005","私有（员工持股）","2000–1亿美元","估计","约100","估计","Pop!_OS","开发者桌面","开源+硬件","美国","硬件+支持","公开/估计；低"],["elementary","美国","2011","私有","<1000万美元","估计","<50","估计","elementary OS","桌面","设计+开源","全球","捐赠+付费","公开/估计；低"],["Zorin","爱尔兰","2009","私有","<1000万美元","估计","<20","估计","Zorin OS","桌面","Windows迁移","全球","付费版+捐赠","公开/估计；低"],["Endless","美国","2011","非营利/私有","<1000万美元","估计","<50","估计","Endless OS","教育/新兴市场","离线内容","全球","捐赠+硬件","公开/估计；低"],["Manjaro","德国/奥地利","2011","私有","<500万美元","估计","<20","估计","Manjaro","桌面","Arch易用","全球","捐赠+硬件","公开/估计；低"],["Pine64","美国","2015","私有","1000–5000万美元","估计","约50","估计","Pine OS","开源硬件","低成本Linux","全球","硬件+社区","公开/估计；低"],["Roku","美国","2002","上市","47亿美元","FY2025","约3,000","估计","Roku OS","TV/流媒体","广告+平台","美国/全球","广告+硬件","CMC/年报；中"],["Sonos","美国","2002","上市","14.3亿美元","FY2026","1,338","FY2026 10-K","Sonos OS","音频","多房间+音质","全球","硬件+软件","SEC 10-K；高"],["Zepp Health","中国","2013","上市","2.59亿美元","FY2025","约1,000","估计","Zepp OS","穿戴","健康+轻量","全球","硬件+健康服务","SEC 20-F；中"],["Magic Leap","美国","2010","私有","<5000万美元","估计","约500","估计","Lumin OS","XR","企业AR","美国/全球","企业+授权","公开/估计；低"],["Pico（ByteDance）","中国","2015","子公司","未披露","—","约1,000","估计","Pico OS","XR","消费/企业VR","中国/全球","字节补贴+内容","公开/估计；低"]]</script>
+<script>
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+  /* reading progress + back to top */
+  const progress = $("#progress");
+  const backTop = $("#backTop");
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    if (progress) progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    if (backTop) backTop.classList.toggle("show", h.scrollTop > 700);
+  }
+  document.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  if (backTop) backTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+  /* active TOC + top nav */
+  const navLinks = $$(".topnav a, #toc a");
+  const sections = $$("main section[id]");
+  function setActive(id){
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  }
+  if ("IntersectionObserver" in window){
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:"-18% 0px -72% 0px", threshold:0});
+    sections.forEach(s => obs.observe(s));
+  }
+
+  /* print */
+  const printBtn = $("#printBtn");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+  const mobileNav = $("#mobileNav");
+  if (mobileNav) mobileNav.addEventListener("change", () => {
+    if (mobileNav.value) window.location.hash = mobileNav.value;
+  });
+  window.addEventListener("beforeprint", () => {
+    $$("details").forEach(d => d.open = true);
+  });
+
+  /* product groups: expand/collapse + search + status */
+  const productGroups = $$("#products .product-group");
+  let productsOpen = false;
+  function setProductsOpen(open){
+    productsOpen = open;
+    productGroups.forEach(g => g.open = open);
+    const label = open ? "收起产品表" : "展开产品表";
+    const topLabel = $("#expandAll span");
+    if (topLabel) topLabel.textContent = label;
+    const localBtn = $("#toggleProducts");
+    if (localBtn) localBtn.textContent = open ? "全部收起" : "全部展开";
+  }
+  const expandAll = $("#expandAll");
+  if (expandAll) expandAll.addEventListener("click", () => setProductsOpen(!productsOpen));
+  const toggleProducts = $("#toggleProducts");
+  if (toggleProducts) toggleProducts.addEventListener("click", () => setProductsOpen(!productsOpen));
+
+  /* status badges: wrap the leading status word */
+  $$("#products .data-table tbody tr").forEach(tr => {
+    const cell = tr.lastElementChild;
+    if (!cell) return;
+    const text = cell.textContent.trim();
+    const map = [["活跃","active"],["维护","maint"],["EOL","eol"],["早期","early"],["已弃用","eol"]];
+    for (let i = 0; i < map.length; i++){
+      const key = map[i][0], cls = map[i][1];
+      if (text.indexOf(key) === 0){
+        cell.innerHTML = '<span class="status ' + cls + '">' + key + '</span>' + esc(text.slice(key.length));
+        break;
+      }
+    }
+  });
+
+  /* product search */
+  const productRows = $$("#products .data-table tbody tr");
+  productRows.forEach(r => { r.dataset.search = r.textContent.toLowerCase(); });
+  productGroups.forEach(g => {
+    const n = $$("tbody tr", g).length;
+    const count = $(".g-count", g);
+    if (count) count.textContent = n + " 条";
+  });
+  const productCount = $("#productCount");
+  if (productCount) productCount.textContent = productRows.length;
+
+  const productSearch = $("#productSearch");
+  if (productSearch){
+    productSearch.addEventListener("input", () => {
+      const q = productSearch.value.trim().toLowerCase();
+      let visible = 0;
+      productGroups.forEach(g => {
+        let n = 0;
+        $$("tbody tr", g).forEach(r => {
+          const ok = !q || (r.dataset.search || "").indexOf(q) !== -1;
+          r.hidden = !ok;
+          if (ok) n++;
+        });
+        g.hidden = n === 0;
+        if (q && n > 0) g.open = true;
+        visible += n;
+      });
+      if (productCount) productCount.textContent = visible;
+    });
+  }
+
+  /* scenario filter */
+  const filterBtns = $$(".filter-btn");
+  const scenarioCards = $$(".scenario-card");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.toggle("active", b === btn));
+      scenarioCards.forEach(card => {
+        card.style.display = (f === "all" || card.dataset.cat === f) ? "" : "none";
+      });
+    });
+  });
+
+  /* company table */
+  let companies = [];
+  try {
+    companies = JSON.parse($("#company-data").textContent);
+  } catch (e) {
+    companies = [];
+  }
+  const keyNames = ["Microsoft","Apple","Alphabet","Amazon","Meta","华为","三星","小米","阿里","腾讯","IBM","Oracle","Canonical","Red Hat","SUSE","麒麟","统信","openEuler","QNX","Wind River","Green Hills","SYSGO","Tesla","NIO","XPeng","Li Auto","BYD","Cisco","Arista","NVIDIA"];
+  function isKey(name){ return keyNames.some(k => name.indexOf(k) !== -1); }
+  function categoryOf(main){
+    const s = main || "";
+    if (s.indexOf("全场景") !== -1) return "全场景";
+    if (s.indexOf("桌面") !== -1) return "桌面";
+    if (s.indexOf("移动") !== -1 || s.indexOf("手机") !== -1 || s.indexOf("功能机") !== -1) return "移动";
+    if (s.indexOf("汽车") !== -1) return "汽车";
+    if (s.indexOf("大型机") !== -1 || s.indexOf("关键业务") !== -1 || s.indexOf("数据库") !== -1) return "大型机";
+    if (s.indexOf("网络") !== -1 || s.indexOf("运营商") !== -1) return "网络";
+    if (s.indexOf("XR") !== -1 || s.indexOf("穿戴") !== -1 || s.indexOf("TV") !== -1 || s.indexOf("音频") !== -1) return "XR/穿戴";
+    if (s.indexOf("边缘") !== -1 || s.indexOf("IoT") !== -1 || s.indexOf("MCU") !== -1 || s.indexOf("嵌入式") !== -1 || s.indexOf("开源硬件") !== -1) return "边缘/嵌入式";
+    if (s.indexOf("实时") !== -1 || s.indexOf("工业") !== -1 || s.indexOf("医疗") !== -1 || s.indexOf("航空") !== -1 || s.indexOf("国防") !== -1 || s.indexOf("航天") !== -1 || s.indexOf("安全") !== -1) return "实时/工业";
+    if (s.indexOf("服务器") !== -1 || s.indexOf("云") !== -1 || s.indexOf("托管") !== -1) return "云/服务器";
+    return "其他";
+  }
+  function confClass(src){
+    if (src.indexOf("高") !== -1) return "high";
+    if (src.indexOf("中") !== -1) return "mid";
+    if (src.indexOf("低") !== -1) return "low";
+    return "mid";
+  }
+  function renderCompanies(){
+    const q = ($("#companySearch") ? $("#companySearch").value : "").trim().toLowerCase();
+    const cat = $("#companyCategory") ? $("#companyCategory").value : "all";
+    const onlyKey = $("#onlyKey") ? $("#onlyKey").checked : false;
+    const list = companies.filter(c => {
+      const hay = [c[0],c[8],c[10],c[11],c[12]].join(" ").toLowerCase();
+      const okQ = !q || hay.indexOf(q) !== -1;
+      const okCat = cat === "all" || categoryOf(c[9]) === cat;
+      const okKey = !onlyKey || isKey(c[0]);
+      return okQ && okCat && okKey;
+    });
+    const body = $("#companyBody");
+    if (!body) return;
+    if (!list.length){
+      body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:#64748b">没有匹配的公司，试试更短的关键词。</td></tr>';
+    } else {
+      body.innerHTML = list.map(c => {
+        const name = c[0], country = c[1], type = c[3], rev = c[4], revPeriod = c[5], emp = c[6], empPeriod = c[7], os = c[8], sell = c[10], strategy = c[12], source = c[13];
+        const parts = source.split("；");
+        const src = parts[0] || source;
+        const conf = parts[1] || "";
+        const chips = os.split("、").slice(0,3).map(x => '<span class="chip">' + esc(x) + '</span>').join("");
+        const key = isKey(name) ? '<span class="key-badge">重点</span>' : "";
+        return '<tr>' +
+          '<td><div class="company-name">' + esc(name) + key + '</div><div class="company-meta">' + esc(country) + ' · ' + esc(type) + '</div></td>' +
+          '<td class="num">' + esc(rev) + '<div class="company-meta">' + esc(revPeriod) + '</div></td>' +
+          '<td class="num">' + esc(emp) + '<div class="company-meta">' + esc(empPeriod) + '</div></td>' +
+          '<td><div class="chip-row">' + chips + '</div></td>' +
+          '<td>' + esc(sell) + '</td>' +
+          '<td>' + esc(strategy) + '</td>' +
+          '<td>' + esc(src) + '<div><span class="conf ' + confClass(source) + '">' + esc(conf || "中") + '</span></div></td>' +
+        '</tr>';
+      }).join("");
+    }
+    const count = $("#companyCount");
+    if (count) count.textContent = list.length;
+  }
+  ["companySearch","companyCategory","onlyKey"].forEach(id => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.addEventListener(id === "companySearch" ? "input" : "change", renderCompanies);
+  });
+  renderCompanies();
+
+  /* charts */
+  const revenueData = [
+    {name:"Amazon", value:716.9, cat:"cloud"},
+    {name:"Apple", value:478.8, cat:"platform"},
+    {name:"Alphabet", value:402.8, cat:"platform"},
+    {name:"Microsoft", value:331.8, cat:"platform"},
+    {name:"Samsung", value:235.7, cat:"hardware"},
+    {name:"NVIDIA", value:215.9, cat:"platform"},
+    {name:"Meta", value:201.0, cat:"platform"},
+    {name:"Alibaba", value:150.4, cat:"cloud"},
+    {name:"BYD", value:107.9, cat:"hardware"},
+    {name:"Tencent", value:99.6, cat:"platform"},
+    {name:"Tesla", value:94.8, cat:"hardware"},
+    {name:"IBM", value:67.5, cat:"enterprise"},
+    {name:"Oracle", value:67.4, cat:"enterprise"},
+    {name:"Cisco", value:63.3, cat:"enterprise"},
+    {name:"Xiaomi", value:54.8, cat:"hardware"},
+    {name:"HPE", value:34.3, cat:"enterprise"},
+    {name:"Nokia", value:22.7, cat:"enterprise"},
+    {name:"Li Auto", value:15.8, cat:"hardware"},
+    {name:"NIO", value:12.3, cat:"hardware"},
+    {name:"XPeng", value:10.8, cat:"hardware"},
+    {name:"Arista", value:9.0, cat:"enterprise"},
+    {name:"Roku", value:4.7, cat:"other"},
+    {name:"Sonos", value:1.5, cat:"other"},
+    {name:"Unisys", value:1.95, cat:"enterprise"}
+  ];
+  function barColor(cat){
+    if (cat === "platform" || cat === "cloud") return "#0f766e";
+    if (cat === "enterprise") return "#2563eb";
+    if (cat === "hardware") return "#d97706";
+    return "#64748b";
+  }
+  function renderRevenue(){
+    const el = $("#revenueChart");
+    if (!el) return;
+    const sorted = revenueData.slice().sort((a,b) => b.value - a.value);
+    const maxLog = Math.log10(Math.max.apply(null, sorted.map(d => d.value)));
+    const rows = sorted.map(d => {
+      const pct = 6 + 94 * (Math.log10(d.value) - 0) / maxLog;
+      return '<div class="bar-row" title="' + esc(d.name) + '：约 $' + d.value.toFixed(1) + 'B">' +
+        '<div class="bar-label">' + esc(d.name) + '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;--bar-color:' + barColor(d.cat) + '"></div></div>' +
+        '<div class="bar-value">$' + d.value.toFixed(1) + 'B</div>' +
+      '</div>';
+    }).join("");
+    el.innerHTML = rows;
+  }
+  const perEmployeeData = [
+    {name:"Apple", rev:478.8, emp:167000, cat:"platform"},
+    {name:"Meta", rev:201.0, emp:78865, cat:"platform"},
+    {name:"Alphabet", rev:402.8, emp:190820, cat:"platform"},
+    {name:"Microsoft", rev:331.8, emp:223000, cat:"platform"},
+    {name:"Xiaomi", rev:54.8, emp:45000, cat:"hardware"},
+    {name:"Tencent", rev:99.6, emp:110000, cat:"platform"},
+    {name:"Samsung", rev:235.7, emp:267000, cat:"hardware"},
+    {name:"Alibaba", rev:150.4, emp:200000, cat:"platform"},
+    {name:"Tesla", rev:94.8, emp:134785, cat:"hardware"},
+    {name:"Huawei", rev:119.4, emp:208000, cat:"hardware"},
+    {name:"Oracle", rev:67.4, emp:141000, cat:"enterprise"},
+    {name:"Amazon", rev:716.9, emp:1576000, cat:"cloud"},
+    {name:"IBM", rev:67.5, emp:270000, cat:"enterprise"},
+    {name:"BYD", rev:107.9, emp:900000, cat:"hardware"}
+  ];
+  function renderPerEmployee(){
+    const el = $("#perEmployeeChart");
+    if (!el) return;
+    const data = perEmployeeData.map(d => ({name:d.name, value:(d.rev * 1000) / d.emp, cat:d.cat}));
+    data.sort((a,b) => b.value - a.value);
+    const max = Math.max.apply(null, data.map(d => d.value));
+    el.innerHTML = data.map(d => {
+      const pct = 4 + 96 * d.value / max;
+      return '<div class="bar-row" title="' + esc(d.name) + '：约 $' + d.value.toFixed(2) + 'M / 人">' +
+        '<div class="bar-label">' + esc(d.name) + '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;--bar-color:' + barColor(d.cat) + '"></div></div>' +
+        '<div class="bar-value">$' + d.value.toFixed(2) + 'M</div>' +
+      '</div>';
+    }).join("");
+  }
+  renderRevenue();
+  renderPerEmployee();
+
+  /* scoring calculator */
+  const dims = [
+    {id:"tech", w:0.20},
+    {id:"eco", w:0.25},
+    {id:"biz", w:0.25},
+    {id:"comp", w:0.15},
+    {id:"team", w:0.15}
+  ];
+  function updateScore(){
+    let score = 0;
+    dims.forEach(d => {
+      const input = $("#" + d.id);
+      const out = $("#" + d.id + "Out");
+      if (!input) return;
+      const v = parseFloat(input.value);
+      if (out) out.textContent = v.toFixed(1).replace(/\.0$/, "");
+      score += v * d.w;
+    });
+    const ring = $("#scoreRing");
+    const value = $("#scoreValue");
+    const verdict = $("#scoreVerdict");
+    const hint = $("#scoreHint");
+    if (value) value.innerHTML = score.toFixed(1) + '<small>加权分</small>';
+    if (ring) ring.style.background = "conic-gradient(var(--teal) " + (score * 20) + "%, #e2e8f0 0)";
+    let text = "仅作全景覆盖，不建议投入";
+    let sub = "<3.0：仅作全景覆盖，不建议投入";
+    if (score >= 4.0){ text = "重点跟踪 / 投资候选"; sub = ">4.0：可重点跟踪/投资"; }
+    else if (score >= 3.0){ text = "细分机会，需验证"; sub = "3.0–4.0：细分机会，需验证"; }
+    if (verdict) verdict.textContent = text;
+    if (hint) hint.textContent = sub;
+  }
+  dims.forEach(d => {
+    const input = $("#" + d.id);
+    if (input) input.addEventListener("input", updateScore);
+  });
+  updateScore();
+})();
+</script>
+</body>
+</html>
