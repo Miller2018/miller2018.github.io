@@ -8,6 +8,7 @@ enableGitInfo = true
 enableRobotsTXT = true
 
 [params]
+  baiduAnalyticsId = "cd37fbe551ee81a6688a51d29de29c3b"
   env = "production"
   title = "Miller's Notes"
   description = "记录技术实践、行业观察与阅读思考。"
