@@ -1,5 +1,5 @@
 ---
-title: "OS系列（二）：Linux 的商业、市场、内核与用户"
+title: "OS系列（二）：Linux 行业全景 - 商业、市场、内核与用户"
 date: 2026-12-03T18:30:00+08:00
 draft: false
 description: "Linux 商业逻辑与市场空间深度调研：Red Hat 订阅、Ubuntu Pro、openEuler / Anolis 社区变现，内核演进与用户选型清单。"
@@ -18,6 +18,6 @@ reportLabel: "OS系列（二）"
 报告从商业模式、市场空间、内核演进、用户选择、机会地图与选型清单、数据与来源六个部分展开，并给出工程师与中小公司的务实选型建议。
 
 <div class="report-entry">
-  <p>深度报告 · OS系列（二）：Linux 的商业、市场、内核与用户</p>
+  <p>深度报告 · OS系列（二）：Linux 行业全景 - 商业、市场、内核与用户</p>
   <a href="/reports/linux-industry-2026.html">阅读全文 →</a>
 </div>
