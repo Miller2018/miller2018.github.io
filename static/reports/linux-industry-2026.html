@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Linux 商业模式、市场空间与收入结构、内核演进（上游/厂商/社区）、用户选择（技术演进与 OS 供应链）：Red Hat/Ubuntu/openEuler/OpenAnolis 付费逻辑、Linux 6.12/6.18/7.3/7.4 代码级拆解、国内 OS 厂商增强、Linux 工程师转型与中小公司 OS 供应链。">
+<title>Linux 的商业、市场、内核与用户 · OS系列（二）</title>
+<style>
+:root{
+  --bg:#f5f7f8;
+  --paper:#ffffff;
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-soft:#f1f5f9;
+  --teal:#0f766e;
+  --teal-2:#14b8a6;
+  --teal-soft:#ccfbf1;
+  --teal-pale:#f0fdfa;
+  --amber:#b45309;
+  --amber-2:#f59e0b;
+  --amber-soft:#fef3c7;
+  --amber-pale:#fffbeb;
+  --rose:#be123c;
+  --rose-soft:#ffe4e6;
+  --rose-pale:#fff1f2;
+  --blue:#1d4ed8;
+  --blue-soft:#dbeafe;
+  --blue-pale:#eff6ff;
+  --navy:#08111f;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(15,23,42,.055);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.12);
+  --max:1480px;
+  /* 架构图配色别名：沿用第一篇 teal/amber/blue/rose 体系 */
+  --card:var(--paper);
+  --ink2:#334155;
+  --chip:#f1f5f9;
+  --accent2:var(--teal);
+  --viz-series-1:var(--rose);
+  --viz-series-2:var(--blue);
+  --viz-series-3:var(--teal-2);
+  --viz-series-4:var(--amber);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 460px at 92% -8%,rgba(20,184,166,.10),transparent 62%),
+    radial-gradient(760px 520px at -12% 18%,rgba(245,158,11,.065),transparent 62%);
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 4px;color:#334155}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px}
+.skip-link:focus{top:12px}
+
+/* top bar */
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-2),var(--amber-2));z-index:80;box-shadow:0 0 12px rgba(20,184,166,.45)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,232,240,.8)}
+.site-home{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap;transition:.2s}
+.site-home:hover{border-color:#99f6e4;background:var(--teal-pale);color:var(--teal);text-decoration:none}
+.site-home-arrow{font-size:14px;line-height:1}
+.site-home-text-short{display:none}
+.topbar-inner{max-width:var(--max);margin:0 auto;height:64px;padding:0 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#0e7490);position:relative;box-shadow:0 6px 16px rgba(15,118,110,.28)}
+.brand-mark::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;border-radius:3px;background:#ccfbf1;box-shadow:0 6px 0 rgba(204,251,241,.65),0 12px 0 rgba(204,251,241,.35)}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.08em;line-height:1.2}
+.topnav{display:flex;gap:2px;overflow:auto;scrollbar-width:none;min-width:0}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:7px 10px;border-radius:999px;color:#475569;font-size:12.5px;white-space:nowrap;font-weight:600}
+.topnav a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.topnav a.active{background:var(--teal-soft);color:var(--teal)}
+.mobile-nav{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 8px;font-size:11px;color:#334155;max-width:124px;flex:0 0 auto;min-width:0}
+.mobile-nav:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:650;white-space:nowrap;transition:.2s}
+.btn:hover{border-color:#cbd5e1;background:#f8fafc;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#115e59}
+.btn .icon{width:16px;height:16px}
+
+/* layout */
+.layout{max-width:var(--max);margin:0 auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
+.sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.toc-card{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.toc-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 10px 8px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;color:#475569;font-size:12.5px;line-height:1.4;font-weight:600}
+.toc a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.toc a.active{background:var(--teal-soft);color:var(--teal)}
+.toc .n{width:24px;font-size:11.5px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.toc a.active .n{color:var(--teal)}
+.toc a.sub{padding:6px 9px 6px 16px;font-size:11.5px;font-weight:500;color:#64748b;align-items:flex-start;line-height:1.5}
+.toc a.sub .n{width:40px;min-width:40px;font-size:11.5px;flex:none;padding-top:1px}
+.toc a.sub .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a.sub3{padding-left:34px;font-size:11px;color:#94a3b8;position:relative}
+.toc a.sub3::before{content:"";position:absolute;left:20px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.toc a.sub3 .t{font-size:11px}
+.toc a.sub3 .n{width:46px;min-width:46px;font-size:12.5px;font-weight:700}
+.sidebar-note{margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#115e59);color:#ccfbf1;font-size:12px;line-height:1.65}
+.sidebar-note b{display:block;color:#fff;margin-bottom:4px}
+main{min-width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#08111f 0%,#0c2424 52%,#123c36 100%);color:#e6fffb;padding:52px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;box-shadow:var(--shadow-lg)}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+  -webkit-mask-image:linear-gradient(120deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.34),transparent 66%);filter:blur(8px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#5eead4}
+.eyebrow::before{content:"";width:26px;height:1px;background:#5eead4;opacity:.7}
+.hero h1{font-size:clamp(34px,4.2vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.035em;font-weight:850}
+.hero h1 span{color:#5eead4}
+.hero-lead{color:#b9d8d3;font-size:15.5px;max-width:660px;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-tag{border:1px solid rgba(94,234,212,.26);background:rgba(15,118,110,.24);color:#ccfbf1;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:650}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:13px;padding:12px 13px;backdrop-filter:blur(6px)}
+.hero-stat b{display:block;font-size:24px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero-stat span{display:block;font-size:10.5px;color:#8fc7c0;margin-top:3px;letter-spacing:.04em}
+.hero-visual{display:flex;align-items:center;justify-content:center;perspective:900px}
+.stack-visual{width:100%;max-width:390px;display:flex;flex-direction:column;gap:9px;transform:rotate(-2.5deg)}
+.stack-layer{position:relative;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
+.stack-layer:nth-child(1){margin-right:0}
+.stack-layer:nth-child(2){margin-right:16px}
+.stack-layer:nth-child(3){margin-right:32px}
+.stack-layer:nth-child(4){margin-right:48px}
+.stack-layer:nth-child(5){margin-right:64px}
+.stack-tag{width:42px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:850;color:#062a27;background:#5eead4;letter-spacing:.02em}
+.stack-layer:nth-child(2) .stack-tag{background:#99f6e4}
+.stack-layer:nth-child(3) .stack-tag{background:#a7f3d0}
+.stack-layer:nth-child(4) .stack-tag{background:#fde68a}
+.stack-layer:nth-child(5) .stack-tag{background:#fca5a5}
+.stack-name{font-size:13px;font-weight:750;color:#f0fdfa;line-height:1.3}
+.stack-desc{font-size:10.5px;color:#9bc9c2;line-height:1.4;margin-top:2px}
+.hero-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.10);padding-top:18px;margin-top:4px;font-size:11px;color:#8fc7c0}
+.hero-foot .dot-sep{width:3px;height:3px;border-radius:50%;background:#5eead4;opacity:.6}
+
+/* section */
+.section{margin:92px 0 0}
+.section:not(#summary){border-top:1px solid var(--line);padding-top:38px}
+.section-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.section-num{font-size:48px;font-weight:850;color:#94a3b8;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;min-width:60px}
+.section-head h2{font-size:clamp(26px,3.1vw,36px);margin:0;line-height:1.18;letter-spacing:-.028em;font-weight:820}
+.section-head p{margin:7px 0 0;color:var(--muted);max-width:900px;font-size:14px}
+.section-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
+.section-kicker::before{content:"";width:18px;height:1px;background:var(--teal);opacity:.65}
+
+/* generic */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:24px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:11.5px;border:1px solid #e2e8f0;white-space:nowrap}
+.chip.teal{background:var(--teal-pale);border-color:#99f6e4;color:#0f766e}
+.chip.amber{background:var(--amber-pale);border-color:#fde68a;color:#92400e}
+.chip.blue{background:var(--blue-pale);border-color:#bfdbfe;color:#1e40af}
+.chip.rose{background:var(--rose-pale);border-color:#fecdd3;color:#9f1239}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:7px;font-size:10.5px;font-weight:750;white-space:nowrap}
+.badge.high{background:#dcfce7;color:#166534}
+.badge.mid{background:#fef3c7;color:#92400e}
+.badge.low{background:#fee2e2;color:#991b1b}
+.badge.info{background:#dbeafe;color:#1e40af}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:10.5px}
+.callout{display:flex;gap:14px;border-radius:15px;padding:16px 18px;border:1px solid;font-size:13.5px;line-height:1.7}
+.callout .icon{flex:0 0 auto;margin-top:2px}
+.callout.teal{background:var(--teal-pale);border-color:#99f6e4}
+.callout.amber{background:var(--amber-pale);border-color:#fde68a}
+.callout.rose{background:var(--rose-pale);border-color:#fecdd3}
+.callout.blue{background:var(--blue-pale);border-color:#bfdbfe}
+.callout b{color:#0f172a}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:28px 0}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+/* summary */
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.summary-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 18px 16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.summary-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.summary-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--teal-pale);color:var(--teal);font-size:11px;font-weight:850;margin-bottom:10px}
+.summary-card h3{font-size:16px;line-height:1.4;margin:0 0 6px;letter-spacing:-.015em;font-weight:760}
+.summary-card p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65}
+.summary-card::after{content:"";position:absolute;right:-18px;top:-18px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.12),transparent 70%)}
+
+/* stack section */
+.stack-card{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;padding:24px}
+.layer-stack{display:flex;flex-direction:column;gap:8px}
+.layer{display:grid;grid-template-columns:60px 1.1fr 1.35fr;gap:12px;align-items:center;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.layer:nth-child(1){background:#f0fdfa;border-color:#99f6e4}
+.layer:nth-child(2){background:#f7fefd;border-color:#ccfbf1}
+.layer:nth-child(3){background:#fffdf5;border-color:#fde68a}
+.layer:nth-child(4){background:#fff7f7;border-color:#fecdd3}
+.layer:nth-child(5){background:#f8fafc;border-color:#e2e8f0}
+.layer-tag{width:54px;height:30px;border-radius:8px;display:grid;place-items:center;background:#0f766e;color:#fff;font-size:11px;font-weight:850}
+.layer:nth-child(2) .layer-tag{background:#0d9488}
+.layer:nth-child(3) .layer-tag{background:#b45309}
+.layer:nth-child(4) .layer-tag{background:#be123c}
+.layer:nth-child(5) .layer-tag{background:#475569}
+.layer h4{margin:0;font-size:13px;line-height:1.35}
+.layer p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+.layer .examples{font-size:11.5px;color:#334155;line-height:1.45}
+.layer .examples b{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+/* heatmap */
+.heatmap-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.heatmap{width:100%;border-collapse:separate;border-spacing:0;min-width:780px;font-size:12px}
+.heatmap th{position:sticky;top:0;background:#f8fafc;color:#475569;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+.heatmap th:first-child{text-align:left;padding-left:16px}
+.heatmap td{padding:8px 10px;border-bottom:1px solid var(--line-soft);text-align:center}
+.heatmap td:first-child{text-align:left;font-weight:700;color:#1e293b;padding-left:16px;white-space:nowrap}
+.heatmap tr:last-child td{border-bottom:0}
+.heatmap tr:hover td{background:#f8fafc}
+.heat{display:inline-flex;align-items:center;justify-content:center;width:40px;height:26px;border-radius:8px;font-size:10.5px;font-weight:750;letter-spacing:.02em}
+.heat.h{background:#0f766e;color:#fff}
+.heat.m{background:#fde68a;color:#78350f}
+.heat.l{background:#f1f5f9;color:#94a3b8}
+.heat-note{font-size:10.5px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:11px;color:var(--muted)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* scenario */
+.scenario-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.filter-btn{border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;transition:.2s}
+.filter-btn:hover{border-color:#94a3b8;color:var(--ink)}
+.filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.scenario-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px 20px 18px 23px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.scenario-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.scenario-card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--accent,var(--teal))}
+.scenario-top{display:flex;align-items:center;gap:11px}
+.scenario-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg,var(--teal-pale));color:var(--icon-fg,var(--teal));flex:0 0 auto}
+.scenario-icon .icon{width:22px;height:22px}
+.scenario-card h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.015em;font-weight:760}
+.scenario-kicker{font-size:10.5px;color:var(--muted);margin-top:1px}
+.scenario-lead{font-size:13px;color:#334155;margin:13px 0 10px;line-height:1.65}
+.scenario-note{margin:11px 0 0;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line-soft);font-size:11.5px;color:#475569;line-height:1.55}
+.scenario-note b{color:#0f172a}
+.scenario-card details{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.scenario-card summary{cursor:pointer;color:var(--teal);font-weight:750;font-size:12px;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.scenario-card summary::-webkit-details-marker{display:none}
+.scenario-card summary::after{content:"＋";font-size:12px}
+.scenario-card details[open] summary::after{content:"－"}
+.scenario-detail{font-size:12px;color:#475569;line-height:1.7;margin-top:10px}
+.scenario-detail ul{margin:0;padding-left:17px}
+.scenario-detail li{margin:4px 0}
+.mini-table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
+.mini-table th,.mini-table td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+.mini-table th{background:#f8fafc;font-size:10.5px;color:#475569}
+
+/* products */
+.product-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.search-box{position:relative;flex:1;min-width:220px}
+.search-box .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#94a3b8}
+.search-box input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px 9px 35px;font-size:12.5px;color:var(--ink);outline:none}
+.search-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.count-label{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.product-group{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:9px;overflow:hidden;box-shadow:var(--shadow)}
+.product-group summary{cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:750;font-size:13.5px;list-style:none;background:#fff}
+.product-group summary::-webkit-details-marker{display:none}
+.product-group summary:hover{background:#f8fafc}
+.product-group summary .g-num{width:26px;height:26px;border-radius:7px;background:var(--teal-pale);color:var(--teal);display:grid;place-items:center;font-size:10.5px;font-weight:850}
+.product-group summary .g-count{margin-left:auto;background:#f1f5f9;color:#64748b;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700}
+.table-wrap{overflow:auto;border-top:1px solid var(--line-soft)}
+.data-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+.data-table th{position:sticky;top:0;z-index:1;background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.data-table td{padding:8px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.55}
+.data-table tr:last-child td{border-bottom:0}
+.data-table tr:hover td{background:#f8fafc}
+.data-table td:first-child{font-weight:650;color:#1e293b;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#94a3b8}
+.status.active::before{background:#16a34a}
+.status.maint::before{background:#d97706}
+.status.eol::before{background:#dc2626}
+.status.early::before{background:#2563eb}
+
+/* charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.chart-card{padding:20px 22px}
+.chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 8px}
+.chart-title h3{font-size:18px;margin:0;letter-spacing:-.018em;font-weight:780;line-height:1.3}
+.chart-title span{font-size:10.5px;color:var(--muted)}
+.chart-title[data-num]{align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:36px}
+.chart-title[data-num]::before{content:attr(data-num);flex:none;display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;background:var(--teal-soft);color:var(--teal);font-size:17px;font-weight:850;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+.chart-title[data-level="3"]::before{font-size:16px;padding:3px 9px}
+.chart-title[data-num] > span:last-child{margin-left:auto}
+.chart-sub{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.chapter-outline{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 22px;padding:9px 11px;background:#f8fafc;border:1px solid var(--line);border-radius:11px}
+.chapter-outline .co-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#94a3b8;margin:0 5px 0 1px;text-transform:uppercase}
+.chapter-outline a{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;background:#fff;border:1px solid #e2e8f0;color:#475569;font-size:11px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap}
+.chapter-outline a:hover{background:var(--teal-soft);border-color:#b7e4dc;color:var(--teal);text-decoration:none}
+.chapter-outline a b{color:var(--teal);font-size:11.5px;font-weight:850;font-variant-numeric:tabular-nums}
+.index-tag{display:inline-flex;align-items:center;padding:3px 9px;margin-bottom:6px;border-radius:7px;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:850;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:108px 1fr 78px;gap:9px;align-items:center;margin:6px 0}
+.bar-label{font-size:11px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#334155}
+.bar-track{height:13px;background:#f1f5f9;border-radius:999px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:999px;background:var(--bar-color,var(--teal));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar-value{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.chart-axis{display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;margin:6px 0 0 117px;padding-right:88px}
+
+/* companies */
+.company-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.select-box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12px;color:#334155;outline:none}
+.select-box:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:#475569;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;user-select:none}
+.toggle input{accent-color:var(--teal)}
+.company-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.company-table{width:100%;border-collapse:collapse;min-width:1060px;font-size:11.5px}
+.company-table th{position:sticky;top:0;z-index:2;background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.company-table td{padding:8px 9px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+.company-table tr:hover td{background:#f8fafc}
+.company-name{font-weight:750;color:#0f172a;font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.company-meta{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.key-badge{background:#fef3c7;color:#92400e;border-radius:5px;padding:1px 5px;font-size:9px;font-weight:800;letter-spacing:.04em}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.conf{font-size:9.5px;font-weight:750;padding:1px 5px;border-radius:5px;white-space:nowrap}
+.conf.high{background:#dcfce7;color:#166534}
+.conf.mid{background:#fef3c7;color:#92400e}
+.conf.low{background:#fee2e2;color:#991b1b}
+.table-note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* strategy */
+.profit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.profit-card{padding:18px;border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.profit-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--teal-pale);color:var(--teal);margin-bottom:10px}
+.profit-card h3{font-size:14px;margin:0 0 4px}
+.profit-card p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.55}
+.profit-card .who{display:block;margin-top:8px;font-size:10.5px;color:#334155}
+.strategy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.strategy-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.strategy-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.strategy-card .num-bg{position:absolute;right:10px;top:-14px;font-size:62px;font-weight:900;color:#f1f5f9;line-height:1;letter-spacing:-.06em;pointer-events:none}
+.strategy-card h3{position:relative;font-size:15px;margin:0 0 3px;letter-spacing:-.01em}
+.strategy-card .rep{font-size:10.5px;color:var(--muted);margin-bottom:11px;line-height:1.5}
+.strategy-meta{display:grid;gap:7px;font-size:11.5px;position:relative}
+.strategy-meta div{display:grid;grid-template-columns:58px 1fr;gap:7px}
+.strategy-meta b{color:#64748b;font-size:10px;letter-spacing:.03em;padding-top:2px}
+.strategy-meta span{color:#334155;line-height:1.55}
+.strategy-foot{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--teal);font-weight:650;line-height:1.5;position:relative}
+.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.group-card{padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.group-card h3{font-size:13.5px;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.group-card h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.group-card ul{margin:0;padding-left:16px;font-size:11.5px;color:#475569;line-height:1.65}
+.group-card li{margin:3px 0}
+
+/* timeline */
+.timeline{position:relative;margin-left:8px;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),#cbd5e1)}
+.tl-item{position:relative;margin:0 0 16px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 0 0 3px #fff}
+.tl-item.hot::before{border-color:var(--rose)}
+.tl-item.future::before{border-color:var(--amber-2)}
+.tl-date{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.tl-item.hot .tl-date{color:var(--rose)}
+.tl-item.future .tl-date{color:var(--amber)}
+.tl-body{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:5px;box-shadow:var(--shadow)}
+.tl-body h3{font-size:13.5px;margin:0 0 3px}
+.tl-body p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.6}
+
+/* opportunities */
+.time-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.time-col{padding:16px;border-radius:15px;border:1px solid;background:#fff}
+.time-col.now{border-color:#fecdd3;background:var(--rose-pale)}
+.time-col.mid{border-color:#fde68a;background:var(--amber-pale)}
+.time-col.long{border-color:#bfdbfe;background:var(--blue-pale)}
+.time-col h3{font-size:12.5px;margin:0 0 4px;display:flex;align-items:center;gap:6px}
+.time-col p{font-size:10px;color:var(--muted);margin:0 0 9px}
+.time-col .chip{background:#fff}
+.opp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.opp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.opp-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--teal),var(--teal-2),transparent)}
+.opp-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.opp-card h3{font-size:15px;margin:0;line-height:1.35}
+.opp-tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.opp-tag.now{background:var(--rose-soft);color:#9f1239}
+.opp-tag.mid{background:var(--amber-soft);color:#92400e}
+.opp-tag.long{background:var(--blue-soft);color:#1e40af}
+.opp-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;font-size:11.5px}
+.opp-block b{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:3px}
+.opp-block p{margin:0;color:#334155;line-height:1.55}
+.opp-verdict{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--teal);font-weight:650;line-height:1.55}
+.rule-list{counter-reset:rule;display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:0;padding:0;list-style:none}
+.rule-list li{position:relative;padding:12px 13px 12px 40px;background:#fff;border:1px solid var(--line);border-radius:11px;font-size:11.5px;color:#334155;line-height:1.6}
+.rule-list li::before{counter-increment:rule;content:counter(rule);position:absolute;left:12px;top:12px;width:19px;height:19px;border-radius:6px;background:var(--teal-pale);color:var(--teal);font-size:10px;font-weight:850;display:grid;place-items:center}
+
+/* risks */
+.fail-table{width:100%;border-collapse:collapse;font-size:12px}
+.fail-table th{background:#f8fafc;color:#475569;text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line)}
+.fail-table td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:#334155}
+.fail-table tr:hover td{background:#fff7f7}
+.china-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.china-card{padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.china-card h3{font-size:13.5px;margin:0 0 7px}
+.china-card p{font-size:11.5px;color:#475569;margin:0 0 5px;line-height:1.6}
+.china-card p b{color:#0f172a}
+.gap-list{margin:0;padding-left:18px;font-size:12px;color:#475569;line-height:1.7}
+.gap-list li{margin:5px 0}
+
+/* decision */
+.question-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px}
+.question-card{padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center}
+.question-card b{display:block;font-size:18px;color:var(--teal);line-height:1.2;margin-bottom:4px}
+.question-card span{font-size:10.5px;color:#475569;line-height:1.4;display:block}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding:24px}
+.calc-row{display:grid;grid-template-columns:74px 1fr 36px;gap:10px;align-items:center;margin:11px 0}
+.calc-row label{font-size:11.5px;color:#334155;font-weight:650}
+.calc-row input[type=range]{width:100%;accent-color:var(--teal)}
+.calc-row output{font-size:12px;font-weight:800;color:var(--teal);text-align:right;font-variant-numeric:tabular-nums}
+.score-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f8fafc;border:1px solid var(--line);border-radius:15px;padding:20px}
+.score-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) 60%,#e2e8f0 0);position:relative;margin-bottom:12px}
+.score-ring::before{content:"";position:absolute;inset:12px;background:#f8fafc;border-radius:50%}
+.score-ring span{position:relative;font-size:34px;font-weight:850;letter-spacing:-.04em;color:var(--ink)}
+.score-ring small{position:relative;display:block;font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.score-verdict{font-size:13px;font-weight:750;color:var(--teal);line-height:1.4}
+.score-hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-card{padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.check-card h3{font-size:13.5px;margin:0 0 9px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.check-list li{display:flex;gap:8px;font-size:11.5px;color:#475569;line-height:1.55}
+.check-list input{accent-color:var(--teal);margin-top:3px;flex:0 0 auto}
+
+/* sources */
+.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.source-link{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:11.5px;color:#334155}
+.source-link:hover{border-color:#99f6e4;background:var(--teal-pale);text-decoration:none}
+.source-link .icon{width:15px;height:15px;color:var(--teal);flex:0 0 auto}
+.source-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.footer{margin:64px 0 20px;padding:28px 0 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.backtop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal);box-shadow:var(--shadow-lg);display:grid;place-items:center;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--teal-pale)}
+.backtop .icon{width:18px;height:18px}
+
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr;padding:18px}
+  .sidebar{display:none}
+  .hero{grid-template-columns:1fr;padding:40px}
+  .hero-visual{display:none}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .strategy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profit-grid{grid-template-columns:repeat(2,1fr)}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .question-grid{grid-template-columns:repeat(5,1fr)}
+}
+@media (max-width:860px){
+  .topnav{display:none}
+  .site-home-text-full{display:none}
+  .site-home-text-short{display:inline}
+  .mobile-nav{display:block;margin-left:auto}
+  .top-actions{margin-left:0}
+  .hero{padding:30px 24px;border-radius:22px}
+  .hero h1{font-size:36px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.scenario-grid,.chart-grid,.opp-grid,.group-grid,.check-grid,.china-grid,.source-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr}
+  .strategy-grid{grid-template-columns:1fr}
+  .profit-grid{grid-template-columns:1fr}
+  .time-board{grid-template-columns:1fr}
+  .stack-card{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .question-grid{grid-template-columns:repeat(2,1fr)}
+  .layer{grid-template-columns:52px 1fr}
+  .layer .examples{grid-column:1/-1}
+  .section{margin-top:54px}
+  .section-head{gap:12px}
+  .section-num{font-size:32px;min-width:40px}
+  .hero-foot{font-size:10px}
+  .opp-body{grid-template-columns:1fr}
+  .rule-list{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .layout{padding:12px}
+  .topbar-inner{padding:0 14px;gap:10px}
+  .site-home{padding:6px 8px}
+  .brand small{display:none}
+  .mobile-nav{width:96px;max-width:96px;padding:6px 4px;font-size:10px}
+  .top-actions .btn span{display:none}
+  .top-actions .btn:first-child{display:none}
+  .top-actions .btn{padding:7px 8px}
+  .hero{padding:26px 18px}
+  .hero h1{font-size:31px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .section-head{display:block}
+  .section-num{font-size:28px;margin-bottom:4px}
+  .scenario-card{padding:17px 15px 15px 19px}
+  .bar-row{grid-template-columns:88px 1fr 68px}
+  .chart-axis{margin-left:97px;padding-right:76px}
+  .question-grid{grid-template-columns:1fr 1fr}
+  .footer{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff;font-size:11px}
+  body::before,.topbar,.sidebar,.backtop,.progress,.hero-visual,.no-print{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .hero{background:#fff;color:#000;box-shadow:none;border:1px solid #ddd;padding:24px}
+  .hero h1 span{color:#0f766e}
+  .hero-lead,.hero-tag,.hero-foot{color:#333}
+  .hero-tag{border-color:#ccc;background:#f5f5f5}
+  .hero-stat{background:#f8f8f8;border-color:#ddd}
+  .hero-stat b,.hero-stat span{color:#000}
+  .section{margin-top:32px;break-inside:avoid}
+  .card,.scenario-card,.strategy-card,.opp-card,.tl-body,.group-card,.profit-card,.china-card{box-shadow:none;break-inside:avoid}
+  .scenario-detail{display:block!important}
+  details>summary{display:none}
+  details:not([open])>*{display:block}
+  a{color:#000}
+}
+</style>
+
+<style>
+/* ===== Linux report page-specific ===== */
+.hero h1{max-width:780px}
+.backtop .icon{transform:rotate(-90deg)}
+.hero{min-width:0;max-width:100%}
+.hero>div{min-width:0}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-tags,.hero-lead,.hero-stats,.hero-foot{max-width:100%}
+.hero-tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.hero-stat b.small-value{font-size:20px;letter-spacing:-.02em}
+@media(min-width:981px){
+  .hero{padding:46px;gap:34px}
+  .hero h1{font-size:clamp(34px,3.8vw,54px)}
+  .hero-stat b.small-value{font-size:18px;white-space:nowrap}
+}
+.hero .stack-visual{max-width:420px}
+.value-caption{font-size:10px;color:#8fc7c0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.compare-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.compare-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-2),transparent)}
+.compare-card.ubuntu::before{background:linear-gradient(90deg,var(--amber-2),#fbbf24,transparent)}
+.compare-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.compare-head h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.compare-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.compare-price{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.price-pill{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:5px 8px;font-size:10.5px;color:#334155;font-variant-numeric:tabular-nums}
+.price-pill b{color:var(--ink);font-size:11.5px}
+.compare-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.compare-list li{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:11.5px;line-height:1.55;color:#475569}
+.compare-list b{font-size:10px;color:#94a3b8;letter-spacing:.04em;padding-top:2px}
+.compare-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted);line-height:1.55}
+
+.pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.pay-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.pay-card .icon{width:20px;height:20px;color:var(--teal);margin-bottom:7px}
+.pay-card h4{font-size:12.5px;margin:0 0 3px}
+.pay-card p{font-size:10.5px;color:var(--muted);margin:0;line-height:1.5}
+
+.market-compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end;height:215px;padding:8px 8px 0;border-bottom:1px solid var(--line)}
+.mbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.mbar .val{font-size:18px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mbar .col{width:100%;max-width:108px;min-height:8px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--teal-2),var(--teal));box-shadow:0 8px 18px rgba(15,118,110,.18)}
+.mbar .col.alt{background:linear-gradient(180deg,#fbbf24,#b45309);box-shadow:0 8px 18px rgba(180,83,9,.18)}
+.mbar .lbl{font-size:11px;color:var(--muted);text-align:center;line-height:1.35}
+.market-axis{display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;margin-top:7px}
+.market-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+
+.donut-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding-top:4px}
+.donut-wrap{text-align:center}
+.donut{width:132px;height:132px;border-radius:50%;margin:0 auto;position:relative;background:conic-gradient(var(--teal) 0 35%,#e2e8f0 35% 100%)}
+.donut.future{background:conic-gradient(var(--teal) 0 51.3%,#e2e8f0 51.3% 100%)}
+.donut::before{content:"";position:absolute;inset:15px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.donut span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:26px;font-weight:850;letter-spacing:-.04em;color:var(--ink)}
+.donut-wrap b{display:block;margin-top:9px;font-size:11.5px;color:#334155}
+.donut-wrap small{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
+
+.workload-list{display:grid;gap:9px;margin-top:6px}
+.workload-list .bar-row{grid-template-columns:118px 1fr 72px}
+.workload-list .bar-track{height:15px}
+.workload-list .bar-label{font-size:11px}
+.chart-note{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+
+.life-list{display:grid;gap:13px;margin-top:10px}
+.life-row{display:grid;grid-template-columns:82px 1fr;gap:11px;align-items:center}
+.life-label{font-size:11px;font-weight:750;color:#334155}
+.life-track{display:flex;height:25px;border-radius:999px;overflow:hidden;background:#f1f5f9;border:1px solid var(--line)}
+.life-seg{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
+.life-seg.base{background:var(--teal)}
+.life-seg.ext{background:var(--teal-2)}
+.life-seg.legacy{background:var(--amber-2);color:#3b2600}
+.life-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:10px;color:var(--muted)}
+.life-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}
+.life-note{font-size:10px;color:#94a3b8;margin-top:6px;line-height:1.5}
+
+.kernel-scroll{overflow:auto;padding:2px 2px 12px}
+.kernel-line{display:grid;grid-template-columns:repeat(6,minmax(174px,1fr));gap:10px;min-width:1080px;position:relative;padding-top:26px}
+.kernel-line::before{content:"";position:absolute;left:12px;right:12px;top:10px;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal-2),var(--amber-2))}
+.k-node{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.k-node::before{content:"";position:absolute;top:-22px;left:17px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 0 0 3px #fff}
+.k-node.hot::before{border-color:var(--rose)}
+.k-node.future::before{border-color:var(--amber-2)}
+.k-date{font-size:10px;font-weight:800;color:var(--teal);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.k-node.hot .k-date{color:var(--rose)}
+.k-node.future .k-date{color:var(--amber)}
+.k-node h4{font-size:13.5px;margin:3px 0 4px;line-height:1.3}
+.k-node p{font-size:10.5px;color:var(--muted);margin:0;line-height:1.5}
+
+.iso-stack{display:grid;gap:8px}
+.iso-layer{display:grid;grid-template-columns:88px 1.05fr 1.35fr;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.iso-layer:nth-child(1){background:#f0fdfa;border-color:#99f6e4}
+.iso-layer:nth-child(2){background:#f7fefd;border-color:#ccfbf1}
+.iso-layer:nth-child(3){background:#fffdf5;border-color:#fde68a}
+.iso-layer:nth-child(4){background:#fff7f7;border-color:#fecdd3}
+.iso-layer:nth-child(5){background:#f8fafc;border-color:#e2e8f0}
+.iso-tag{width:80px;height:30px;border-radius:8px;display:grid;place-items:center;background:#0f766e;color:#fff;font-size:10px;font-weight:850;letter-spacing:.02em}
+.iso-layer:nth-child(2) .iso-tag{background:#0d9488}
+.iso-layer:nth-child(3) .iso-tag{background:#b45309}
+.iso-layer:nth-child(4) .iso-tag{background:#be123c}
+.iso-layer:nth-child(5) .iso-tag{background:#475569}
+.iso-layer h4{margin:0;font-size:12.5px;line-height:1.35}
+.iso-layer p{margin:2px 0 0;font-size:10.5px;color:var(--muted);line-height:1.5}
+.iso-layer .examples{font-size:10.5px;color:#334155;line-height:1.5}
+.iso-layer .examples b{display:block;font-size:9px;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+.vendor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vendor-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);overflow:hidden}
+.vendor-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent,var(--teal))}
+.vendor-head{display:flex;align-items:flex-start;gap:10px}
+.vendor-logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--logo-bg,var(--teal-pale));color:var(--logo-fg,var(--teal));flex:0 0 auto;font-size:12px;font-weight:850}
+.vendor-card h3{font-size:14px;margin:0;line-height:1.3;letter-spacing:-.01em}
+.vendor-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.vendor-card p{font-size:11px;color:#475569;margin:10px 0 9px;line-height:1.55}
+.vendor-card ul{margin:0;padding-left:15px;font-size:10.5px;color:#475569;line-height:1.55}
+.vendor-card li{margin:3px 0}
+.vendor-card .chip-row{margin-top:10px}
+
+.feature-panel{position:relative;overflow:hidden;border-radius:20px;padding:26px;background:linear-gradient(135deg,#08111f 0%,#0c2424 55%,#123c36 100%);color:#e6fffb;box-shadow:var(--shadow-lg)}
+.feature-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(120deg,#000,transparent 75%);-webkit-mask-image:linear-gradient(120deg,#000,transparent 75%)}
+.feature-panel>*{position:relative;z-index:1}
+.feature-panel h3{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}
+.feature-panel .lead{font-size:12px;color:#9bc9c2;margin:0 0 16px;line-height:1.6;max-width:760px}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.feature-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:11px;padding:11px 12px}
+.feature-item b{display:block;font-size:11.5px;color:#fff;margin-bottom:2px}
+.feature-item span{display:block;font-size:10px;color:#9bc9c2;line-height:1.45}
+
+.opp-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opp-card .opp-body{grid-template-columns:1fr}
+.opp-card .opp-body .opp-block p{font-size:10.8px}
+.opp-card .opp-verdict{font-size:10.5px}
+
+.deep{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.deep summary{cursor:pointer;padding:13px 16px;font-weight:750;font-size:12.5px;color:var(--teal);list-style:none;display:flex;align-items:center;gap:7px}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary::after{content:"＋";margin-left:auto;font-size:14px}
+.deep[open] summary::after{content:"－"}
+.deep-body{padding:0 16px 16px;border-top:1px solid var(--line-soft)}
+.deep-body .table-wrap{border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.deep-body .data-table{min-width:680px}
+.deep-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin:9px 0 0}
+
+.split-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.note-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.note-card h4{font-size:12.5px;margin:0 0 5px}
+.note-card p{font-size:10.8px;color:#475569;margin:0;line-height:1.55}
+
+@media (max-width:1180px){
+  .vendor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opp-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .compare-grid,.pay-grid,.vendor-grid,.opp-grid.three,.split-note,.grid-3{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .market-compare{height:180px}
+  .donut-grid{grid-template-columns:1fr 1fr}
+  .iso-layer{grid-template-columns:78px 1fr}
+  .iso-layer .examples{grid-column:1/-1}
+  .workload-list .bar-row{grid-template-columns:100px 1fr 62px}
+  .market-compare{gap:12px}
+}
+@media (max-width:520px){
+  .donut-grid{grid-template-columns:1fr}
+  .donut{width:118px;height:118px}
+  .life-row{grid-template-columns:70px 1fr}
+  .compare-card{padding:18px}
+  .vendor-card{padding:16px}
+  .hero-tag{font-size:10.5px;padding:4px 9px}
+  .hero-stats{gap:8px}
+  .hero-stat{padding:10px}
+  .hero-stat b{font-size:21px}
+  .hero-stat b.small-value{font-size:16px}
+}
+
+/* ===== v3: business / scenario / arch additions ===== */
+.biz-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.biz-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.biz-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-2),transparent)}
+.biz-card.anolis::before{background:linear-gradient(90deg,var(--blue),#60a5fa,transparent)}
+.biz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.biz-head h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.biz-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.user-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.user-card h3{font-size:17px;line-height:1.3;margin:8px 0 6px}
+.user-card p{font-size:12.5px;line-height:1.7;color:var(--muted);margin:0 0 8px}
+.user-card ul{margin:8px 0 0;padding-left:18px;color:#475569;font-size:12px;line-height:1.75}
+.user-card li{margin:3px 0}
+.biz-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0 12px}
+.biz-kpi{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:7px 8px}
+.biz-kpi b{display:block;font-size:15px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.biz-kpi span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.biz-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.biz-list li{display:grid;grid-template-columns:66px 1fr;gap:7px;font-size:11px;line-height:1.6;color:#334155}
+.biz-list b{color:var(--ink);font-size:10.5px;font-weight:700}
+.biz-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.flow-step{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center;position:relative}
+.flow-step b{display:block;font-size:11px;color:var(--ink)}
+.flow-step span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.flow-step::after{content:"→";position:absolute;right:-7px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--teal);font-weight:800}
+.flow-step:last-child::after{content:""}
+.arch-map{margin:16px 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;box-shadow:var(--shadow)}
+.arch-layer{display:grid;grid-template-columns:92px 1fr;gap:9px;align-items:stretch;margin-bottom:7px}
+.arch-layer:last-child{margin-bottom:0}
+.arch-label{display:flex;align-items:center;justify-content:center;border-radius:9px;background:#0f172a;color:#ccfbf1;font-size:10px;font-weight:700;letter-spacing:.04em;text-align:center;padding:6px}
+.arch-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.arch-box{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 9px}
+.arch-box b{display:block;font-size:10.5px;color:var(--ink)}
+.arch-box span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.arch-box.hot{border-color:#99f6e4;background:var(--teal-pale)}
+.arch-box.warm{border-color:#fde68a;background:var(--amber-pale)}
+.arch-box.cool{border-color:#bfdbfe;background:var(--blue-pale)}
+.arch-caption{font-size:10px;color:var(--muted);margin-top:8px;text-align:center}
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.scenario-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
+.scenario-card h4{margin:0 0 3px;font-size:13.5px;letter-spacing:-.01em}
+.scenario-card .sc-tag{font-size:9.5px;color:var(--teal);font-weight:700;letter-spacing:.04em}
+.scenario-card p{margin:6px 0;font-size:11px;line-height:1.65;color:#334155}
+.scenario-card ul{margin:6px 0 0;padding-left:15px;font-size:10.5px;line-height:1.6;color:#475569}
+.matrix-note{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.code-ref{font-size:10.5px;color:#475569;line-height:1.7}
+.code-ref code{font-size:10px}
+.data-table code{word-break:break-all}
+@media(max-width:860px){
+  .biz-compare,.scenario-grid,.user-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow-step::after{content:""}
+  .arch-layer{grid-template-columns:1fr}
+  .arch-label{padding:5px}
+  .arch-boxes{grid-template-columns:1fr 1fr}
+  .biz-kpis{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .biz-card,.scenario-card,.arch-map{box-shadow:none;break-inside:avoid}
+  .flow-step::after{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" id="progress"></div>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A5.5 5.5 0 0 1 17.2 8.5 4 4 0 0 1 17 18H7Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5L3 7.5 12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6-4.9"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 16-1-5 2-4h12l2 4-1 5"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="16.5" r="1.2"/><circle cx="16.5" cy="16.5" r="1.2"/><path d="M6 11h12"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 3h6"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 16h6M3 12v4M21 12v4"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 15h12v6H6z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="site-home" href="/" title="返回首页 · Miller's Notes" aria-label="返回首页 · Miller's Notes">
+      <span class="site-home-arrow" aria-hidden="true">←</span><span class="site-home-text-full">返回首页 · Miller's Notes</span><span class="site-home-text-short">首页</span>
+    </a>
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Linux 2026<small>商业模式 · 市场空间 · 内核演进 · 用户选择</small></span>
+    </a>
+    <nav class="topnav" aria-label="章节导航">
+      <a href="#business">商业模式</a>
+      <a href="#market">市场空间</a>
+      <a href="#kernel">内核演进</a>
+      <a href="#users">用户选择</a>
+      <a href="#sources">来源</a>
+    </nav>
+    <select class="mobile-nav" id="mobileNav" aria-label="章节跳转">
+      <option value="">目录</option>
+      <option value="#summary">00 摘要</option>
+      <option value="#business">01 商业模式</option>
+      <option value="#biz-rhel">01.1 RHEL 订阅</option>
+      <option value="#biz-ubuntu">01.2 Ubuntu Pro</option>
+      <option value="#biz-ecosystem">01.3 openEuler / Anolis</option>
+      <option value="#biz-mobile-embedded">01.4 移动 / 嵌入式</option>
+      <option value="#market">02 市场空间</option>
+      <option value="#market-all">02.1 收入池</option>
+      <option value="#market-scenario">02.2 场景边界</option>
+      <option value="#kernel">03 内核演进</option>
+      <option value="#kernel-arch">03.1 能力与跃迁</option>
+      <option value="#vendors">03.2 厂商</option>
+      <option value="#kernel-community">03.3 社区</option>
+      <option value="#kernel-evidence">03.4 证据</option>
+      <option value="#users">04 用户选择</option>
+      <option value="#user-workers">04.1 Linux 工程师</option>
+      <option value="#user-smb">04.2 中小公司</option>
+      <option value="#opportunities">04.3 选型清单</option>
+      <option value="#sources">附录 来源</option>
+    </select>
+    <div class="top-actions">
+      <button class="btn" id="expandAll" type="button" title="展开或收起全部细节">
+        <svg class="icon"><use href="#i-expand"/></svg><span>展开细节</span>
+      </button>
+      <button class="btn primary" id="printBtn" type="button" title="打印或导出 PDF">
+        <svg class="icon"><use href="#i-print"/></svg><span>打印</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="目录">
+    <div class="toc-card">
+      <p class="toc-title">阅读路径</p>
+      <nav class="toc">
+        <a href="#summary"><span class="n">00</span>摘要</a>
+        <a href="#business"><span class="n">01</span>商业模式</a>
+        <a title="RHEL 订阅" href="#biz-rhel" class="sub"><span class="n">01.1</span><span class="t">RHEL 订阅</span></a>
+        <a title="Ubuntu Pro" href="#biz-ubuntu" class="sub"><span class="n">01.2</span><span class="t">Ubuntu Pro</span></a>
+        <a title="第三种模式：openEuler 与 OpenAnolis 的商业逻辑" href="#biz-ecosystem" class="sub"><span class="n">01.3</span><span class="t">openEuler / Anolis</span></a>
+        <a title="移动端与嵌入式：OS 随硬件，钱在生态" href="#biz-mobile-embedded" class="sub"><span class="n">01.4</span><span class="t">移动端与嵌入式</span></a>
+        <a href="#market"><span class="n">02</span>市场空间</a>
+        <a title="服务器/云：可比收入池" href="#market-all" class="sub"><span class="n">02.1</span><span class="t">收入池</span></a>
+        <a title="场景市场：Linux 的“边界扩张”" href="#market-scenario" class="sub"><span class="n">02.2</span><span class="t">场景边界</span></a>
+        <a href="#kernel"><span class="n">03</span>内核演进</a>
+        <a title="能力地图：2026 年的 Linux 内核能做什么" href="#kernel-arch" class="sub"><span class="n">03.1</span><span class="t">能力地图</span></a>
+        <a title="内核分层架构：增强模块落在哪一层" href="#kernel-arch-map" class="sub sub3"><span class="n">03.1.2</span><span class="t">分层架构图</span></a>
+        <a title="六个架构级变化：不是 feature，是“内核怎么工作”变了" href="#sec-03-1-3" class="sub sub3"><span class="n">03.1.3</span><span class="t">六个架构变化</span></a>
+        <a title="重量级增强：技术原理 × 工业产品价值" href="#kernel-value" class="sub sub3"><span class="n">03.1.4</span><span class="t">重量级增强×产业价值</span></a>
+        <a title="时间轴：6.6 → 6.12 → 6.18 → 7.3/7.4" href="#sec-03-1-5" class="sub sub3"><span class="n">03.1.5</span><span class="t">版本时间轴</span></a>
+        <a title="代码证据：只保留能定位到文件/函数的入口" href="#kernel-upstream" class="sub sub3"><span class="n">03.1.6</span><span class="t">代码证据</span></a>
+        <a title="厂商：公开树、回填与产品级" href="#vendors" class="sub"><span class="n">03.2</span><span class="t">厂商总览</span></a>
+        <a title="国内大厂贡献：整体格局与逐家深潜" href="#cn-contrib" class="sub sub3"><span class="n">03.2.1</span><span class="t">国内大厂贡献</span></a>
+        <a title="厂商矩阵：三层证据并行" href="#sec-03-2-2" class="sub sub3"><span class="n">03.2.2</span><span class="t">厂商矩阵</span></a>
+        <a title="openEuler：把“云/边缘/嵌入式”做成可组合模块" href="#vendor-code" class="sub sub3"><span class="n">03.2.3</span><span class="t">openEuler 模块</span></a>
+        <a title="Anolis：把“云上多租户”做成可配置策略" href="#sec-03-2-4" class="sub sub3"><span class="n">03.2.4</span><span class="t">Anolis 模块</span></a>
+        <a title="其他厂商：公开代码少，不等于没有能力" href="#sec-03-2-5" class="sub sub3"><span class="n">03.2.5</span><span class="t">其他厂商</span></a>
+        <a title="发行版仍然有价值：上游是公共品，产品是责任" href="#sec-03-2-6" class="sub sub3"><span class="n">03.2.6</span><span class="t">发行版价值</span></a>
+        <a title="社区：工业、车载、实时" href="#kernel-community" class="sub"><span class="n">03.3</span><span class="t">社区生态</span></a>
+        <a title="证据附录：怎么判断“真代码、产品化、还是宣传”" href="#kernel-evidence" class="sub"><span class="n">03.4</span><span class="t">证据附录</span></a>
+        <a href="#users"><span class="n">04</span>用户选择</a>
+        <a title="Linux 工程师：技术商品化之后，岗位在分层" href="#user-workers" class="sub"><span class="n">04.1</span><span class="t">Linux 工程师</span></a>
+        <a title="中小公司：OS 是供应链选择，不是研发项目" href="#user-smb" class="sub"><span class="n">04.2</span><span class="t">中小公司</span></a>
+        <a href="#sources"><span class="n">附录</span>来源</a>
+      </nav>
+    </div>
+    <div class="sidebar-note">
+      <b>先看结论</b>
+      开源是获客，订阅是保险；<br>
+      社区是底座，OSV/云是收费口。
+    </div>
+    <div class="sidebar-note" style="background:linear-gradient(135deg,#b45309,#92400e);color:#fffbeb">
+      <b>数据口径</b>
+      截止 2026-12；7.4 为 rc5，非生产建议；第三方测算与厂商口径已标注。
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">LINUX DISTRIBUTION &amp; KERNEL · 2026</div>
+        <h1>Linux 的<span>四层逻辑</span><br>商业、市场，<br>内核与用户</h1>
+        <p class="hero-lead">Red Hat 和 Ubuntu 卖的不是“代码”，而是生命周期、认证、合规和支持；openEuler 与 OpenAnolis 把社区做成公共底座，由 OSV、云和整机分层变现；麒麟、统信则在开源内核上叠加多架构、AI、安全与行业场景。先看清钱从哪里来、市场钱怎么花，再看内核改了什么，最后落到 Linux 工程师和中小公司怎么选。</p>
+        <div class="hero-tags">
+          <span class="hero-tag">Red Hat</span>
+          <span class="hero-tag">Ubuntu Pro</span>
+          <span class="hero-tag">openEuler</span>
+          <span class="hero-tag">OpenAnolis</span>
+          <span class="hero-tag">OpenCloudOS</span>
+          <span class="hero-tag">麒麟 / 统信</span>
+          <span class="hero-tag">PREEMPT_RT</span>
+          <span class="hero-tag">sched_ext</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>167.6<span style="font-size:14px">亿美元</span></b><span>服务器 OS 市场（仅一格）</span></div>
+          <div class="hero-stat"><b class="small-value">35% → 51.3%</b><span>Linux 服务器收入份额</span></div>
+          <div class="hero-stat"><b>500/500</b><span>TOP500 超算运行 Linux</span></div>
+          <div class="hero-stat"><b>72.06%</b><span>Android 移动份额（Linux 内核）</span></div>
+        </div>
+        <div class="hero-foot">
+          <span>数据：IBM 2025 年报、Growth Market Reports、TOP500、Statcounter、Red Hat、Canonical</span>
+          <span class="dot-sep"></span>
+          <span>阅读约 15 分钟 · 可打印</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="stack-visual">
+          <div class="value-caption">THE LINUX VALUE STACK</div>
+          <div class="stack-layer">
+            <span class="stack-tag">商业</span>
+            <div><div class="stack-name">订阅 / 支持 / 合规</div><div class="stack-desc">生命周期、SLA、FIPS/CIS/STIG</div></div>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-tag">发行版</span>
+            <div><div class="stack-name">RHEL · Ubuntu · openEuler</div><div class="stack-desc">集成、认证、硬件/ISV 生态</div></div>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-tag">内核</span>
+            <div><div class="stack-name">6.6 · 6.12 · 6.18 · 7.3</div><div class="stack-desc">调度、隔离、实时、驱动、AI</div></div>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-tag">硬件</span>
+            <div><div class="stack-name">x86 · ARM · RISC-V · GPU/NPU</div><div class="stack-desc">多架构、CXL、DPU、车规芯片</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="section-head">
+        <div class="section-num">00</div>
+        <div>
+          <div class="section-kicker">EXECUTIVE SUMMARY</div>
+          <h2>一页看懂：十二个判断</h2>
+          <p>先记住这十二句话，后面的图表和数据都是为了证明它们。</p>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-num">1</span>
+          <h3>Red Hat 卖“确定性”</h3>
+          <p>10 年生命周期、ABI 稳定、硬件/ISV 认证、Premium 24×7 SLA、合规证据、热补丁和长期回填。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">2</span>
+          <h3>Ubuntu 卖“低摩擦合规”</h3>
+          <p>免费个人版 + 云镜像 + OEM 获客，Ubuntu Pro 把 5 年维护扩展到 10 年，叠加 Livepatch、FIPS/CIS/STIG、Landscape。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">3</span>
+          <h3>Linux 赢了工作负载</h3>
+          <p>TOP500 500/500、Web 64.7%、桌面 6.12%、移动 Android 72.06%；但服务器 OS 收入价值只有约 35%。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">4</span>
+          <h3>价值在“风险外包”</h3>
+          <p>客户付费买的是生命周期、安全响应、兼容性、合规、停机和人才风险的外包，不是内核拷贝。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">5</span>
+          <h3>内核进入“可编程 + 实时”</h3>
+          <p>PREEMPT_RT 已在 6.12 主线；7.3 补完 sched_ext cgroup 子调度器；6.18 LTS 带来 CXL/机密计算；7.4 在做 proxy execution。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">6</span>
+          <h3>国内厂商“三类增量”</h3>
+          <p>上游回填、厂商私有、用户态产品化。openEuler/Anolis/OpenCloudOS 强在服务器与云；麒麟/统信强在桌面、安全与行业。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">7</span>
+          <h3>openEuler / Anolis：第三种模式</h3>
+          <p>社区版免费，商业价值由 OSV、整机 OEM、云和集成商分别赚钱；不靠“卖拷贝”，靠认证、生命周期、场景 BSP、支持。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">8</span>
+          <h3>覆盖广，收入窄</h3>
+          <p>嵌入式/移动装机量最大，但单设备 OS 收入低；服务器/云/合规/支持才是可测算的软件池。用设备量估市场会高估，用服务器 OS 估市场会漏掉汽车/工业/网络。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">9</span>
+          <h3>国内厂商：代码级增量不均</h3>
+          <p>openEuler 的 Xcall/zcopy/IOInflight/页缓存限额、Anolis 的 per-memcg pagecache_limit/Lua-LSM/Group Balancer 是公开可核查真代码；HiSock 等需按版本验证。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">10</span>
+          <h3>市场要拆“预算科目”</h3>
+          <p>客户钱花在硬件/OEM、订阅、支持、合规、迁移、云资源、安全运维；传统 per-socket 占比降，合规/云/AI 支持/行业 BSP 升。看订阅占比、续费率、认证数，不看“卖了多少套”。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">11</span>
+          <h3>Linux 工程师：技术商品化，岗位分层</h3>
+          <p>内核/发行版/工具链已高度商品化，生产端通用定制需求收缩；装系统、基础运维、重复适配贬值，上游、调度/内存/IO、实时/安全、AI 基础设施仍有溢价。</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-num">12</span>
+          <h3>中小公司：OS 是供应链选择</h3>
+          <p>智能设备多用 SoC/模组/板厂 BSP 或 Yocto/Buildroot；信创/边缘 AI 才切 openEuler/Anolis + OSV。不是按公司大小，而是按控制点：芯片/OSV/安全认证/超大规模云值得深度自研，其他公司买供应链 + 少量差异化。</p>
+        </article>
+      </div>
+      <div class="callout teal" style="margin-top:16px">
+        <svg class="icon"><use href="#i-check"/></svg>
+        <div><b>一句话：</b>开源是获客，订阅是保险；内核是底座，场景是溢价。判断一家 OS 厂商，不要只看“patch 数量”，要看它把哪些 patch 维护了 10 年，以及谁为 CVE 和停机负责。</div>
+      </div>
+    </section>
+
+    <section class="section" id="business">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-kicker">BUSINESS MODEL</div>
+          <h2>商业模式：从订阅到硬件附送，钱到底从哪里来</h2>
+          <p>Red Hat 从企业关键业务向下覆盖，Ubuntu 从开发者/云向上变现；openEuler 把社区做成 20+ OSV 的公共底座，Anolis 把 OS 变成云的默认组件；移动/嵌入式则把 OS 折进硬件，钱在芯片、整机、应用市场、BSP、OTA 和云。价格、生命周期、支持、认证的差异，决定了它们卖给谁。</p>
+        </div>
+      </div>
+
+      <nav class="chapter-outline" aria-label="第一章结构">
+        <span class="co-label">本章结构</span>
+        <a href="#biz-rhel"><b>01.1</b>RHEL 订阅</a>
+        <a href="#biz-ubuntu"><b>01.2</b>Ubuntu Pro</a>
+        <a href="#biz-ecosystem"><b>01.3</b>openEuler / Anolis</a>
+        <a href="#biz-mobile-embedded"><b>01.4</b>移动 / 嵌入式</a>
+      </nav>
+
+      <div class="compare-grid">
+        <article class="compare-card">
+          <div class="compare-head">
+            <div><span class="index-tag">01.1 · RHEL 订阅</span><h3 id="biz-rhel">Red Hat</h3><p>订阅制 · 认证生态 · 长期回填</p></div>
+            <span class="badge high">关键业务</span>
+          </div>
+          <div class="compare-price">
+            <span class="price-pill">Self-support <b>$383.90</b></span>
+            <span class="price-pill">Standard <b>$878.90</b></span>
+            <span class="price-pill">Premium <b>$1,428.90</b></span>
+            <span class="price-pill">SAP <b>$1,923.90</b></span>
+          </div>
+          <ul class="compare-list">
+            <li><b>卖什么</b><span>10 年生命周期、ABI 稳定、硬件/ISV 认证、Premium 24×7 SLA、合规、热补丁、Satellite/Insights/Ansible。</span></li>
+            <li><b>怎么获客</b><span>Fedora/CentOS Stream 开发者入口 → 企业试点 → Standard/Premium → OpenShift/Ansible/RHEL AI 向上销售。</span></li>
+            <li><b>护城河</b><span>认证矩阵 + 关键业务 + 长期二进制兼容；RHEL 被大量 Fortune 500 使用。</span></li>
+            <li><b>争议</b><span>2023 年收紧 RHEL 源码再分发，公开上游转向 CentOS Stream；重建版被迫调整。</span></li>
+          </ul>
+          <div class="compare-foot">当前 RHEL 10.2 / 9.8；RHEL 8/9/10 均 10 年生命周期，ELCP + Long-Life 可覆盖到 14 年以上。目录价不是成交价。</div>
+        </article>
+
+        <article class="compare-card ubuntu">
+          <div class="compare-head">
+            <div><span class="index-tag">01.2 · Ubuntu Pro</span><h3 id="biz-ubuntu">Ubuntu / Canonical</h3><p>Freemium · 云优先 · Pro 变现</p></div>
+            <span class="badge info">开发者 / 云</span>
+          </div>
+          <div class="compare-price">
+            <span class="price-pill">个人使用 <b>免费</b></span>
+            <span class="price-pill">企业试用 <b>30 天</b></span>
+            <span class="price-pill">ESM <b>10 年</b></span>
+            <span class="price-pill">Legacy <b>15 年</b></span>
+          </div>
+          <ul class="compare-list">
+            <li><b>卖什么</b><span>Ubuntu Pro：10 年整个 archive 安全维护、Livepatch、FIPS/CIS/STIG/FedRAMP、Landscape、Pro + Support 24×7。</span></li>
+            <li><b>怎么获客</b><span>桌面/服务器/云镜像/容器免费 → 云市场默认镜像 → OEM 预装 → 一条命令原地 attach Pro。</span></li>
+            <li><b>护城河</b><span>开发者心智、公有云分发、OEM/边缘覆盖、较低价格与按小时计量。</span></li>
+            <li><b>风险</b><span>免费替代多、付费转化有限、关键业务支持深度不如 RHEL、SAUCE 补丁长期维护成本。</span></li>
+          </ul>
+          <div class="compare-foot">Ubuntu 26.04 LTS：标准维护到 2031-05，ESM 到 2036-05，Legacy 到 2041-05。Pro 本身不等于 24×7 支持。</div>
+        </article>
+      </div>
+
+      <div class="chart-grid" style="margin-top:16px">
+        <div class="card chart-card">
+          <div class="chart-title"><h3>RHEL Server 公开价梯</h3><span>美元 / 年</span></div>
+          <p class="chart-sub">1 年期目录价；企业合同有折扣，云市场按小时计量。</p>
+          <div class="bar-row"><span class="bar-label">Self-support</span><div class="bar-track"><div class="bar-fill" style="width:20%;--bar-color:#94a3b8"></div></div><span class="bar-value">$383.90</span></div>
+          <div class="bar-row"><span class="bar-label">Standard</span><div class="bar-track"><div class="bar-fill" style="width:46%;--bar-color:var(--teal-2)"></div></div><span class="bar-value">$878.90</span></div>
+          <div class="bar-row"><span class="bar-label">Premium</span><div class="bar-track"><div class="bar-fill" style="width:74%;--bar-color:var(--teal)"></div></div><span class="bar-value">$1,428.90</span></div>
+          <div class="bar-row"><span class="bar-label">SAP</span><div class="bar-track"><div class="bar-fill" style="width:100%;--bar-color:var(--amber-2)"></div></div><span class="bar-value">$1,923.90</span></div>
+          <div class="chart-legend"><span><i class="legend-dot" style="background:#94a3b8"></i>自助</span><span><i class="legend-dot" style="background:var(--teal-2)"></i>标准</span><span><i class="legend-dot" style="background:var(--teal)"></i>高级</span><span><i class="legend-dot" style="background:var(--amber-2)"></i>SAP</span></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-title"><h3>生命周期：卖的是“时间”</h3><span>相对年限，示意</span></div>
+          <p class="chart-sub">RHEL 10 年 + ELCP 4 年；Ubuntu 5 年标准 + 5 年 ESM + 5 年 Legacy。</p>
+          <div class="life-list">
+            <div class="life-row">
+              <span class="life-label">RHEL</span>
+              <div class="life-track">
+                <span class="life-seg base" style="width:71.4%">10 年</span>
+                <span class="life-seg ext" style="width:28.6%">+4 年</span>
+              </div>
+            </div>
+            <div class="life-row">
+              <span class="life-label">Ubuntu LTS</span>
+              <div class="life-track">
+                <span class="life-seg base" style="width:33.3%">5 年</span>
+                <span class="life-seg ext" style="width:33.3%">5 年 ESM</span>
+                <span class="life-seg legacy" style="width:33.4%">5 年</span>
+              </div>
+            </div>
+          </div>
+          <div class="life-legend">
+            <span><i style="background:var(--teal)"></i>标准维护</span>
+            <span><i style="background:var(--teal-2)"></i>扩展 / 高级</span>
+            <span><i style="background:var(--amber-2)"></i>Legacy</span>
+          </div>
+          <p class="life-note">示意：RHEL 的 ELCP/Long-Life 可让合规小版本覆盖到 14 年以上；Ubuntu 26.04 LTS 的 Legacy 到 2041。</p>
+        </div>
+      </div>
+
+      <div class="pay-grid">
+        <div class="pay-card"><svg class="icon"><use href="#i-chart"/></svg><h4>生命周期风险</h4><p>上游 EOL、发行版停更、迁移成本 → 10–15 年维护与迁移路径。</p></div>
+        <div class="pay-card"><svg class="icon"><use href="#i-shield"/></svg><h4>安全风险</h4><p>CVE 响应慢、补丁冲突、重启窗口 → 24×7 响应、Livepatch、CVE SLA。</p></div>
+        <div class="pay-card"><svg class="icon"><use href="#i-server"/></svg><h4>兼容性风险</h4><p>新硬件/ISV 未认证、升级回归 → 认证矩阵、ABI 稳定、回归测试。</p></div>
+      </div>
+
+      <details class="deep">
+        <summary>“私有内核补丁”到底是什么？</summary>
+        <div class="deep-body">
+          <p class="deep-note" style="margin-top:12px">更准确的说法是“下游补丁”或“发行版内核树”。Red Hat 和 Canonical 的内核都是“上游 + 大量回填/自定义补丁”：</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>类型</th><th>Red Hat</th><th>Ubuntu</th><th>客户付费买什么</th></tr></thead>
+              <tbody>
+                <tr><td>上游回填</td><td>把上游补丁回填到 5–10 年前代码；同时维护 3–4 个主版本流</td><td>cherry-pick/backport，带 <code>cherry picked from</code> 和 BugLink</td><td>老版本上的安全/硬件/回归修复</td></tr>
+                <tr><td>自定义补丁</td><td>RHEL 下游树，订阅客户可获取源码；公开再分发受限</td><td><code>UBUNTU SAUCE</code>：尚未上游或永不上游的硬件/驱动 workaround</td><td>持续维护、CVE 响应、认证、支持</td></tr>
+                <tr><td>“秘密代码”</td><td>不是商业模式核心；核心是维护责任</td><td>源码通常公开在源码包中</td><td>不是“看到秘密”，而是“有人负责”</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="deep-note">Red Hat 官方直言：单纯重建、不增加价值，会破坏开源公司的可持续性；Ubuntu 官方文档也明确区分“上游回填”和“SAUCE”。所以“私有补丁”不是贬义，也不等于封闭；关键看补丁是否可审计、是否 upstream、谁来维护。</p>
+        </div>
+      </details>
+
+      <div class="chart-title" data-num="01.3" style="margin-top:28px"><h3 id="biz-ecosystem">第三种模式：openEuler 与 OpenAnolis 的商业逻辑</h3><span>社区公共品 · OSV/云/整机变现</span></div>
+      <p class="chart-sub" style="max-width:980px">Red Hat/Ubuntu 是“厂商直接向客户收费”；openEuler/OpenAnolis 更像“社区/基金会持有公共品，商业价值由 OSV、OEM、云和集成商分别赚钱”。不理解这一层，就会把“社区版免费”误读为“没有商业模式”。</p>
+
+      <div class="biz-compare">
+        <article class="biz-card">
+          <div class="biz-head">
+            <div><h3>openEuler</h3><p>基金会中立治理 · 20+ 商业 OSV 分发</p></div>
+            <span class="badge high">生态网络</span>
+          </div>
+          <div class="biz-kpis">
+            <div class="biz-kpi"><b>1044 万</b><span>社区用户</span></div>
+            <div class="biz-kpi"><b>3.12 万</b><span>贡献者</span></div>
+            <div class="biz-kpi"><b>20+</b><span>商业 OSV</span></div>
+          </div>
+          <ul class="biz-list">
+            <li><b>治理</b><span>开放原子开源基金会旗下项目；项目群捐赠人、成员单位、SIG、理事会/技术委员会共同运作；社区版免费。</span></li>
+            <li><b>谁付钱</b><span>企业客户向 OSV/整机厂/云/集成商买“生命周期、CVE 回填、认证、24×7 支持、行业方案”。</span></li>
+            <li><b>谁收钱</b><span>麒麟软件、统信、麒麟信安、浪潮、新华三、超聚变、凝思、普华、中科红旗等 20+ OSV；华为通过 EulerOS/华为云/软硬一体变现。</span></li>
+            <li><b>为什么</b><span>CentOS 停更 + 信创 + 多架构（ARM/x86/RISC-V/SW64/LoongArch）；100+ 整机、300+ 板卡；OSV 把通用内核变成“可交付的整机/行业方案”。</span></li>
+            <li><b>风险</b><span>20+ OSV 碎片化、免费搭车、华为影响力、支持质量方差、OSV 价格战。</span></li>
+          </ul>
+          <div class="biz-foot">数据：openEuler datastat 2026-12-02；商业发行版页。社区版不收费，商业价值在“交付责任”。</div>
+        </article>
+
+        <article class="biz-card anolis">
+          <div class="biz-head">
+            <div><h3>OpenAnolis / 龙蜥</h3><p>云厂商发起 · 15 家商业发行版 · 云资源变现</p></div>
+            <span class="badge info">云绑定</span>
+          </div>
+          <div class="biz-kpis">
+            <div class="biz-kpi"><b>1104</b><span>社区伙伴</span></div>
+            <div class="biz-kpi"><b>15</b><span>商业发行版</span></div>
+            <div class="biz-kpi"><b>1000 万+</b><span>累计装机</span></div>
+          </div>
+          <ul class="biz-list">
+            <li><b>治理</b><span>2020-09 成立，阿里云发起；理事会 + 技术委员会 + SIG 多层治理；社区版免费，100% 兼容 CentOS。</span></li>
+            <li><b>谁付钱</b><span>云客户为 ECS/ACK/数据库等云资源付费；企业客户为云上支持/迁移/合规/私有云商业版付费。</span></li>
+            <li><b>谁收钱</b><span>阿里云（云资源/支持）；15 家商业发行版（私有云/行业）；整机/OEM（多架构预装）。</span></li>
+            <li><b>为什么</b><span>云是天然分发渠道；Alibaba Cloud Linux 免费但带动云资源；ANCK 云场景优化；15 家 OSV 覆盖私有云/信创。</span></li>
+            <li><b>风险</b><span>阿里云依赖、社区版/商业版边界、其他云/OSV 的中立性顾虑、商业发行版薄利、硬实时/功能安全非云强项。</span></li>
+          </ul>
+          <div class="biz-foot">数据：OpenAnolis 官网 2026-12；社区用户 406 万+、贡献者 2.3 万+、68 个 SIG。</div>
+        </article>
+      </div>
+
+      <div class="flow" aria-label="商业价值流">
+        <div class="flow-step"><b>上游/社区</b><span>内核、包、SIG、文档</span></div>
+        <div class="flow-step"><b>基金会/理事会</b><span>商标、治理、中立性</span></div>
+        <div class="flow-step"><b>OSV / OEM / 云</b><span>BSP、认证、生命周期、支持</span></div>
+        <div class="flow-step"><b>行业客户</b><span>采购订阅/整机/云/项目</span></div>
+        <div class="flow-step"><b>回馈</b><span>捐赠、代码、需求、人才</span></div>
+      </div>
+      <p class="matrix-note">钱从左往右流，代码/需求从右往左回。社区版是“获客漏斗”，OSV/云/整机是“收入来源”；基金会不直接卖 OS，靠项目群捐赠/成员/生态维持公共品。</p>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table class="data-table">
+          <thead><tr><th>维度</th><th>Red Hat</th><th>Ubuntu / Canonical</th><th>openEuler</th><th>OpenAnolis</th></tr></thead>
+          <tbody>
+            <tr><td>社区版</td><td>CentOS Stream/Fedora 上游</td><td>Ubuntu 免费</td><td>openEuler 社区版免费</td><td>Anolis OS 社区版免费</td></tr>
+            <tr><td>主要付费产品</td><td>RHEL 订阅</td><td>Ubuntu Pro + Support</td><td>20+ OSV 商业发行版/整机/云</td><td>Alibaba Cloud Linux + 15 家商业发行版/云</td></tr>
+            <tr><td>收费标的</td><td>节点/年、SLA、认证、合规</td><td>节点/年、ESM、Livepatch、合规</td><td>OSV 订阅/支持、OEM、项目、云</td><td>云资源、支持、商业发行版、OEM</td></tr>
+            <tr><td>谁直接收钱</td><td>Red Hat</td><td>Canonical</td><td>OSV/OEM/云/集成商</td><td>阿里云/OSV/OEM</td></tr>
+            <tr><td>社区治理</td><td>Red Hat 主导</td><td>Canonical 主导</td><td>开放原子基金会 + 社区</td><td>理事会/技术委员会/SIG</td></tr>
+            <tr><td>获客</td><td>开发者/认证/渠道</td><td>开发者/云镜像/OEM</td><td>CentOS 替代/信创/多架构</td><td>阿里云/CentOS 兼容/多架构</td></tr>
+            <tr><td>生命周期</td><td>10–14 年</td><td>5+5+5 年</td><td>OSV 承诺（通常 5–10 年）</td><td>商业版承诺 + 社区 LTS</td></tr>
+            <tr><td>主要风险</td><td>源码政策/重建者</td><td>免费替代/支持深度</td><td>碎片化/搭车/治理</td><td>云依赖/商业边界</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="deep-note" style="margin-top:12px"><b>一句话：</b>RHEL 卖“责任”，Ubuntu 卖“低摩擦合规”，openEuler 卖“一个可被 20+ 厂商交付的公共底座”，Anolis 卖“云上的默认底座 + 私有云商业版”。四种模式都能赚钱，但收费点不同：前两者收“订阅”，后两者收“生态/云/整机/服务”。</p>
+
+      <div class="chart-title" data-num="01.4" style="margin-top:28px"><h3 id="biz-mobile-embedded">移动端与嵌入式：OS 随硬件，钱在生态</h3><span>不单独收费，不等于没有商业模式</span></div>
+      <p class="chart-sub" style="max-width:1000px">服务器 OS 的“订阅/支持”不是全部。移动/嵌入式设备量最大，但 OS 多随硬件附送，不单独收费；收费点转移到芯片、整机、应用市场、OTA、云和服务。</p>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card pad"><span class="badge high">移动端</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">OS 随手机销售，钱在整机/芯片/应用市场</h3><p class="small muted" style="margin:0">Android 是 Linux 内核 + AOSP + GMS/厂商服务，不是传统 GNU/Linux 发行版。消费者买手机时支付硬件价；手机厂/芯片厂从硬件、预装、应用商店/游戏联运、云服务赚钱；Google 通过 GMS/Play、广告、应用抽成变现。商业 Linux 发行版在手机市场几乎没有位置。</p></div>
+        <div class="card pad"><span class="badge">嵌入式</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">BSP 随芯片/模组附送，钱在硬件/OTA/云/认证</h3><p class="small muted" style="margin:0">芯片/模组/开发板厂把 BSP/SDK 随硬件交付，OS 成本折进 BOM；设备厂用 Yocto/Buildroot/Ubuntu Core/openEuler Embedded 做产品化。收入来自芯片/模组、板卡、整机、OTA/设备管理、远程运维、云、功能安全/车规认证、长期供货。</p></div>
+      </div>
+
+      <div class="chart-title"><h3>九种收费方式：一张表看清谁付钱</h3><span>收费模型统一放在本章，第二章不再重复</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>场景</th><th>Linux 的形态</th><th>谁付钱</th><th>计价单位</th><th>续费/收入逻辑</th></tr></thead>
+          <tbody>
+            <tr><td>手机/移动</td><td>Android（Linux 内核）</td><td>手机厂/芯片厂；Google 通过 GMS/Play</td><td>随整机/应用抽成/广告</td><td>硬件换机 + 应用生态；OS 不单独收费</td></tr>
+            <tr><td>桌面/政企</td><td>Ubuntu/麒麟/UOS/Deepin</td><td>政企/整机厂/用户</td><td>按席位/授权/支持</td><td>订阅/支持/迁移；政策驱动</td></tr>
+            <tr><td>服务器/云</td><td>RHEL/Ubuntu/SUSE/openEuler/Anolis</td><td>企业/云厂商</td><td>按节点/年、按小时</td><td>订阅/支持/合规/云计量</td></tr>
+            <tr><td>HPC/AI</td><td>Linux + GPU/NPU 栈</td><td>超算中心/云/AI 实验室</td><td>按集群/加速卡/支持</td><td>集群集成/支持/软件栈</td></tr>
+            <tr><td>汽车</td><td>Linux 座舱/ADAS + RTOS 安全岛</td><td>车企/Tier1/芯片厂</td><td>按项目/BSP/认证</td><td>车型生命周期/OTA/长期供货</td></tr>
+            <tr><td>工业/机器人</td><td>Linux + PREEMPT_RT/Xenomai + PLC/RTOS</td><td>设备厂/集成商</td><td>按项目/设备/支持</td><td>行业方案/认证/现场服务</td></tr>
+            <tr><td>网络/电信</td><td>SONiC/OpenWrt/电信云 Linux</td><td>运营商/设备商/云</td><td>按设备/合同/服务</td><td>解耦/集成/长期支持</td></tr>
+            <tr><td>边缘/消费/IoT</td><td>OpenWrt/Yocto/Ubuntu Core/openEuler Embedded</td><td>OEM/运营商/云</td><td>按设备/OTA/云</td><td>硬件 BOM + 设备管理/云服务</td></tr>
+            <tr><td>遗留/迁移</td><td>RHEL/Ubuntu/CentOS 替代/延长支持</td><td>金融/政府/制造</td><td>按节点/年、项目</td><td>延长支持/迁移/合规</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout teal" style="margin-top:12px"><svg class="icon"><use href="#i-check"/></svg><div><b>结论：</b>设备量最大 ≠ OS 收入最大。移动/嵌入式是“硬件带 OS、生态/服务赚钱”；服务器/云/合规是“卖生命周期和责任”。两种模式不能用一个“Linux 市场份额”概括。</div></div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>预算科目：客户的钱到底花在哪</h3><span>第 2 章市场测算的预算侧底稿</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>预算科目</th><th>客户买什么</th><th>典型付费方式</th><th>主要受益者</th></tr></thead>
+          <tbody>
+            <tr><td>硬件/OEM 预装</td><td>整机、板卡、BSP、驱动适配、预装 OS</td><td>含在硬件报价/一次性</td><td>整机厂、ODM、OSV</td></tr>
+            <tr><td>OS 订阅/授权</td><td>生命周期、CVE 回填、认证、ABI 稳定</td><td>按节点/年、按 CPU</td><td>Red Hat、SUSE、Canonical、OSV</td></tr>
+            <tr><td>支持服务</td><td>24×7、现场、迁移、调优、故障响应</td><td>按年/按项目</td><td>OSV、SI、云厂商</td></tr>
+            <tr><td>合规/安全</td><td>FIPS/CIS/STIG/等保/车规、SBOM、审计</td><td>认证费/年度订阅</td><td>OSV、安全厂商</td></tr>
+            <tr><td>迁移/集成</td><td>CentOS/VMware/Unix 替换、应用适配</td><td>项目制</td><td>SI、OSV、咨询</td></tr>
+            <tr><td>云资源/镜像</td><td>云主机、托管 K8s、镜像市场、按小时 OS</td><td>按量/云市场</td><td>云厂商、Canonical</td></tr>
+            <tr><td>自研 OS 项目</td><td>定制发行版、行业 BSP、私有补丁</td><td>一次性/人力外包</td><td>OSV、集成商</td></tr>
+            <tr><td>安全/运维软件</td><td>补丁管理、可观测、备份、集中管控</td><td>订阅/按设备</td><td>独立软件商、OSV</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="deep-note" style="margin-top:12px">这张表是第 2 章市场测算的“预算侧”底稿；第 2 章不再重复收费方式和预算科目，只测算服务器/云这一格的可比收入。</p>
+      <div class="chart-title" style="margin-top:24px"><h3>三类买方：钱从哪个口袋出</h3><span>同一套 OS，不是同一个生意</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>买方类型</th><th>主要流出科目</th><th>付费对象</th><th>典型选择</th></tr></thead>
+          <tbody>
+            <tr><td>互联网 / 初创</td><td>“零授权”优先，钱花在人力与云资源</td><td>几乎不为 OS 本身付费；为云镜像性能与招人便利买单</td><td>Ubuntu LTS、云厂商定制镜像（Alinux/TencentOS）、Rocky/Alma</td></tr>
+            <tr><td>金融 / 政企核心系统</td><td>订阅 + 服务采购 + 合规预算</td><td>责任转移、认证矩阵、长期维护</td><td>RHEL Premium、麒麟/统信商业发行版、openEuler OSV 版</td></tr>
+            <tr><td>智算 / 超节点</td><td>硬件预算 + 系统效率优化</td><td>集群通信、内存池化、KV Cache 等系统层增值</td><td>预装欧拉的整机、HopeOS V26、定制内核</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="deep-note" style="margin-top:10px">同一套 OS，卖给互联网客户和金融客户不是同一个生意：前者买“便宜/云镜像”，后者买“责任/认证”，智算客户买“硬件+系统效率”。这决定了报价、渠道和支持边界。</p>
+
+      <div class="callout" style="margin-top:12px"><svg class="icon"><use href="#i-info"/></svg><div><b>对自研 OS 的启示：</b>移动/嵌入式不要指望“卖 OS 拷贝”；把 BSP、OTA、设备管理、云、认证做成收费点，OS 作为硬件/服务的底座。</div></div>
+    </section>
+
+    <section class="section" id="market">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-kicker">MARKET SPACE &amp; SCENARIO BOUNDARIES</div>
+          <h2>市场空间：装机覆盖很广，收入却集中在少数收费场景</h2>
+          <p>嵌入式/移动设备是 Linux 最大的装机基座，但 OS 收入不等于设备量；服务器/云/合规/支持是更可测算的软件池。收费方式、移动/嵌入式和预算科目已在 1.4 统一拆解；本章不重复商业模型，只测算服务器/云收入池并划清场景边界。</p>
+        </div>
+      </div>
+
+      <nav class="chapter-outline" aria-label="第二章结构">
+        <span class="co-label">本章结构</span>
+        <a href="#market-all"><b>02.1</b>收入池</a>
+        <a href="#market-scenario"><b>02.2</b>场景边界</a>
+      </nav>
+
+      <div class="chart-title" data-num="02.1"><h3 id="market-all">服务器/云：可比收入池</h3><span>只测这一格，不重复收费模型</span></div>
+      <p class="chart-sub" style="max-width:1000px">九种收费方式、移动/嵌入式、预算科目已经在 1.4 拆解；这里只回答“服务器/云 OS 软件收入有多大”，不再重复“谁付钱、怎么收费”。</p>
+      <div class="callout" style="margin-bottom:12px"><svg class="icon"><use href="#i-info"/></svg><div><b>口径：</b>除非特别说明，本章所有市场数字都只指服务器/云 OS 软件收入，不是 Linux 全部经济；移动/嵌入式/汽车/工业只作为覆盖边界，不并入这个收入池。</div></div>
+      <div class="chart-title" style="margin-top:26px"><h3>服务器/云：存量池基准</h3><span>本章唯一可比的软件收入池</span></div>
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <div class="chart-title"><h3>服务器 OS 市场规模</h3><span>亿美元</span></div>
+          <p class="chart-sub">2025 → 2034，CAGR 6.4%；Linux 收入 CAGR 约 11%。</p>
+          <div class="market-compare">
+            <div class="mbar">
+              <span class="val">167.6</span>
+              <div class="col" style="height:57%"></div>
+              <span class="lbl">2025</span>
+            </div>
+            <div class="mbar">
+              <span class="val">292.9</span>
+              <div class="col alt" style="height:100%"></div>
+              <span class="lbl">2034E</span>
+            </div>
+          </div>
+          <div class="market-axis"><span>0</span><span>第三方建模，口径见来源</span><span>300</span></div>
+          <p class="market-note">2025 年 Windows Server 约 52% 价值份额，Linux 约 35%，Unix/其他约 13%。</p>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-title"><h3>Linux 收入价值份额</h3><span>2025 → 2034</span></div>
+          <p class="chart-sub">不是装机份额，也不是工作负载份额；是按服务器 OS 收入价值计。</p>
+          <div class="donut-grid">
+            <div class="donut-wrap">
+              <div class="donut"><span>35%</span></div>
+              <b>2025</b><small>约 58.7 亿美元</small>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut future"><span>51.3%</span></div>
+              <b>2034E</b><small>Windows 相应下降</small>
+            </div>
+          </div>
+          <p class="market-note">Linux 装机多、单价低、免费/云/OEM 占比高，所以收入份额低于工作负载份额。</p>
+        <div class="callout" style="margin-top:10px"><svg class="icon"><use href="#i-info"/></svg><div><b>口径提醒：</b>同一市场因“是否含云 OS、是否含服务、是否只算商业发行版”会出现数倍差异（部分机构给出 264.1 亿等更宽口径）；本报告统一采用服务器 OS 软件收入口径，其他口径只作参考，不混用。</div></div>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="margin-top:16px">
+        <div class="chart-title"><h3>Linux 的“存在感”：不同口径的工作负载份额</h3><span>2026-11/12</span></div>
+        <p class="chart-sub">这张图不是同一个市场，而是说明：Linux 已经渗透到从超算、Web、移动到底座的各个层面。</p>
+        <div class="workload-list">
+          <div class="bar-row"><span class="bar-label">TOP500 超算</span><div class="bar-track"><div class="bar-fill" style="width:100%;--bar-color:var(--teal)"></div></div><span class="bar-value">500/500</span></div>
+          <div class="bar-row"><span class="bar-label">公有云工作负载</span><div class="bar-track"><div class="bar-fill" style="width:90%;--bar-color:var(--amber-2)"></div></div><span class="bar-value">&gt;90%*</span></div>
+          <div class="bar-row"><span class="bar-label">移动 Android</span><div class="bar-track"><div class="bar-fill" style="width:72.06%;--bar-color:var(--blue)"></div></div><span class="bar-value">72.06%</span></div>
+          <div class="bar-row"><span class="bar-label">Web 服务器</span><div class="bar-track"><div class="bar-fill" style="width:64.7%;--bar-color:var(--teal-2)"></div></div><span class="bar-value">64.7%</span></div>
+          <div class="bar-row"><span class="bar-label">桌面 Linux</span><div class="bar-track"><div class="bar-fill" style="width:6.12%;--bar-color:var(--rose)"></div></div><span class="bar-value">6.12%</span></div>
+        </div>
+        <p class="chart-note">* 公有云为业界普遍估计，无统一权威口径；Android 为 Linux 内核衍生，不计入商业 Linux 发行版收入。桌面/移动/服务器不可直接相加。</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card pad">
+          <span class="badge info">现状</span>
+          <h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">高度集中</h3>
+          <p class="small muted" style="margin:0">Microsoft、Red Hat、IBM、SUSE、Oracle 合计约 89% 的服务器 OS 收入；云厂商 Linux 正在用“免费 + 云集成”压缩传统订阅。</p>
+        </div>
+        <div class="card pad">
+          <span class="badge mid">驱动</span>
+          <h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">EOL + AI + 替代</h3>
+          <p class="small muted" style="margin:0">CentOS/Ubuntu 旧版/Windows 10/VMware 替代带来迁移；AI 集群、边缘、汽车、RISC-V 带来新增量。</p>
+        </div>
+        <div class="card pad">
+          <span class="badge high">机会</span>
+          <h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">价值迁移</h3>
+          <p class="small muted" style="margin:0">从 per-socket 订阅转向云计量、OEM、嵌入式、合规、AI 基础设施；纯 OS 收入来源约 55–65 亿美元。</p>
+        </div>
+      </div>
+
+      <details class="deep">
+        <summary>查看市场测算与厂商收入校验（不可简单相加）</summary>
+        <div class="deep-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>口径</th><th>2025 金额</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>服务器 OS 市场</td><td>167.6 亿美元</td><td>第三方建模，含 Windows/Linux/Unix</td></tr>
+                <tr><td>五家财报口径归因合计</td><td>145.15 亿美元</td><td>Microsoft、IBM（Red Hat + Infrastructure）、麒麟、麒麟信安等归因后的服务器 OS 部分</td></tr>
+                <tr><td>其他厂商池</td><td>22.45 亿美元</td><td>含 SUSE、Oracle、Canonical、CIQ、TuxCare、统信、华为、HPE 等；不能与下表逐项相加</td></tr>
+                <tr><td>Linux 服务器 OS 价值</td><td>约 58.7 亿美元</td><td>167.6 亿 × 35%，建模值</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>厂商/产品</th><th>收入/口径</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>IBM Hybrid Cloud（Red Hat）</td><td>73.27 亿美元（2025）</td><td>含 RHEL/OpenShift/Ansible/AI，不是纯 OS</td></tr>
+                <tr><td>Canonical</td><td>约 3.45 亿美元（2025）</td><td>1,342 人，净利润约 2,280 万美元</td></tr>
+                <tr><td>SUSE</td><td>约 6.58 亿美元（FY22）</td><td>最后一次完整披露；SLES 为主</td></tr>
+                <tr><td>麒麟软件</td><td>人民币 16.32 亿元（2025）</td><td>基础软件收入，+13.47%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="deep-note">这些厂商数字只做“量级校验”，不能直接加总：Red Hat 含 OpenShift/AI，Canonical/SUSE 又包含在“其他厂商池”里。结论是区间：Linux 服务器 OS 可服务市场约 55–65 亿美元/年。</p>
+        </div>
+      </details>
+
+      <div class="callout teal" style="margin-top:28px"><svg class="icon"><use href="#i-check"/></svg><div><b>预算结构：</b>客户预算不是“买一个 OS license”，而是硬件/OEM、订阅、支持、合规、迁移、云资源、项目制、安全运维等科目的组合；定义和付费方式见 <b>1.4</b>，本章不再重复。</div></div>
+
+      <div class="chart-title" data-num="02.2" style="margin-top:28px"><h3 id="market-scenario">场景市场：Linux 的“边界扩张”</h3><span>覆盖边界，不能与服务器 OS 收入直接相加</span></div>
+      <p class="chart-sub" style="max-width:1000px">服务器 OS 的美元测算是“存量池”；场景市场看的是“Linux 又进入了哪些新边界”。各场景收费方式见 1.4；本节只判断 Linux 的角色、技术边界和增长。</p>
+
+      <div class="scenario-grid">
+        <article class="scenario-card">
+          <span class="sc-tag">成熟 · 绝对主场</span>
+          <h4>云与 AI 基础设施</h4>
+          <p>公有云/私有云宿主、容器节点、AI 训练/推理、数据湖、RDMA/CXL、机密虚机。GPU/NPU 驱动、K8s、CUDA/ROCm/CANN、DPDK/RDMA、io_uring、TDX/SEV-SNP 首发几乎都在 Linux。</p>
+          <ul><li>竞争：云厂商自研 Linux 把 OS 变成云价格/性能组件</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">成熟到成长 · 电信级</span>
+          <h4>5G 核心网 / NFV / Open RAN</h4>
+          <p>核心网、UPF、NFV、CU/DU、MEC。Linux 在容器化、DPDK/VPP、eBPF/XDP、PTP、SR-IOV/DPU 卸载、高可用上已经很强；L1/PHY 硬实时、射频调度仍常用 RTOS/DSP/FPGA。</p>
+          <ul><li>判断：Linux 推动“通用服务器 + 加速卡 + 编排”，不消灭 RTOS</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">早期到成长 · 大脑</span>
+          <h4>工业与机器人</h4>
+          <p>HMI/边缘网关、机器视觉、ROS 2、AGV/AMR、运动控制上位机。Linux 做感知/规划/推理/OTA；微秒级硬实时、功能安全、确定性运动控制仍靠 PREEMPT_RT + EtherCAT/TSN + 安全 PLC/RTOS。</p>
+          <ul><li>增量：人形机器人/具身智能，但安全认证是门槛</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">成长 · 混合关键</span>
+          <h4>汽车座舱 / ADAS</h4>
+          <p>座舱、ADAS 感知/融合、网关、OTA。常见 Hypervisor 同时跑 Linux 座舱/ADAS 和 RTOS/AUTOSAR 安全域；Linux 负责生态/算力，RTOS 负责仪表/刹车/转向等安全关键功能。</p>
+          <ul><li>判断：Linux 份额随软件定义汽车上升，但不替代安全岛</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">成熟但碎片 · 网关</span>
+          <h4>边缘 / 嵌入式</h4>
+          <p>边缘 AI 盒子、工业网关、零售/医疗/能源设备、路由器/NAS。Linux 负责网络/协议/容器/AI 推理/云连接；MCU/RTOS 负责传感器采样、电机控制、低功耗待机。</p>
+          <ul><li>判断：单设备 OS 收入低，价值在“设备云 + 服务”</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">政策驱动 · 生态</span>
+          <h4>桌面 / 政企</h4>
+          <p>政府/金融/教育/医疗办公、国产化替代。全球桌面 Linux 约 6.12%；国内由信创政策、整机预装、办公/外设/行业软件适配驱动。</p>
+          <ul><li>判断：政策周期性强，付费意愿低于服务器；护城河是生态/服务</li></ul>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sc-tag">成熟 · 100%</span>
+          <h4>HPC / 超算</h4>
+          <p>TOP500 500/500 运行 Linux；Slurm/PBS、并行文件系统、InfiniBand/RDMA、GPU/NPU。增量来自 AI/HPC 融合、CXL/内存池化、能效。</p>
+          <ul><li>判断：价值在“集群不是内核”</li></ul>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="data-table">
+          <thead><tr><th>场景</th><th>Linux 角色</th><th>渗透阶段</th><th>关键阻碍</th></tr></thead>
+          <tbody>
+            <tr><td>云/AI 基础设施</td><td>宿主/容器/AI 节点</td><td>成熟</td><td>云厂商自研、GPU 供应</td></tr>
+            <tr><td>5G 核心网/NFV</td><td>核心网/数据面</td><td>成熟到成长</td><td>认证/HA、专有设备</td></tr>
+            <tr><td>Open RAN/vRAN</td><td>CU/DU 控制面/部分数据面</td><td>成长</td><td>L1/PHY 硬实时、前传确定性</td></tr>
+            <tr><td>工业/机器人</td><td>大脑/边缘/ROS 2</td><td>早期到成长</td><td>硬实时、功能安全、现场服务</td></tr>
+            <tr><td>汽车座舱/ADAS</td><td>座舱/ADAS/网关</td><td>成长</td><td>安全认证、车规周期</td></tr>
+            <tr><td>边缘/嵌入式</td><td>网关/边缘 AI</td><td>成熟但碎片</td><td>单设备价值低、碎片化</td></tr>
+            <tr><td>桌面/政企</td><td>办公桌面</td><td>政策驱动</td><td>生态/外设/付费意愿</td></tr>
+            <tr><td>移动/Android</td><td>手机/平板内核</td><td>成熟巨大</td><td>商业发行版收入低</td></tr>
+            <tr><td>消费/网络</td><td>路由/电视/IoT/网关</td><td>成熟碎片</td><td>单设备价值低、碎片化</td></tr>
+            <tr><td>HPC/超算</td><td>集群节点</td><td>成熟</td><td>预算周期、能效</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card pad" style="margin-top:16px">
+        <div class="chart-title"><h3>硬实时的“阶梯”：Linux 能到哪一层</h3><span>软实时 → 有界时延 → 硬实时 → 认证</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>层级</th><th>典型场景</th><th>技术手段</th><th>Linux 的位置</th></tr></thead>
+            <tbody>
+              <tr><td>软实时</td><td>Web/云/桌面</td><td>CFS/EEVDF、普通内核</td><td>主场；延迟“尽力而为”</td></tr>
+              <tr><td>准实时/有界时延</td><td>工业控制、机器人、vRAN、车载</td><td>PREEMPT_RT、CPU 隔离、线程化 IRQ、优先级继承、PTP</td><td>可做到百微秒级尾延迟，但需调优/验证</td></tr>
+              <tr><td>硬实时</td><td>电机控制、安全气囊、射频 PHY</td><td>RTOS/安全 MCU/FPGA、专用调度器</td><td>Linux 通常不做；由 RTOS/安全岛承担</td></tr>
+              <tr><td>认证硬实时</td><td>ISO 26262、DO-178C、IEC 61508</td><td>认证 RTOS、形式化/证据、工具链</td><td>Linux 本身不直接认证；可作非安全分区</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="matrix-note"><b>结论：</b>Linux 已经能“搞定”电信核心网/NFV/Open RAN 的 CU/DU 控制面、工业边缘、机器人“大脑”、车载座舱/ADAS；但“硬实时 + 功能安全”的最后一层，仍需要 RTOS/安全岛/专用硬件。把 Linux 说成“万能 RTOS”是过度承诺；把 Linux 说成“只能做服务器”是低估。</p>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>各场景边界：Linux 能搞定什么 / 仍需什么</h3><span>技术边界，不是收入预测</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>场景</th><th>Linux 现在能搞定</th><th>仍需专用 RTOS / 硬件</th><th>关键验证指标</th></tr></thead>
+          <tbody>
+            <tr><td>电信 vRAN</td><td>控制面虚拟化、核心网、L2/L3 调度、边缘容器化</td><td>L1 极短时序、前传确定性；需 FPGA/加速卡</td><td>cyclictest Max、前传时延预算（数十 μs）</td></tr>
+            <tr><td>工业运动控制</td><td>250 μs–1 ms 控制环、CNC 插补、数据采集、HMI</td><td>电网保护、硬时限联锁、SIL3/4 认证系统</td><td>最坏情况延迟、抖动、故障恢复</td></tr>
+            <tr><td>机器人</td><td>ROS 2 节点通信、感知融合、导航、非安全级运动控制</td><td>医疗手术、协作机器人的功能安全认证部分</td><td>混合关键性隔离、DDS 实时性</td></tr>
+            <tr><td>车载</td><td>座舱、智驾域感知规划、网关、AUTOSAR AP 载体</td><td>制动/转向等 ASIL-D 安全域；QNX/AUTOSAR CP</td><td>ISO 26262 认证、确定性中断</td></tr>
+            <tr><td>航空/国防</td><td>非安全关键任务计算、地面站、仿真</td><td>飞控、航电；DO-178C 认证路径</td><td>形式化验证、认证证据链</td></tr>
+            <tr><td>AI 智算</td><td>异构算力调度、KV Cache、PD 分离、Agent 沙箱、混部 QoS</td><td>无既有 RTOS 对手；瓶颈在互连与内存带宽</td><td>TTFT/TPOT、集群通信占比、显存隔离</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">这张表是“场景边界”，不是收入预测：Linux 吃掉的是控制面/生态/数据面，硬实时/安全关键仍由 RTOS、安全岛、专用硬件承担。</p>
+    </section>
+
+    <section class="section" id="kernel">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-kicker">KERNEL EVOLUTION</div>
+          <h2>内核演进：上游、厂商、社区</h2>
+          <p>先看今天的内核能做什么，再看过去三年真正改变了什么，最后看这些变化是谁做的、怎么验证。证据分三层：<b>U</b> 上游已合入、<b>V</b> 厂商公开树可定位到文件/函数、<b>P</b> 只有官方文档/发布会，标记“产品级，待验证”。</p>
+        </div>
+      </div>
+
+      <nav class="chapter-outline" aria-label="第三章结构">
+        <span class="co-label">本章结构</span>
+        <a href="#kernel-arch"><b>03.1</b>能力与跃迁</a>
+        <a href="#kernel-arch-map"><b>03.1.2</b>分层架构图</a>
+        <a href="#kernel-value"><b>03.1.3</b>重量级增强×产业价值</a>
+        <a href="#vendors"><b>03.2</b>厂商</a>
+        <a href="#cn-contrib"><b>03.2.1</b>国内大厂贡献深潜</a>
+        <a href="#kernel-community"><b>03.3</b>社区</a>
+        <a href="#kernel-evidence"><b>03.4</b>证据</a>
+      </nav>
+
+      <div class="chart-title" data-num="03.1"><h3 id="kernel-arch">能力地图：2026 年的 Linux 内核能做什么</h3><span>先建立直觉，再看具体版本</span></div>
+      <p class="chart-sub" style="max-width:1000px">讨论“内核增强了什么”，不能只列 feature。先按能力域判断：哪些今天可以上生产，哪些只是厂商回填/实验，哪些根本不该让 Linux 硬扛。</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>能力域</th><th>今天的状态</th><th>代表能力</th><th>主要缺口</th></tr></thead>
+          <tbody>
+            <tr><td>调度/实时</td><td>主线可用；sched_ext 生态早期</td><td>EEVDF、sched_ext、PREEMPT_RT、proxy execution</td><td>硬实时仍受 IRQ/固件/认证限制；sched_ext 回归门槛高</td></tr>
+            <tr><td>内存</td><td>主线成熟；CXL 依赖硬件</td><td>MGLRU、DAMON、SLUB sheaves、dmem cgroup、CXL 分层</td><td>多租户页缓存/内存 tier 策略仍要逐场景调</td></tr>
+            <tr><td>IO/存储</td><td>主线成熟；新接口扩散中</td><td>io_uring、iomap、FUSE io_uring、dm-pcache</td><td>老文件系统/驱动适配不一致；安全审计复杂</td></tr>
+            <tr><td>网络</td><td>主线成熟；云场景优化快</td><td>UDP RX 扩展、PSP、XDP/eBPF、NetKit</td><td>加密/卸载依赖网卡；可编程数据面人才少</td></tr>
+            <tr><td>隔离/安全</td><td>主线增强；机密计算依赖硬件</td><td>mseal、fchroot/failfs、Landlock、BPF LSM、TDX/SEV-SNP</td><td>认证、密钥、运维体系不成熟</td></tr>
+            <tr><td>虚拟化/异构</td><td>部分主线；厂商 BSP 多</td><td>CXL、SR-IOV、GPU/NPU、Rust 驱动</td><td>新芯片使能滞后；厂商绑定</td></tr>
+            <tr><td>可观测/可编程</td><td>主线成熟</td><td>eBPF、ftrace/perf、sched_ext</td><td>工具链/人才门槛高；生产准入缺标准</td></tr>
+            <tr><td>硬件使能</td><td>多架构可用</td><td>ARM64、RISC-V、LoongArch、Apple/Qualcomm</td><td>板级 BSP/固件差异大；上游化不均</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.1.2" style="margin-top:24px"><h3 id="kernel-arch-map">内核分层架构：增强模块落在哪一层</h3><span>八层子系统 · 颜色对应厂商</span></div>
+      <p class="chart-sub" style="max-width:1000px">谈“内核增强”必须先定位层级。下图把 Linux 内核分为八层，用颜色标注各家增强的落点。<b>同一项增强常常跨多层</b>——例如腾讯 RUE 同时涉及调度、内存、网络、IO 四层，这是理解内核改动的关键。</p>
+      <div class="card pad" style="padding:10px;margin-bottom:14px;overflow:auto"><svg style="width:100%;height:auto;display:block" viewBox="0 0 1240 880" role="img" aria-label="Linux内核分层架构与增强模块落点">
+      <rect x="0" y="0" width="1240" height="880" style="fill:var(--card)"/>
+      <g style="font-family:'PingFang SC','Microsoft YaHei',sans-serif">
+        <text x="24" y="26" style="font-size:12.5px;font-weight:700;fill:var(--ink)">左侧＝内核子系统层；右侧＝该层的上游能力与厂商增强落点。箭头表示数据/调用流向。</text>
+        <g font-size="10px">
+          <rect x="24" y="42" width="12" height="12" rx="2" style="fill:var(--viz-series-1)"/><text x="42" y="52" style="fill:var(--ink2)">腾讯 TencentOS / OpenCloudOS</text>
+          <rect x="238" y="42" width="12" height="12" rx="2" style="fill:var(--viz-series-2)"/><text x="256" y="52" style="fill:var(--ink2)">阿里 / 龙蜥 ANCK</text>
+          <rect x="408" y="42" width="12" height="12" rx="2" style="fill:var(--viz-series-4)"/><text x="426" y="52" style="fill:var(--ink2)">华为 / openEuler OLK</text>
+          <rect x="588" y="42" width="12" height="12" rx="2" style="fill:var(--viz-series-3)"/><text x="606" y="52" style="fill:var(--ink2)">统信 / 麒麟 / 车厂</text>
+        </g>
+
+        <g>
+          <rect x="24" y="68" width="220" height="62" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="90" style="font-size:12px;font-weight:700;fill:var(--ink)">① 系统调用 / ABI 层</text>
+          <text x="36" y="110" style="font-size:10px;fill:var(--muted)">syscalls · kABI · seccomp</text>
+          <text x="36" y="124" style="font-size:10px;fill:var(--muted)">glibc / 容器运行时接口</text>
+          <rect x="260" y="68" width="956" height="62" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="88" style="font-size:10.5px;fill:var(--ink2)">RHEL 的核心工作就在这一层：<tspan style="font-weight:700">kABI 冻结</tspan> —— 保证第三方驱动与二进制应用在 10 年生命周期内不因内核升级而重编译。</text>
+          <text x="274" y="108" style="font-size:10.5px;fill:var(--viz-series-4)">openEuler：Makefile.oever 增加 OPENEULER_RELEASE 宏写入 version.h，供 out-of-tree 驱动识别具体内核版本（hulk inclusion）。</text>
+          <text x="274" y="124" style="font-size:10px;fill:var(--muted)">代码锚点：Makefile.oever · include/generated/version.h</text>
+        </g>
+
+        <g>
+          <rect x="24" y="140" width="220" height="92" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="162" style="font-size:12px;font-weight:700;fill:var(--ink)">② 进程调度层</text>
+          <text x="36" y="182" style="font-size:10px;fill:var(--muted)">kernel/sched/</text>
+          <text x="36" y="198" style="font-size:10px;fill:var(--muted)">EEVDF(CFS) · RT · DL</text>
+          <text x="36" y="214" style="font-size:10px;fill:var(--muted)">sched_ext(BPF) · SCHED_EXT</text>
+          <rect x="260" y="140" width="956" height="92" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="160" style="font-size:10.5px;fill:var(--viz-series-1);font-weight:700">腾讯 BT 调度类：</text><text x="378" y="160" style="font-size:10.5px;fill:var(--ink2)">独立于 CFS 的新调度层级，排在 CFS 之后；上层队列有任务时下层立即让出 CPU，实现毫秒级绝对抢占。</text>
+          <text x="274" y="180" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler sched_ext：</text><text x="388" y="180" style="font-size:10.5px;fill:var(--ink2)">把 6.12 的 sched_ext 回移到 6.6；补丁序列 452 个，含 NUMA/LLC 感知、core-sched 支持与 kABI 适配。</text>
+          <text x="274" y="200" style="font-size:10.5px;fill:var(--viz-series-2);font-weight:700">阿里 ANCK CAS：</text><text x="374" y="200" style="font-size:10.5px;fill:var(--ink2)">缓存感知调度（cache-aware scheduling），先回合 19 个上游前置补丁再合入特性主体。</text>
+          <text x="274" y="220" style="font-size:10px;fill:var(--muted)">代码锚点：kernel/sched/ext.c · include/linux/sched/ext.h · kernel/Kconfig.preempt · kernel/sched/core.c</text>
+        </g>
+
+        <g>
+          <rect x="24" y="242" width="220" height="86" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="264" style="font-size:12px;font-weight:700;fill:var(--ink)">③ 内存管理层</text>
+          <text x="36" y="284" style="font-size:10px;fill:var(--muted)">mm/ · 伙伴系统 · slab</text>
+          <text x="36" y="300" style="font-size:10px;fill:var(--muted)">THP/large folio · 页缓存</text>
+          <text x="36" y="316" style="font-size:10px;fill:var(--muted)">MGLRU · Swap Table(6.18)</text>
+          <rect x="260" y="242" width="956" height="86" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="262" style="font-size:10.5px;fill:var(--viz-series-2);font-weight:700">阿里 ANCK：</text><text x="358" y="262" style="font-size:10.5px;fill:var(--ink2)">Memcg Exstat、快速 OOM、页表页回收、slab lockless shrink、Async fork、duptext(large folio)、THP align。</text>
+          <text x="274" y="282" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler：</text><text x="352" y="282" style="font-size:10.5px;fill:var(--ink2)">可编程页缓存(ModelFS)、64K 内核、内核多副本(NUMA 跨节点访存)、灵衢统一内存池。</text>
+          <text x="274" y="302" style="font-size:10.5px;fill:var(--viz-series-1);font-weight:700">腾讯悟净：</text><text x="352" y="302" style="font-size:10.5px;fill:var(--ink2)">内存多级卸载；RUE 用全局预留 + 分级回收 + pagecache 隔离实现高低优内存行为分离。</text>
+          <text x="274" y="320" style="font-size:10px;fill:var(--muted)">代码锚点：mm/ · include/linux/mm.h · kernel/sched/stats.c(CONFIG_CGROUP_SLI)</text>
+        </g>
+
+        <g>
+          <rect x="24" y="338" width="220" height="70" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="360" style="font-size:12px;font-weight:700;fill:var(--ink)">④ VFS / 文件系统</text>
+          <text x="36" y="380" style="font-size:10px;fill:var(--muted)">fs/ · ext4 · XFS · EROFS</text>
+          <text x="36" y="396" style="font-size:10px;fill:var(--muted)">FUSE · io_uring · bounce</text>
+          <rect x="260" y="338" width="956" height="70" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="358" style="font-size:10.5px;fill:var(--viz-series-3);font-weight:700">统信 V25：</text><text x="354" y="358" style="font-size:10.5px;fill:var(--ink2)">XFS 内核态元数据在线自愈；智能自适应页面缓存与预取；磐石 2.0 核心不可变 + 差分更新。</text>
+          <text x="274" y="378" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler：</text><text x="352" y="378" style="font-size:10.5px;fill:var(--ink2)">FUSE 支持 io_uring；EROFS 相同内容页缓存共享（优麒麟 26.10 实验特性）；pagecache 故障防扩散。</text>
+          <text x="274" y="396" style="font-size:10px;fill:var(--muted)">代码锚点：fs/ · fs/fuse/ · fs/erofs/</text>
+        </g>
+
+        <g>
+          <rect x="24" y="418" width="220" height="86" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="440" style="font-size:12px;font-weight:700;fill:var(--ink)">⑤ 网络协议栈</text>
+          <text x="36" y="460" style="font-size:10px;fill:var(--muted)">net/ · TCP/IP · XDP</text>
+          <text x="36" y="476" style="font-size:10px;fill:var(--muted)">eBPF · SMC · MPTCP</text>
+          <text x="36" y="492" style="font-size:10px;fill:var(--muted)">sockmap · RPS</text>
+          <rect x="260" y="418" width="956" height="86" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="438" style="font-size:10.5px;fill:var(--viz-series-2);font-weight:700">阿里 ANCK SMC：</text><text x="386" y="438" style="font-size:10.5px;fill:var(--ink2)">自研共享内存通信补丁（eRDMA、SMCv2、CQ 优化、Write-with-Imm）；TCP-RT 实时监控；回合 virtio-net xdp zerocopy。</text>
+          <text x="274" y="458" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler：</text><text x="352" y="458" style="font-size:10.5px;fill:var(--ink2)">网络多路径 RPS 增强（NUMA/Cluster 亲和）、sockmap 同主机 TCP 加速、HiSock、NetKit eBPF 治理、MPTCP 同步。</text>
+          <text x="274" y="478" style="font-size:10.5px;fill:var(--viz-series-1);font-weight:700">腾讯 RUE：</text><text x="352" y="478" style="font-size:10.5px;fill:var(--ink2)">按优先级体系实现网络带宽快速抢占——高优任务 1 秒内拿回带宽，传统方案需十几秒以上。</text>
+          <text x="274" y="496" style="font-size:10px;fill:var(--muted)">代码锚点：net/ · net/mptcp/ · net/smc/ · include/linux/sched/ext.h(EXT_GROUP_SCHED 带宽回调)</text>
+        </g>
+
+        <g>
+          <rect x="24" y="514" width="220" height="70" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="536" style="font-size:12px;font-weight:700;fill:var(--ink)">⑥ 块 I/O 与存储</text>
+          <text x="36" y="556" style="font-size:10px;fill:var(--muted)">block/ · BFQ · io_uring</text>
+          <text x="36" y="572" style="font-size:10px;fill:var(--muted)">blk-iocost · writeback</text>
+          <rect x="260" y="514" width="956" height="70" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="534" style="font-size:10.5px;fill:var(--viz-series-1);font-weight:700">腾讯 RUE：</text><text x="352" y="534" style="font-size:10.5px;fill:var(--ink2)">BFQ 调度器 + 动态 writeback 抑制，按历史读写比例调整带宽分配；有效带宽利用率提升 30%—90%（厂商口径）。</text>
+          <text x="274" y="554" style="font-size:10.5px;fill:var(--viz-series-2);font-weight:700">阿里 ANCK：</text><text x="372" y="554" style="font-size:10.5px;fill:var(--ink2)">cgroup writeback、blk-iocost 权重限速、JBD2 锁代理执行、IO hang 检测。</text>
+          <text x="274" y="574" style="font-size:10px;fill:var(--muted)">代码锚点：block/ · block/bfq-iosched.c · fs/jbd2/</text>
+        </g>
+
+        <g>
+          <rect x="24" y="594" width="220" height="86" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="616" style="font-size:12px;font-weight:700;fill:var(--ink)">⑦ 设备驱动层</text>
+          <text x="36" y="636" style="font-size:10px;fill:var(--muted)">drivers/ · 网卡 · GPU/NPU</text>
+          <text x="36" y="652" style="font-size:10px;fill:var(--muted)">RDMA · IOMMU · IRQ</text>
+          <text x="36" y="668" style="font-size:10px;fill:var(--muted)">中断线程化(CONFIG_PREEMPT_RT)</text>
+          <rect x="260" y="594" width="956" height="86" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="614" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler SHCA：</text><text x="382" y="614" style="font-size:10.5px;fill:var(--ink2)">新增驱动支持 Sugon scaleFabric 1380 系列 InfiniBand RDMA HCA（OLK-6.6 / x86_64）。</text>
+          <text x="274" y="634" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler UMMU/UDMA：</text><text x="404" y="634" style="font-size:10.5px;fill:var(--ink2)">新增获取 UMMU tid file 的 API；UDMA 异步释放适配（近期 PR !31777 / !31794）。</text>
+          <text x="274" y="654" style="font-size:10.5px;fill:var(--viz-series-1);font-weight:700">腾讯 qGPU：</text><text x="356" y="654" style="font-size:10.5px;fill:var(--ink2)">驱动层 GPU 算力/显存强隔离，近零损耗虚拟化；RUE 还可单独配置关键中断线程的优先级。</text>
+          <text x="274" y="672" style="font-size:10px;fill:var(--muted)">代码锚点：drivers/infiniband/hw/ · drivers/iommu/ · kernel/irq/manage.c · kernel/irq/</text>
+        </g>
+
+        <g>
+          <rect x="24" y="690" width="220" height="78" rx="6" style="fill:var(--chip);stroke:var(--line)"/>
+          <text x="36" y="712" style="font-size:12px;font-weight:700;fill:var(--ink)">⑧ 架构层 arch/</text>
+          <text x="36" y="732" style="font-size:10px;fill:var(--muted)">x86_64 · arm64 · riscv</text>
+          <text x="36" y="748" style="font-size:10px;fill:var(--muted)">loongarch · ARCH_SUPPORTS_RT</text>
+          <rect x="260" y="690" width="956" height="78" rx="6" style="fill:#faf6ee;stroke:#ecdcbf"/>
+          <text x="274" y="715" style="font-size:10.5px;fill:var(--viz-series-2);font-weight:700">龙蜥 RISC-V：</text><text x="368" y="715" style="font-size:10.5px;fill:var(--ink2)">SV32/39/48/57 多级页表、HugeTLB 与 NAPOT 大页、SBI v2.0 中断响应优化；1500+ 内核补丁。</text>
+          <text x="274" y="740" style="font-size:10.5px;fill:var(--viz-series-4);font-weight:700">openEuler：</text><text x="352" y="740" style="font-size:10.5px;fill:var(--ink2)">多架构同源交付（x86 / ARM / LoongArch / RISC-V）；PREEMPT_RT 主线支持 x86_64/ARM64/RISC-V。</text>
+          <text x="274" y="762" style="font-size:10px;fill:var(--muted)">代码锚点：arch/riscv/ · arch/arm64/（LoongArch 为上游支持的架构名，非本报告分析对象）</text>
+        </g>
+
+        <rect x="24" y="782" width="1192" height="82" rx="6" style="fill:#eef4f8;stroke:var(--accent2)"/>
+        <text x="40" y="804" style="font-size:11.5px;font-weight:700;fill:var(--ink)">读图要点（三条）：</text>
+        <text x="40" y="823" style="font-size:11px;fill:var(--ink2)">1. 上游已吸收的部分（EEVDF、sched_ext、PREEMPT_RT、Swap Table、签名 BPF）不再构成厂商壁垒，厂商主要通过 backport 让旧基线获得这些能力。</text>
+        <text x="40" y="841" style="font-size:11px;fill:var(--ink2)">2. 真正的增量集中在三处：跨资源协同（腾讯 RUE 的 CPU/网络/IO/内存四维抢占）、新硬件语义（灵衢超节点、qGPU、SHCA RDMA）、新负载语义（KV Cache、Agent 沙箱）。</text>
+        <text x="40" y="857" style="font-size:11px;fill:var(--ink2)">3. 同一特性跨多层：例如 RUE 同时动了调度层、网络层、块 I/O 层与内存层；只列特性名不标层级，就无法判断改动深度与维护成本。</text>
+      </g>
+    </svg></div>
+
+      <div class="chart-title" data-level="3" data-num="03.1.3" style="margin-top:24px"><h3 id="sec-03-1-3">六个架构级变化：不是 feature，是“内核怎么工作”变了</h3><span>按影响排序，不按 patch 数量</span></div>
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="card pad"><span class="badge high">01 · 调度</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">CFS → EEVDF → sched_ext</h3><p class="small muted" style="margin:0">EEVDF 6.6 成为默认；sched_ext 6.12 允许 BPF 注册调度器；7.3 补 cgroup 子调度器。云/混部可以在不 fork 内核的情况下做场景策略。边界：watchdog、rescue、热插拔、回归。</p></div>
+        <div class="card pad"><span class="badge high">02 · 实时</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">PREEMPT_RT 进入 6.12 主线</h3><p class="small muted" style="margin:0">从 out-of-tree 补丁集变成 <code>CONFIG_PREEMPT_RT</code>；工业/机器人/车载可用主线实时内核。边界：有界时延 ≠ 功能安全认证，固件/IRQ/隔离仍决定尾延迟。</p></div>
+        <div class="card pad"><span class="badge high">03 · 内存</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">LRU → 访问感知 + 分层</h3><p class="small muted" style="margin:0">MGLRU/DAMON 看访问模式；6.18 SLUB sheaves 优化小对象快路径；7.3 dmem cgroup 管 GPU VRAM；CXL 让内存出现 tier。边界：策略调参、硬件/驱动支持。</p></div>
+        <div class="card pad"><span class="badge high">04 · IO</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">io_uring 继续吞噬 syscall</h3><p class="small muted" style="margin:0">io_uring 扩展为通用异步执行面；FUSE io_uring 把用户态文件系统纳入；iomap 统一路径；dm-pcache 把 CXL/持久内存做缓存。边界：安全审计、老驱动、版本兼容。</p></div>
+        <div class="card pad"><span class="badge high">05 · 隔离/安全</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">namespace → 可验证沙箱/可信基</h3><p class="small muted" style="margin:0">mseal、fchroot/failfs、Landlock、BPF LSM、TDX/SEV-SNP；容器/沙箱/机密计算/多租户隔离增强。边界：认证、密钥、性能开销。</p></div>
+        <div class="card pad"><span class="badge high">06 · 异构</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">CPU 中心 → CXL/GPU/NPU/Rust</h3><p class="small muted" style="margin:0">CXL 池化内存/设备；SR-IOV/IOMMU 支持虚拟化；GPU/NPU 驱动进内核；7.4 的 Rust PCI SR-IOV。边界：上游化低，厂商 BSP 仍是主战场。</p></div>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.1.4" style="margin-top:26px"><h3 id="kernel-value">重量级增强：技术原理 × 工业产品价值</h3><span>每项按“问题 → 改法 → 产品价值 → 证据”展开</span></div>
+      <p class="chart-sub" style="max-width:1000px">上一节按子系统罗列了变化。这一节换一个问法：<b>这些改动到底替工业界解决了什么业务问题、值多少钱</b>。只写术语无法支撑选型；下面六项按“可上生产的程度”排序，并给出可复核的代码或版本锚点。</p>
+
+      <div class="card pad" style="margin-bottom:12px">
+        <div class="compare-head"><div><span class="badge high">重量级 01 · 已上生产</span><h3 style="font-size:18px;margin:8px 0 2px">PREEMPT_RT 主线化：Linux 进入硬实时门槛</h3><p class="small muted" style="margin:0">6.12 LTS · CONFIG_PREEMPT_RT</p></div></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>技术问题：</b>自旋锁、中断关闭段与不可抢占内核路径造成毫秒级尾延迟，过去电信 vRAN、运动控制只能买 VxWorks/QNX。PREEMPT_RT 把大部分自旋锁改为可抢占的 rt_mutex、把中断线程化，从机制上压缩不可抢占窗口。</p>
+            <p class="small" style="margin:0 0 8px"><b>内核改法：</b>20 年 out-of-tree 补丁集于 6.12 合入主线，成为内核配置选项；涉及 <code>kernel/locking/</code>、<code>kernel/irq/</code>、调度核心。</p>
+            <p class="small muted" style="margin:0"><b>边界：</b>有界时延 ≠ 功能安全认证；固件、IRQ 亲和性、CPU 隔离仍决定最终尾延迟。</p>
+          </div>
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>工业产品价值：</b>电信设备商可把原跑 RTOS 的基带/DU 工作负载迁到通用服务器 + 实时 Linux，硬件从专用板卡变为 x86/ARM 标准服务器——采购成本与备件体系随之改变。工业 PLC/机器人控制器可复用 Linux 驱动生态与工具链，不再为每款外设单独写 RTOS BSP。</p>
+            <p class="small" style="margin:0 0 8px"><b>可验证锚点：</b>6.12 发行说明；<code>CONFIG_PREEMPT_RT</code>；cyclictest 最大延迟第三方测评 3850μs → 28μs（代价吞吐约 −17%）。</p>
+            <p class="small muted" style="margin:0"><b>判断：</b><span class="badge high">价值等级：高</span> 这是过去十年 Linux 最有商业意义的边界扩张——它改变的是“能不能进这个采购科目”。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-bottom:12px">
+        <div class="compare-head"><div><span class="badge high">重量级 02 · 已上生产</span><h3 style="font-size:18px;margin:8px 0 2px">sched_ext / EEVDF：把调度策略从内核代码变成可加载程序</h3><p class="small muted" style="margin:0">6.6 EEVDF 默认 · 6.12 sched_ext · 7.3 cgroup 子调度器</p></div></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>技术问题：</b>在线业务要低延迟、离线批处理要高吞吐，CFS 的公平模型对两类负载都不最优。过去只能 fork 内核或打私有调度补丁，维护成本极高。</p>
+            <p class="small" style="margin:0 0 8px"><b>内核改法：</b>EEVDF 在 6.6 取代 CFS 成为默认公平调度；sched_ext 在 6.12 通过 BPF <code>struct_ops</code> 导出 <code>sched_ext_ops</code> 回调，把调度策略写成 BPF 程序，用 <code>sched_setscheduler(2)</code> 选择 <code>SCHED_EXT</code>，未加载时退回 CFS。dispatch queue 解耦“选 CPU”与“入队”，BPF 异常时把任务切回 CFS。</p>
+            <p class="small muted" style="margin:0"><b>代码锚点：</b><code>kernel/sched/ext.c</code>、<code>include/linux/sched/ext.h</code>、<code>tools/sched_ext/scx_qmap.bpf.c</code>。</p>
+          </div>
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>工业产品价值：</b>云厂商与混部平台无需维护私有内核分支，即可为在线/离线、数据库/AI 训练分别加载调度策略——把“调度差异化”从内核工程问题降为 BPF 程序开发问题。发行版厂商则把上游 sched_ext 回填到自己的 LTS 基线，作为订阅卖点（见下文 openEuler 案例）。</p>
+            <p class="small" style="margin:0 0 8px"><b>可验证锚点：</b>上游 commit <code>f0e1a0643a59…</code>（Tejun Heo，v6.12-rc1）；openEuler 以 <code>[PATCH OLK-6.6 169/452]</code> 形式回移 452 个补丁。</p>
+            <p class="small muted" style="margin:0"><b>边界：</b>watchdog、rescue、CPU 热插拔与回归处理仍是生产准入难点；生态早期。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-bottom:12px">
+        <div class="compare-head"><div><span class="badge high">重量级 03 · 已上生产</span><h3 style="font-size:18px;margin:8px 0 2px">io_uring：从异步 IO 接口长成通用异步执行面</h3><p class="small muted" style="margin:0">6.x 持续演进 · FUSE io_uring · dm-pcache</p></div></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>技术问题：</b>传统 read/write 系统调用在高 IOPS 场景下上下文切换与拷贝开销占比过高，用户态无法批量提交请求。</p>
+            <p class="small" style="margin:0 0 8px"><b>内核改法：</b>io_uring 用两个环形缓冲在用户态与内核间批量提交/收割请求，无需每次陷入系统调用；进一步扩展到网络、文件元数据与通用异步执行，FUSE io_uring 把用户态文件系统也纳入。</p>
+            <p class="small muted" style="margin:0"><b>代码锚点：</b><code>io_uring/</code>、<code>fs/fuse/</code>、<code>drivers/md/dm-pcache</code>。</p>
+          </div>
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>工业产品价值：</b>数据库、分布式存储、对象存储网关等 IO 密集型产品在同等 CPU 预算下获得更高吞吐——这直接决定单位算力的存储成本。对云厂商意味着同样的物理机可以卖出更多 IOPS。</p>
+            <p class="small" style="margin:0 0 8px"><b>可验证锚点：</b>各版本内核发行说明；FUSE io_uring 在 7.3 的完善。</p>
+            <p class="small muted" style="margin:0"><b>边界：</b>安全审计面扩大、老驱动适配不一致、跨版本行为差异。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-bottom:12px">
+        <div class="compare-head"><div><span class="badge mid">重量级 04 · 部分上生产</span><h3 style="font-size:18px;margin:8px 0 2px">CXL / dmem cgroup / 分层内存：内存从“本地资源”变成“可调度的池”</h3><p class="small muted" style="margin:0">6.18 CXL pcache · 7.3 dmem cgroup</p></div></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>技术问题：</b>AI 推理与大模型服务的显存/内存成本占比高，单机内存容量与带宽成为瓶颈；多租户下 GPU VRAM 缺乏隔离与计费粒度。</p>
+            <p class="small" style="margin:0 0 8px"><b>内核改法：</b>CXL 让内存池化与设备互联，6.18 加入 dm-pcache 把 CXL/持久内存做缓存；7.3 的 <code>dmem cgroup</code> 把 GPU VRAM 纳入 cgroup 管理。</p>
+            <p class="small muted" style="margin:0"><b>代码锚点：</b><code>drivers/cxl/</code>、<code>kernel/cgroup/dmem.c</code>。</p>
+          </div>
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>工业产品价值：</b>数据库与内存计算产品可把冷数据放到 CXL 内存层，在延迟可控的前提下降低单机内存成本；AI 平台可按 cgroup 切分显存，实现多租户隔离与资源计费——这是算力平台商业化的底层支撑。</p>
+            <p class="small" style="margin:0 0 8px"><b>可验证锚点：</b>6.18/7.3 发行说明；阿里 ANCK 的 CXL 热插拔/DAX 回合（<code>drivers/cxl/</code>、<code>drivers/dax/</code>）。</p>
+            <p class="small muted" style="margin:0"><b>边界：</b>强依赖 CXL 硬件与 BIOS 支持；策略调参复杂，尚未大规模普及。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-bottom:12px">
+        <div class="compare-head"><div><span class="badge mid">重量级 05 · 已上生产</span><h3 style="font-size:18px;margin:8px 0 2px">mseal / Landlock / BPF LSM / 机密计算：把沙箱变成可验证的原语</h3><p class="small muted" style="margin:0">6.10 mseal · 7.3 fchroot/failfs · TDX/SEV-SNP</p></div></div>
+        <div class="grid-2" style="margin-top:14px;gap:14px">
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>技术问题：</b>容器逃逸与多租户隔离长期依赖 namespace/cgroup，缺少内核态的不可变内存与细粒度策略机制。</p>
+            <p class="small" style="margin:0 0 8px"><b>内核改法：</b>mseal 让 VMA 映射不可被后续修改，防止内存保护被绕过；Landlock/BPF LSM 提供可编程的安全策略；7.3 的 fchroot/failfs 支持基于 fd 的沙箱根目录；TDX/SEV-SNP 提供硬件级机密计算。</p>
+            <p class="small muted" style="margin:0"><b>代码锚点：</b><code>mm/mseal.c</code>、<code>fs/failfs/</code>、<code>fs/namespace.c</code>。</p>
+          </div>
+          <div>
+            <p class="small" style="margin:0 0 8px"><b>工业产品价值：</b>浏览器、Serverless 平台、AI Agent 运行时可以跑不可信代码而无需完整虚拟机——沙箱成本下降、密度上升。机密计算让云上客户在不信任宿主机的前提下运行敏感负载，这是金融/政务上云的合规前提。</p>
+            <p class="small" style="margin:0 0 8px"><b>可验证锚点：</b>6.10/7.3 发行说明；openEuler 的 Agent 沙箱增强。</p>
+            <p class="small muted" style="margin:0"><b>边界：</b>认证体系、密钥管理与性能开销仍需产品层解决。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout amber" style="margin-top:6px"><svg class="icon"><use href="#i-warning"/></svg><div><b>读法提醒：</b>“重量级”指<strong>改变了产品可行性与成本结构</strong>，不等于 patch 数量最多。例如 PREEMPT_RT 决定 Linux 能否进入电信/工控采购，sched_ext 决定混部能否摆脱私有内核分支——这两项对商业的影响，远大于某个驱动的数百行补丁。反过来说，多数“国产自研特性”停留在性能调优层，并不改变可进入的市场边界。</div></div>
+
+      <div class="chart-title" data-level="3" data-num="03.1.5" style="margin-top:24px"><h3 id="sec-03-1-5">时间轴：6.6 → 6.12 → 6.18 → 7.3/7.4</h3><span>只看架构级变化，不逐条列 feature</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>版本</th><th>时间</th><th>类型</th><th>架构级变化</th><th>生产状态</th></tr></thead>
+          <tbody>
+            <tr><td>6.6 LTS</td><td>2023-12</td><td>longterm</td><td>EEVDF 默认、6.6 LTS 基线（厂商长期维护的起点）</td><td>老工业/嵌入式/云；新硬件不足</td></tr>
+            <tr><td>6.12 LTS</td><td>2024-11</td><td>longterm</td><td>PREEMPT_RT 主线化、sched_ext 合入、Rust 驱动扩展</td><td>RHEL 10 基线；实时/可编程调度可用</td></tr>
+            <tr><td>6.18 LTS</td><td>2025-11-30</td><td>longterm</td><td>SLUB sheaves、UDP RX 扩展、PSP TCP、CXL pcache、TDX/SEV-SNP 增强</td><td>openEuler 26.09 第二内核；新硬件/云</td></tr>
+            <tr><td>7.3 stable</td><td>2026-10-18</td><td>stable</td><td>sched_ext cgroup 子调度器、dmem cgroup、failfs/fchroot、FUSE io_uring</td><td>最新稳定；厂商开始回填</td></tr>
+            <tr><td>7.4-rc</td><td>2026-11-29</td><td>mainline RC</td><td>sched_ext lazy/proxy execution、atomic SRCU、BPF 2 KiB 栈、Rust PCI SR-IOV</td><td>开发中，不应直接上生产</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout amber" style="margin-top:12px"><svg class="icon"><use href="#i-warning"/></svg><div><b>关键认知：</b>上游 LTS 的维护窗口通常只有 2–6 年，覆盖不了企业 10 年生命周期。RHEL/Ubuntu/国产 OS 的付费价值，很大一部分是把 LTS 继续维护下去；不是“上游没有能力”，而是“上游不承担你的停机责任”。</div></div>
+
+      <div class="chart-title" data-level="3" data-num="03.1.6" style="margin-top:24px"><h3 id="kernel-upstream">代码证据：只保留能定位到文件/函数的入口</h3><span>证据入口，不是全部 patch</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>能力</th><th>版本</th><th>代表提交/文件</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>sched_ext</td><td>6.12+</td><td><code>kernel/sched/ext.c</code>；7.3 cgroup 子调度器</td><td>BPF 调度器，不是普通 eBPF 程序</td></tr>
+            <tr><td>PREEMPT_RT</td><td>6.12</td><td><code>kernel/sched/</code>、<code>kernel/locking/</code>、<code>kernel/irq/</code></td><td>实时抢占主线化</td></tr>
+            <tr><td>SLUB sheaves</td><td>6.18</td><td><code>mm/slub.c</code>、<code>struct slab_sheaf</code></td><td>小对象分配快路径</td></tr>
+            <tr><td>dmem cgroup</td><td>7.3</td><td><code>kernel/cgroup/dmem.c</code></td><td>GPU VRAM 按 cgroup 管</td></tr>
+            <tr><td>FUSE io_uring</td><td>6.9+/7.3</td><td><code>fs/fuse/</code>、<code>io_uring/</code></td><td>用户态文件系统异步通信</td></tr>
+            <tr><td>mseal</td><td>6.10</td><td><code>mm/mseal.c</code></td><td>防止 VMA 被修改</td></tr>
+            <tr><td>fchroot/failfs</td><td>7.3</td><td><code>fs/failfs/</code>、<code>fs/namespace.c</code></td><td>基于 fd 的沙箱根目录</td></tr>
+            <tr><td>Rust PCI SR-IOV</td><td>7.4-rc</td><td><code>rust/kernel/pci.rs</code></td><td>Rust 驱动能力，开发中</td></tr>
+            <tr><td>CXL pcache</td><td>6.18</td><td><code>drivers/cxl/</code></td><td>CXL 内存池化/缓存</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" data-num="03.2" style="margin-top:28px"><h3 id="vendors">厂商：公开树、回填与产品级</h3><span>先统一口径，再看谁做了什么</span></div>
+      <div class="callout" style="margin-bottom:14px"><svg class="icon"><use href="#i-search"/></svg><div><b>为什么“十几个”不可信：</b>只在一个分支、只数 merge commit、只看厂商前缀，都会严重低估。一个功能可能由 1–20 个 commit 组成，同一补丁会出现在多个 release 分支。本报告按 <b>U 上游已合入 / V 公开树可定位 / P 官方宣称</b> 三列统计，不把三者相加成一个总数。</div></div>
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="card pad"><span class="badge high">U · 上游</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">有 commit，能进主线</h3><p class="small muted" style="margin:0">torvalds/linux + stable；排除 merge；按 author/Co-developed-by/Signed-off-by 归属；按 patch series 归并；保留 commit ID。</p></div>
+        <div class="card pad"><span class="badge">V · 公开树</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">能点开文件/函数</h3><p class="small muted" style="margin:0">openEuler OLK-6.6/24.03/26.09、Anolis devel-6.6/5.10、OpenCloudOS/TencentOS/veLinux 的 release 分支/tag；按 commit-id 去重。</p></div>
+        <div class="card pad"><span class="badge mid">P · 官方宣称</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">产品级，待验证</h3><p class="small muted" style="margin:0">官网/白皮书/发布会/产品文档；记录来源、日期、原话。采信为厂商标称，但不计入代码级数量。</p></div>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.2.1" style="margin-top:24px"><h3 id="cn-contrib">国内大厂贡献：整体格局与逐家深潜</h3><span>先给全景，再落到 commit / PR / 文件</span></div>
+      <p class="chart-sub" style="max-width:1000px">上一节的贡献榜回答“谁长期在写主线”，但国内厂商的真实位置需要拆成三层看：<b>自己分支合了多少 → 向上游主线合了多少 → 合的是驱动还是核心子系统</b>。只有后两层才构成技术话语权。</p>
+
+      <div class="grid-2" style="margin-bottom:14px;gap:14px">
+        <div class="card pad"><span class="badge high">整体 · 规模</span><h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">6.18 单版本快照：史上最多贡献者</h3><p class="small muted" style="margin:0">6.18 开发周期共 <b>13,710 commits</b>、来自 <b>2,134 名</b>开发者（内核史上最多），其中 333 名首次贡献者；2025 全年 5,637 人提交 4,089,577 行变更，超 1,780 家组织参与。同期 49.2% 提交带 Reviewed-by、9.3% 带 Tested-by——<b>审阅与测试已成为内核工程的主要成本</b>。</p></div>
+        <div class="card pad"><span class="badge mid">整体 · 结构</span><h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">中国厂商：贡献不少，但集中在边缘</h3><p class="small muted" style="margin:0">2025 年中国企业提交的内核补丁中，<b>核心子系统（调度/内存/文件系统/网络协议栈）占比约 12%</b>，远低于 Intel、Red Hat、Google。国产 OS 企业贡献主要集中在驱动适配与功能扩展层。openEuler 内核开发已有 <b>36 家企业或单位参与</b>，设备驱动与处理器架构支持是代码量最大的两个方向。</p></div>
+      </div>
+
+      <div class="callout" style="margin-bottom:14px"><svg class="icon"><use href="#i-info"/></svg><div><b>如何解读“全球前三”与“核心占比 12%”：</b>两者不矛盾——前者多指在 openEuler 自身分支的合入量，后者才反映对 Linux 主线的影响力。官方口径称 openEuler 24.03 LTS 贡献国内第一、全球前三，核心贡献者进入 CVE 漏洞检视组，在 ext4/jbd2、ubifs、bfq、block、xfs、raid、device mapper 等存储模块任 Maintainer/Reviewer，<b>存储领域累计完成 1,700+ 上游补丁</b>。判断时把三层分开，不混为一谈。</div></div>
+
+      <div class="chart-title" style="margin-top:20px"><h3>逐家深潜：从 PR 记录看工程方法</h3><span>证据强度：openEuler ≈ ANCK &gt; OCK &gt; 统信/麒麟</span></div>
+
+      <div class="grid-2" style="gap:14px;margin-bottom:14px">
+        <div class="card pad">
+          <span class="badge high">华为 / openEuler · 证据最完整</span>
+          <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">sched_ext 回移：452 个补丁的可追溯链</h3>
+          <p class="small" style="margin:0 0 6px"><b>仓库：</b>已迁至 <code>atomgit.com/openeuler/kernel</code>，分支 <code>OLK-6.6</code>（仍引用旧 Gitee 地址的资料会给出错路径）。</p>
+          <p class="small" style="margin:0 0 6px"><b>补丁序列：</b>邮件列表以 <code>[PATCH OLK-6.6 169/452]</code> 发布，即一次 452 补丁的大规模特性回合。</p>
+          <p class="small" style="margin:0 0 6px"><b>上游来源：</b>核心 commit <code>f0e1a0643a59…</code>（v6.12-rc1，Tejun Heo）；core-sched <code>7b0888b7cc19…</code>；NUMA 空闲选择 <code>860a45219bce…</code>（v6.13-rc1，Andrea Righi/NVIDIA）。</p>
+          <p class="small" style="margin:0 0 6px"><b>代码路径：</b><code>include/linux/sched/ext.h</code>、<code>kernel/sched/ext.c</code>、<code>kernel/Kconfig.preempt</code>、<code>tools/sched_ext/scx_qmap.bpf.c</code>。</p>
+          <p class="small muted" style="margin:0"><b>为何值得注意：</b>PR !19088（2025-11-19）在 aarch64/x86_64 上测试全通过；PR !19718 处理 kABI 兼容。<b>452 个补丁的规模本身说明：从新特性到可用发行版之间存在巨大工程量，这就是订阅费的实体。</b></p>
+        </div>
+        <div class="card pad">
+          <span class="badge high">阿里 / 龙蜥 ANCK · 方法学价值高</span>
+          <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">19 个前置补丁：先对齐上游，再谈云场景</h3>
+          <p class="small" style="margin:0 0 6px"><b>仓库：</b><code>gitee.com/anolis/cloud-kernel</code>，分支 <code>devel-6.6</code>。</p>
+          <p class="small" style="margin:0 0 6px"><b>CAS：</b>PR !13166（2026-09-02，已合并）先合入 <b>19 个上游前置补丁</b>作为依赖基线，全部为干净的 upstream cherry-pick、无手工适配，再提交特性主体——避免跳过依赖导致冲突与偏离上游形态。</p>
+          <p class="small" style="margin:0 0 6px"><b>UFFD WP_ASYNC：</b>PR !7647 为支持 Firecracker v1.14.4 增量快照，单独回合 commit <code>d61ea1cb0095</code>（Peter Xu，6.7-rc1），范围 6 文件 +129/−22。决策依据：Firecracker 只用 UFFDIO_WRITEPROTECT + pagemap bit 57，未调用 PAGEMAP_SCAN（源码 grep 0 命中），故 2–10 号补丁无需回合。</p>
+          <p class="small muted" style="margin:0"><b>为何值得注意：</b>精确界定最小补丁集、证明必要性与安全性、给出可复现验证——<b>这与“改了一堆内核代码”有本质区别：前者可逐行复核，后者不可审计。</b></p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:14px;margin-bottom:14px">
+        <div class="card pad">
+          <span class="badge mid">腾讯 / OpenCloudOS · 源码树可见</span>
+          <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">RUE / BT 调度类：跨 CPU、网络、IO、内存四层的抢占</h3>
+          <p class="small" style="margin:0 0 6px"><b>问题：</b>CNN 训练时 GPU 近 100% 而每 CPU 核仅 9.3%–23%；CFS 追求公平、无法提供绝对抢占，cgroups 限制“仅具建议属性”，高争抢时无法严格保证。</p>
+          <p class="small" style="margin:0 0 6px"><b>改法：</b>新增独立于 CFS 的 BT 调度类，层级为 DL → RT → CFS → BT；上层队列有任务时下层全部让出 CPU，实现毫秒级绝对抢占。网络按优先级 1 秒内抢回带宽；IO 用 BFQ + 动态 writeback 抑制，有效带宽利用率提升 30%–90%；内存用全局预留 + 分级回收 + pagecache 隔离。</p>
+          <p class="small" style="margin:0 0 6px"><b>代码位置：</b><code>gitee.com/OpenCloudOS/OpenCloudOS-Kernel</code> 的 <code>linux-6.6/devel</code>；<code>kernel/sched/stats.c</code> 中 <code>CONFIG_CGROUP_SLI</code>、<code>sli_schedlat_stat()</code> 可定位。</p>
+          <p class="small muted" style="margin:0"><b>实测与边界：</b>覆盖 2000 万核以上；微信某模块 CPU 利用率 15%→45%、超时次数无明显变化；某教育公司成本降 43%。<b>BT 调度类的具体 patch/commit 未在公开页面出现，归 V（中等可审计）。</b></p>
+        </div>
+        <div class="card pad">
+          <span class="badge">4 家对比 · 工程强度分层</span>
+          <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">同样是“自研”，可审计性差一个量级</h3>
+          <p class="small" style="margin:0 0 6px"><b>openEuler：</b>补丁序列 + commit + diff + 测试齐全，可追到 [PATCH 169/452] 与 PR !19088/!19718；缺口是 452 项未逐项审阅。</p>
+          <p class="small" style="margin:0 0 6px"><b>阿里 ANCK：</b>PR 含上游 commit 与风险评估，可追到 !13166 与 !7647；缺口是 SMC 自研补丁未逐项列出。</p>
+          <p class="small" style="margin:0 0 6px"><b>腾讯 OCK：</b>可定位源码树与配置宏；缺口是 BT 调度类 patch 未公开。</p>
+          <p class="small muted" style="margin:0"><b>统信 / 麒麟 / 车厂：</b>以发布说明与厂商口径为主（KVSP 2.0、USEC 2.0、EROFS 实验特性、理想星环混合抢占、蔚来 SkyOS-M 基于 seL4），多数无公开内核仓库或 commit 级证据。</p>
+          <p class="small muted" style="margin:8px 0 0"><b>安全响应是可验证的活指标：</b>openEuler CVEAgent 在 OLK-6.6 全年约 55%、近两月约 70% 的 CVE 由机器人辅助修复——维护活跃度可从 CVE 响应记录反推。</p>
+        </div>
+      </div>
+
+      <div class="callout amber"><svg class="icon"><use href="#i-warning"/></svg><div><b>技术诚实性声明：</b>“厂商宣称有某特性”与“该特性以何种代码形态存在于哪个内核版本”是两个证据等级。本轮能落到 commit 与文件路径的只有 openEuler 与 ANCK 的部分模块；腾讯 BT 调度类原理来自厂商技术文章，可信度高但缺源码复核；统信、麒麟、车厂仍停留在发布说明层。<b>把这些不同等级混为一谈、据此断言“某家技术更强”不成立。</b></div></div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>上游贡献地图：谁长期在给主线写代码</h3><span>二十年累计 patch 数，C 级二手口径</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>排名</th><th>组织</th><th>2005.04–2025.07 累计 patch</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Unknown（身份不明）</td><td>354,590</td><td>14.20%；按 patch 数，不是代码行数</td></tr>
+            <tr><td>2</td><td>Red Hat</td><td>327,582</td><td>13.12%，企业第一</td></tr>
+            <tr><td>3</td><td>Intel</td><td>245,818</td><td>9.84%</td></tr>
+            <tr><td>4</td><td>Linux Foundation</td><td>155,400</td><td>6.22%</td></tr>
+            <tr><td>7</td><td>Google</td><td>104,731</td><td>4.19%</td></tr>
+            <tr><td>12</td><td>Huawei</td><td>41,688</td><td>1.67%，唯一进入前 15 的中国企业</td></tr>
+            <tr><td>29</td><td>Canonical</td><td>10,042</td><td>0.40%，与营收规模反差明显</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:10px"><svg class="icon"><use href="#i-info"/></svg><div><b>口径提醒：</b>这是二十年累计 patch 数的二手统计（C 级），不是本报告 2023–2026 的 U/V/P 统计；不能把 Huawei 的 41,688 与 openEuler 分支里的 18 个功能项相加。它只回答“谁长期在给主线写代码”，不回答“某个版本谁增强最多”。</div></div>
+      <p class="chart-sub" style="max-width:1000px">中国厂商贡献不少，但结构偏“驱动/架构适配”，核心子系统（调度、内存、文件系统、网络协议栈）占比仍低；openEuler 官方称 24.03 LTS 国内贡献第一、全球前三，但这通常指社区/分支合入量，不等于上游核心子系统话语权。判断时拆三层：<b>自己分支合了多少 → 向上游主线合了多少 → 合的是驱动还是核心子系统</b>。</p>
+
+      <div class="chart-title" style="margin-top:18px"><h3>三种验证路径：怎么确认不是“只在自己分支”</h3><span>commit / 邮件列表 / CVE</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>验证路径</th><th>方法</th><th>能得到什么结论</th></tr></thead>
+          <tbody>
+            <tr><td>commit hash 回溯</td><td>拿厂商给出的 commit 号到 git.kernel.org 核对作者、Signed-off-by、合入时间</td><td>确认补丁是否真的进入上游，而不是只在自家分支</td></tr>
+            <tr><td>邮件列表对应</td><td>核对 LKML / openEuler 邮件列表的 patch 序列号与主线 commit 的 Reference</td><td>确认 backport 的来源版本与改动幅度</td></tr>
+            <tr><td>CVE 响应记录</td><td>核对 CVE 编号、修复 commit、响应时延</td><td>确认维护活跃度与安全响应能力</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.2.2"><h3 id="sec-03-2-2">厂商矩阵：三层证据并行</h3><span>数字是功能项/文件点抽样，不是 commit 排名</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>厂商/项目</th><th>基线/公开树</th><th>U 上游证据</th><th>V 公开树可定位</th><th>P 官方宣称</th></tr></thead>
+          <tbody>
+            <tr><td>openEuler / 华为</td><td>6.6、6.18；<code>openeuler/kernel</code></td><td>6.6/6.18 基线；sched_ext、NetKit、FUSE 等回填</td><td><b>≥18 个功能项 / 40+ 文件·函数点</b></td><td>HiSock、动态 SMT、可编程页缓存、XPU Turbo</td></tr>
+            <tr><td>Anolis / 阿里云</td><td>6.6、5.10；<code>anolis/cloud-kernel</code></td><td>MGLRU、DAMON、CXL、sched_ext 等上游基础</td><td><b>≥10 个功能项 / 25+ 文件·函数点</b></td><td>云场景 10%–30% 性能提升、热补丁</td></tr>
+            <tr><td>OpenCloudOS / 腾讯</td><td>6.6、6.18</td><td>6.6/6.18 回填、MGLRU/DAMON</td><td><b>≥6 个功能项 / 15+ 文件·函数点</b></td><td>混部干扰场景 50% 改善</td></tr>
+            <tr><td>麒麟软件</td><td>6.6；银河麒麟 V11</td><td>6.6 基线；部分上游回填</td><td><b>≥2 个功能项 / 5+ 文件点</b>（公开部分）</td><td>120+ 自研特性、KSAF、WLCOM、磐石</td></tr>
+            <tr><td>统信软件</td><td>6.6；UOS V25</td><td>6.6 基线；Rust 用户态/工具链</td><td><b>≥2 个功能项 / 8+ 文件点</b>（公开部分）</td><td>UOSSTE、KVSP、MASS、ECR</td></tr>
+            <tr><td>腾讯 TencentOS</td><td>6.6/5.4</td><td>6.6 回填、部分云场景补丁</td><td><b>≥4 个功能项 / 12+ 文件点</b></td><td>云原生/混部优化</td></tr>
+            <tr><td>字节 veLinux</td><td>5.4/6.6</td><td>个别 IPI/调度补丁</td><td><b>≥2 个功能项 / 4+ 文件点</b></td><td>启动/性能/云场景</td></tr>
+            <tr><td>车载/AI 厂商</td><td>6.6/6.12 BSP</td><td>芯片厂 upstream + BSP</td><td>以 BSP/驱动为主</td><td>功能安全、座舱、NPU 工具链</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-sub" style="margin-top:8px">表中数字是按公开树目录/功能项清点的抽样值，不是全量 commit 统计，也不是“谁强谁弱”的排名；一个功能项通常对应 2–20 个 commit，18 个功能项不等于 18 个 patch，实际 commit 数会在数百量级。不同厂商分支深度不同，直接相加会误导。</p>
+
+      <div class="chart-title" data-level="3" data-num="03.2.3" style="margin-top:24px"><h3 id="vendor-code">openEuler：把“云/边缘/嵌入式”做成可组合模块</h3><span>V 与 P 分开看</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>模块</th><th>代码位置</th><th>证据级别</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>Xcall</td><td><code>arch/arm64/kernel/xcall/core.c</code>、<code>xcall.c</code>、<code>entry.S</code></td><td>V</td><td>per-mm syscall 表 + <code>SVC_FFFF</code> 热补丁，加速/拦截 syscall</td></tr>
+            <tr><td>zcopy/PAGEATTACH</td><td><code>drivers/misc/zcopy/zcopy.c</code></td><td>V</td><td>源进程物理页映射到目标进程，零拷贝传大块数据</td></tr>
+            <tr><td>IOInflight</td><td><code>block/blk-ioinf.c</code></td><td>V</td><td>rq_qos 级 inflight 控制、延迟 QoS、cgroup 等待队列</td></tr>
+            <tr><td>page_cache_limit / async reclaim</td><td><code>mm/page_cache_limit.c</code>、<code>mm/memcontrol.c</code></td><td>V</td><td>全局上限 + 周期回收 + <code>memory.high_async_ratio</code></td></tr>
+            <tr><td>64K 内核</td><td>ARM64 配置/架构代码</td><td>U + V</td><td>64K page 减少 TLB miss，适合大内存/数据库</td></tr>
+            <tr><td>NetKit/sockmap</td><td><code>net/core/</code>、<code>net/ipv4/</code></td><td>U/V</td><td>可编程容器网络、同机 TCP 加速</td></tr>
+            <tr><td>sched_ext</td><td><code>kernel/sched/ext.c</code></td><td>U + V</td><td>BPF 调度器；OLK-6.6 回填，26.09 6.18 更新</td></tr>
+            <tr><td>HiSock / 动态 SMT / 可编程页缓存</td><td>产品/白皮书</td><td><b>P（待验证）</b></td><td>公开树未找到对应实现，不能算代码级</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card pad" style="margin-top:12px">
+        <span class="badge high">证据链 · sched_ext</span>
+        <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">452 个补丁的回移，不是“改了个名字”</h3>
+        <ul class="small muted" style="margin:0;padding-left:18px">
+          <li>邮件列表以 <code>[PATCH OLK-6.6 169/452]</code> 形式发布：一次 <b>452 个补丁</b>的特性回合。</li>
+          <li>上游核心 commit <code>f0e1a0643a59bf1f922fa209cec86a170b784f3f</code>（mainline v6.12-rc1，Tejun Heo）；core-sched <code>7b0888b7cc19…</code>；NUMA 空闲选择 <code>860a45219bce…</code>。</li>
+          <li>回移 PR：<code>!19088</code>（2025-11-19，aarch64/x86_64 测试通过）、<code>!19718</code>（kABI 兼容，面向 openEuler-26.09）。</li>
+          <li>路径：<code>include/linux/sched/ext.h</code>、<code>kernel/sched/ext.c</code>、<code>kernel/sched/core.c</code>、<code>kernel/Kconfig.preempt</code>、<code>tools/sched_ext/scx_qmap.bpf.c</code>。</li>
+          <li>结论：“上游有”与“发行版能用”之间，隔着大量回移、kABI 适配和测试；这就是发行版付费劳动的实体。</li>
+        </ul>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.2.4" style="margin-top:24px"><h3 id="sec-03-2-4">Anolis：把“云上多租户”做成可配置策略</h3><span>上游基础与厂商增量分开</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>模块</th><th>代码位置</th><th>证据级别</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>per-memcg pagecache_limit</td><td><code>mm/pagecache_limit.c</code>、<code>mm/memcontrol.c</code></td><td>V</td><td>cgroup 级页缓存上限/回收开关/同步/异步/间隔/回收量</td></tr>
+            <tr><td>Lua-LSM</td><td><code>security/lua/</code>（<code>lsm.c</code>、<code>lua_fs.c</code>、<code>lua_net.c</code>）</td><td>V</td><td>内核内 Lua VM + LSM hook 动态策略</td></tr>
+            <tr><td>Group Balancer</td><td><code>kernel/sched/group_balancer.c</code></td><td>V</td><td>按 task_group/topology 层级做负载均衡</td></tr>
+            <tr><td>MGLRU/DAMON</td><td><code>mm/</code>、<code>mm/damon/</code></td><td>U/V</td><td>多代 LRU、访问模式驱动回收</td></tr>
+            <tr><td>CXL</td><td><code>drivers/cxl/</code>、<code>drivers/dax/</code></td><td>U/V</td><td>CXL 内存热插拔/DAX</td></tr>
+            <tr><td>多页大小</td><td><code>anolis/configs/</code></td><td>V</td><td>4K/16K/64K page 配置</td></tr>
+            <tr><td>sched_ext</td><td><code>kernel/sched/ext.c</code></td><td>U/V</td><td>BPF 调度器回填</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card pad" style="margin-top:12px">
+        <span class="badge high">证据链 · Anolis CAS</span>
+        <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">19 个前置补丁：先对齐上游，再谈云场景</h3>
+        <ul class="small muted" style="margin:0;padding-left:18px">
+          <li>CAS（cache-aware scheduling）不是单个 patch：PR <code>!13166</code> 先合入 19 个上游前置补丁，再合入特性主体。</li>
+          <li>PR <code>!7647</code> 的 commit <code>d61ea1cb…</code> 涉及 6 个文件、+129/-22 行，属于可定位、可复核的厂商回填。</li>
+          <li>方法更像“把上游新机制按云场景组合”，而不是从零写调度器；评估要看前置依赖、回填版本和测试。</li>
+        </ul>
+      </div>
+
+      <div class="card pad" style="margin-top:12px">
+        <span class="badge mid">证据链 · 腾讯 BT / RUE</span>
+        <h3 style="font-size:17px;margin:8px 0 6px;line-height:1.35">源码树可见，patch 链不完整</h3>
+        <ul class="small muted" style="margin:0;padding-left:18px">
+          <li>公开树：<code>OpenCloudOS-Kernel</code> 的 <code>linux-6.6/devel</code> 分支；<code>CONFIG_CGROUP_SLI</code>、<code>sli_schedlat_stat()</code> 可定位。</li>
+          <li>机制：BT 调度类、四维抢占、RUE 内存分级/多级卸载、qGPU 切分；面向云原生混部与 AI 算力闲置激活。</li>
+          <li>边界：源码树/配置可见，但 BT 调度类具体 patch/commit 未完整公开；归 <b>V（中等可审计）</b>，不能按 openEuler 的补丁链强度对待。</li>
+        </ul>
+      </div>
+
+      <div class="chart-title" data-level="3" data-num="03.2.5" style="margin-top:24px"><h3 id="sec-03-2-5">其他厂商：公开代码少，不等于没有能力</h3><span>把“看不到代码”与“没有能力”分开</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>厂商</th><th>公开树/产品</th><th>主要增量</th><th>证据判断</th></tr></thead>
+          <tbody>
+            <tr><td>OpenCloudOS / 腾讯</td><td><code>OpenCloudOS-Kernel</code></td><td>MGLRU/DAMON、CXL、热补丁、混部；BT 调度类、RUE 内存分级</td><td>V 部分 + P 性能口径</td></tr>
+            <tr><td>腾讯 TencentOS</td><td>TencentOS 4 / OCK</td><td>BT 调度类、四维抢占、CGROUP_SLI、悟净多级卸载、qGPU 切分</td><td>V（配置/源码树）+ P</td></tr>
+            <tr><td>麒麟软件</td><td>银河麒麟 V11</td><td>安全、BIND、KSAF/WLCOM/磐石、行业适配</td><td>V 少量 + P 为主</td></tr>
+            <tr><td>统信软件</td><td>UOS V25</td><td>桌面/安全、Rust 用户态、UOSSTE/KVSP/MASS/ECR</td><td>V 少量 + P 为主</td></tr>
+            <tr><td>字节</td><td>veLinux</td><td>启动、性能、云场景</td><td>V 有限 + P</td></tr>
+            <tr><td>openKylin / 优麒麟</td><td>7.0/7.3</td><td>EROFS 缓存共享实验、Rust 工具、SBOM</td><td>V 少量 + P</td></tr>
+            <tr><td>理想星环 OS</td><td>定制智驾 Linux</td><td>混合抢占、可编程调度、内存分级卸载、FHTI</td><td>P 为主，车规待验证</td></tr>
+            <tr><td>车载/AI</td><td>芯片厂/Tier1 BSP</td><td>实时、功能安全、NPU/GPU</td><td>U/V/P 混合，认证为主</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>相对上游改了什么：大厂发行版对照</h3><span>基线、调度、内存、网络、场景</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>发行版</th><th>内核基线</th><th>调度</th><th>内存/存储</th><th>网络/隔离</th><th>场景特色</th></tr></thead>
+          <tbody>
+            <tr><td>TencentOS 4 / OCK</td><td>6.6</td><td>BT 调度类、TCNs、RUE 混部</td><td>悟净多级卸载、qGPU 切分</td><td>四维抢占、Cgroupfs、Nettrace、CGROUP_SLI</td><td>云原生混部、AI 算力闲置激活</td></tr>
+            <tr><td>Anolis / 阿里云</td><td>ANCK 6.6 / RHCK 4.18</td><td>Group Identity、CPU Burst、CAS（19 前置补丁）</td><td>快速 OOM、代码大页、KFence、页表页回收</td><td>SMC/eRDMA、TCP-RT、blk-iocost</td><td>RISC-V 四架构、CentOS 兼容、云 + AI</td></tr>
+            <tr><td>openEuler</td><td>6.6；26.09 为 6.6+6.18</td><td>sched_ext 回移（452 补丁）、动态 SMT、NUMA workqueue</td><td>可编程页缓存、零拷贝、64K 内核、多副本</td><td>RPS 增强、sockmap、NetKit、SHCA RDMA</td><td>超节点灵衢、KV Cache、Agent 沙箱</td></tr>
+            <tr><td>统信 V25</td><td>6.6 LTS</td><td>XDP 优先级调度</td><td>透明大页、XFS 自愈</td><td>KVSP 2.0、USEC 2.0、Rust 组件</td><td>桌面磐石、国密可信启动</td></tr>
+            <tr><td>openKylin / 优麒麟</td><td>7.0 / 7.3</td><td>未见明确披露</td><td>EROFS 缓存共享实验</td><td>Rust 工具、SBOM</td><td>桌面新硬件快速跟进</td></tr>
+            <tr><td>理想星环 OS</td><td>定制智驾 Linux</td><td>混合抢占、可编程调度</td><td>智能内存分级卸载、动态大页</td><td>FHTI 健康诊断</td><td>端到端确定性、车规</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout amber" style="margin-top:12px"><svg class="icon"><use href="#i-warning"/></svg><div><b>不要用“公开 patch 少”直接推导“技术弱”。</b>麒麟/统信的很多能力在安全认证、桌面兼容、行业适配和用户态产品里，不在 kernel git log；只要官方正式公开宣称，就应记录为 <b>P</b>，并保留验证入口，而不是简单写“没有”。</div></div>
+
+      <div class="chart-title" data-level="3" data-num="03.2.6" style="margin-top:24px"><h3 id="sec-03-2-6">发行版仍然有价值：上游是公共品，产品是责任</h3><span>不是“patch 数量”比赛</span></div>
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="card pad"><span class="badge high">生命周期</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">10 年 vs 2–6 年</h3><p class="small muted" style="margin:0">上游 LTS 维护窗口覆盖不了企业生命周期；发行版把 LTS 继续维护，承担 CVE、ABI、认证和迁移。</p></div>
+        <div class="card pad"><span class="badge">责任</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">出问题谁负责</h3><p class="small muted" style="margin:0">上游社区不提供 24×7 SLA；OSV/商业发行版卖的是“有人接单、有人回填、有人赔偿”。</p></div>
+        <div class="card pad"><span class="badge mid">控制点</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">大公司也不写通用 OS</h3><p class="small muted" style="margin:0">云厂商在 upstream 上做云内核/镜像/管控；车企/OEM 跟 Tier1/芯片厂 BSP；买的是控制点，不是重复造轮子。</p></div>
+      </div>
+
+      <div class="chart-title" data-num="03.3" style="margin-top:24px"><h3 id="kernel-community">社区：工业、车载、实时</h3><span>上游能力、out-of-tree、行业生态要分开</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>社区/项目</th><th>性质</th><th>与 Linux 内核的关系</th><th>适用场景</th><th>边界</th></tr></thead>
+          <tbody>
+            <tr><td>PREEMPT_RT</td><td>Linux Foundation 项目</td><td><b>已并入 upstream 6.12</b></td><td>工业控制、机器人、车载、低延迟</td><td>有界时延 ≠ 功能安全认证</td></tr>
+            <tr><td>AGL</td><td>汽车 Linux 生态</td><td>用户态/发行版/规范，不是内核补丁集</td><td>座舱、车载信息娱乐</td><td>不解决安全岛/硬实时</td></tr>
+            <tr><td>ELISA</td><td>功能安全生态</td><td>方法论/工具/认证，不是内核</td><td>汽车/工业安全</td><td>不替代 ISO 26262 认证</td></tr>
+            <tr><td>SOAFEE</td><td>车载边缘生态</td><td>云原生/容器/参考实现</td><td>软件定义汽车</td><td>不是内核</td></tr>
+            <tr><td>Xenomai</td><td>out-of-tree 实时</td><td>双内核/中断管道，非 upstream</td><td>工业/机器人</td><td>维护依赖厂商</td></tr>
+            <tr><td>Zephyr/AUTOSAR</td><td>RTOS/标准</td><td>不是 Linux</td><td>安全岛、硬实时、MCU</td><td>与 Linux 互补而非替代</td></tr>
+            <tr><td>ROS 2</td><td>机器人中间件</td><td>用户态，依赖 Linux/PREEMPT_RT</td><td>机器人/AGV</td><td>实时性靠 DDS + 内核调优</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:12px"><svg class="icon"><use href="#i-info"/></svg><div><b>口径提醒：</b>只有 <b>PREEMPT_RT 是 upstream 内核的一部分</b>；Xenomai 是 out-of-tree；AGL/ELISA/SOAFEE 是生态/标准；Zephyr/AUTOSAR 是 RTOS/标准。把“Linux 生态”说成“Linux 内核”会误导选型。</div></div>
+
+      <div class="chart-title" data-num="03.4" style="margin-top:24px"><h3 id="kernel-evidence">证据附录：怎么判断“真代码、产品化、还是宣传”</h3><span>四级证据 + 可复现口径</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>级别</th><th>定义</th><th>证据</th><th>能说明什么</th></tr></thead>
+          <tbody>
+            <tr><td>L1 / U</td><td>上游已合入</td><td>commit ID、文件/函数、maintainer/reviewer</td><td>代码进入主线，可长期维护</td></tr>
+            <tr><td>L2 / V</td><td>厂商公开树</td><td>Gitee/GitHub 仓库、分支/tag、文件/函数、commit</td><td>代码存在且可核查，但未必 upstream</td></tr>
+            <tr><td>L3 / P</td><td>产品级</td><td>商业版、认证、BSP、白皮书、发布说明</td><td>产品可用，但代码未必公开</td></tr>
+            <tr><td>L4</td><td>宣传级</td><td>发布会、benchmark、媒体稿</td><td>只能作为线索，不能当代码证据</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>代码可审计性分级</h3><span>同样是 V，能追到哪一层</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>厂商/项目</th><th>可审计程度</th><th>已取得的最硬证据</th><th>缺口</th></tr></thead>
+          <tbody>
+            <tr><td>openEuler</td><td>最高：补丁序列 + commit + diff + 测试</td><td><code>[PATCH OLK-6.6 169/452]</code>、commit <code>f0e1a064…</code>、PR <code>!19088</code>/<code>!19718</code>、<code>kernel/sched/ext.c</code></td><td>452 补丁全量清单未逐项审阅</td></tr>
+            <tr><td>阿里 ANCK</td><td>高：PR 含上游 commit 与风险评估</td><td>PR <code>!13166</code>（19 个前置补丁）、<code>!7647</code>（commit <code>d61ea1cb…</code>，6 文件 +129/-22）</td><td>SMC 自研补丁未逐项列出</td></tr>
+            <tr><td>腾讯 OCK</td><td>中：可定位源码树与部分配置宏</td><td><code>OpenCloudOS-Kernel</code> 分支 <code>linux-6.6/devel</code>；<code>CONFIG_CGROUP_SLI</code>、<code>sli_schedlat_stat()</code> 可见</td><td>BT 调度类具体 patch/commit 未公开</td></tr>
+            <tr><td>统信 / 麒麟 / 车厂</td><td>低：发布说明与厂商口径为主</td><td>特性名、内核版本、部分配置（KVSP 2.0、USEC 2.0、EROFS 实验特性）</td><td>多数无公开内核仓库或 commit 级证据</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">这张表解决的是“厂商说了什么”与“能审计到什么”之间的差距：同样是 V，openEuler/Anolis 能追到 commit/PR，腾讯只能追到源码树/配置，统信/麒麟多数只能到产品级。</p>
+
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card pad"><span class="badge high">计数规则</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">按功能项，不按 commit 堆砌</h3><p class="small muted" style="margin:0">一个功能可能 1–20 个 commit；同一补丁在多个分支重复，按 commit-id/patch-id 去重；不把 merge/README/CI 算成增强。</p></div>
+        <div class="card pad"><span class="badge">官方口径</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">采信，但单列 P</h3><p class="small muted" style="margin:0">正式公开宣称“已 upstream/开源”但只有自有仓库代码 → V；只有白皮书/发布会 → P；不混入 U/V。</p></div>
+        <div class="card pad"><span class="badge mid">可复现</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">写清分支/日期/过滤</h3><p class="small muted" style="margin:0">采样日期、分支、命令、去重规则必须公开；否则“十几个”和“几百个”都不可复现。</p></div>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>选型/评估清单</h3><span>给企业/投资机构</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>问题</th><th>要看什么</th></tr></thead>
+          <tbody>
+            <tr><td>是上游已合入，还是厂商回填/私有？</td><td>commit/文件/函数；能否在 upstream 找到</td></tr>
+            <tr><td>厂商宣称“已 upstream/开源”，能点开吗？</td><td>自有仓库代码归 V；只有文档归 P</td></tr>
+            <tr><td>跨版本会不会丢？</td><td>6.6/6.12/6.18 行为是否一致；升级/回填策略</td></tr>
+            <tr><td>有没有证据链？</td><td>benchmark、回归报告、CVE/SBOM、认证</td></tr>
+            <tr><td>出问题谁负责？</td><td>上游社区、OSV、芯片厂、集成商的 SLA</td></tr>
+            <tr><td>三年 TCO 哪条最低？</td><td>自研/定制/买支持的总成本</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout teal" style="margin-top:12px"><svg class="icon"><use href="#i-check"/></svg><div><b>结论：</b>内核演进不是“patch 越多越好”，而是“能力是否进入主线/公开树，责任是否有人承担”。对读者最重要的不是记住每个 commit，而是能判断：这项能力今天能不能用、明年会不会丢、出问题谁负责。</div></div>
+    </section>
+
+    <section class="section" id="users">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-kicker">USER CHOICE</div>
+          <h2>用户选择：Linux 工程师与中小公司怎么选</h2>
+          <p>这一章只回答两类人的决策：Linux 工程师——技术开源、发行版成熟之后，哪些能力贬值、哪些仍然稀缺；中小公司——OS 供应链怎么分层，openEuler/Anolis/板厂 OS/Ubuntu/Yocto 怎么选，什么时候才值得深度自研。</p>
+        </div>
+      </div>
+
+      <nav class="chapter-outline" aria-label="第四章结构">
+        <span class="co-label">本章结构</span>
+        <a href="#user-workers"><b>04.1</b>Linux 工程师</a>
+        <a href="#user-smb"><b>04.2</b>中小公司</a>
+        <a href="#opportunities"><b>04.3</b>选型清单</a>
+      </nav>
+
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="card pad"><span class="badge high">Linux 工程师</span><h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">技术商品化，岗位分层</h3><p class="small muted" style="margin:0">内核/发行版/工具链已高度商品化，生产端通用定制需求收缩；薪资上限由可替代性决定，深水区仍有溢价。</p></div>
+        <div class="card pad"><span class="badge">中小公司</span><h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">OS 供应已经分层</h3><p class="small muted" style="margin:0">芯片/模组 BSP、发行版/OSV、ODM/整机各交付一层；关键是哪一层做差异化、哪一层买确定性。</p></div>
+        <div class="card pad"><span class="badge mid">判断</span><h3 style="font-size:17px;margin:9px 0 5px;line-height:1.35">先场景清单，再谈自主</h3><p class="small muted" style="margin:0">外设、实时、认证、长期供货逐项打勾；打勾率不够，换 OS 或换板子，别用“98%”说服自己。</p></div>
+      </div>
+
+      <div class="chart-title" data-num="04.1"><h3 id="user-workers">Linux 工程师：技术商品化之后，岗位在分层</h3><span>价格是结果，原因在技术演进与需求结构</span></div>
+      <p class="chart-sub" style="max-width:1000px">Linux 相关技术已经大规模开源，RHEL/Ubuntu/openEuler/Anolis 的发行版质量也足够好；生产端大量“定制发行版、改内核、装系统”的工作被上游、发行版和芯片厂 BSP 吸收。结果是：Linux 用得更多，但通用 Linux 技能的边际价值下降，工程师薪资因而受限；溢价转向少数不可替代的责任。</p>
+
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="card pad"><span class="badge high">技术侧</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">技术已开源，发行版够好</h3><p class="small muted" style="margin:0">6.6/6.12/6.18 LTS、PREEMPT_RT、sched_ext、io_uring、eBPF、CXL、Rust、多架构进入上游；RHEL/Ubuntu/openEuler/Anolis 提供 10 年生命周期、ABI、认证、CVE/SBOM。</p></div>
+        <div class="card pad"><span class="badge">需求侧</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">企业买“确定性”，不再自建</h3><p class="small muted" style="margin:0">关键业务买订阅/支持/合规；云用云厂商 OS；OEM/嵌入式用板厂 BSP、Yocto/Buildroot；只有差异化场景才需要深度定制。</p></div>
+        <div class="card pad"><span class="badge mid">结果</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">通用技能贬值，深水区稀缺</h3><p class="small muted" style="margin:0">装系统、基础运维、重复适配的议价权下降；上游、调度/内存/IO、实时/安全、AI 基础设施、跨层性能仍然缺人。</p></div>
+      </div>
+
+      <div class="chart-title"><h3>技术演进：从“自己改”到“上游 + 发行版 + BSP”</h3><span>被替代的是通用定制，不是 Linux 本身</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>过去的工作</th><th>现在由谁吸收</th><th>对工程师需求的影响</th></tr></thead>
+          <tbody>
+            <tr><td>自建发行版、裁剪内核</td><td>RHEL/Ubuntu Pro/openEuler/Anolis + OSV</td><td>通用发行版定制减少；维护、认证、迁移仍需要人</td></tr>
+            <tr><td>自己写驱动、板级适配</td><td>SoC/模组厂 BSP/SDK + upstream</td><td>通用驱动减少；新芯片、车规、实时深水区仍稀缺</td></tr>
+            <tr><td>手工部署、基础调优</td><td>云镜像、K8s、immutable OS、OTA</td><td>基础运维减少；平台/SRE/可观测需求上升</td></tr>
+            <tr><td>自己补安全、追 CVE</td><td>发行版 CVE/SBOM、FIPS/等保、热补丁</td><td>通用安全运维减少；合规、审计、供应链安全仍缺</td></tr>
+            <tr><td>项目制交付、一次性适配</td><td>产品化订阅、云服务、OSV 生态</td><td>项目型岗位减少；产品/售前/交付要求更高</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout amber" style="margin-top:12px">
+        <svg class="icon"><use href="#i-warning"/></svg>
+        <div><b>薪资为什么受限：</b>不是 Linux 没市场，而是“会 Linux”不再是稀缺能力。技术开源、发行版成熟、芯片厂 BSP 和云镜像替代了生产端大量定制工作；供给端又有大量运维/应用/测试人员转入。通用岗位的议价权下降，薪资上限由可替代性决定；只有能承担停机、性能、认证、安全责任的岗位才有溢价。</div>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>岗位分层：哪些在贬值，哪些仍稀缺</h3><span>看技术门槛、供需和责任，不看岗位名称</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>工作类型</th><th>技术门槛</th><th>供需</th><th>趋势</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>装系统 / 基础运维</td><td>低</td><td>供大于求</td><td>下降</td><td>自动化、云镜像、K8s 把安装配置标准化</td></tr>
+            <tr><td>发行版打包 / 国产化适配</td><td>中</td><td>收缩</td><td>下降/持平</td><td>发行版成熟，重复适配多、可替代性高</td></tr>
+            <tr><td>通用驱动 / BSP</td><td>中高</td><td>板厂吸收</td><td>持平</td><td>厂商 SDK 覆盖通用板卡；新芯片/车规仍缺</td></tr>
+            <tr><td>内核调度 / 内存 / IO / 隔离</td><td>很高</td><td>稀缺</td><td>上升</td><td>云、AI、芯片性能靠这些深水区拉开差距</td></tr>
+            <tr><td>实时 / 汽车 / 机器人</td><td>高</td><td>稀缺</td><td>上升</td><td>PREEMPT_RT、功能安全、控制周期需要系统能力</td></tr>
+            <tr><td>云原生 OS / 平台工程</td><td>高</td><td>强需求</td><td>上升</td><td>K8s、immutable OS、OTA、可观测成为基础设施</td></tr>
+            <tr><td>AI 基础设施 / 性能</td><td>高</td><td>强需求</td><td>上升</td><td>GPU/NPU、RDMA、KV cache、集群调度</td></tr>
+            <tr><td>安全 / 合规 / 认证</td><td>高</td><td>稀缺</td><td>上升</td><td>CVE/SBOM、等保、功能安全、供应链审计</td></tr>
+            <tr><td>OS 产品 / 售前 / 交付</td><td>中高</td><td>少而值钱</td><td>上升</td><td>需要技术判断、TCO、认证和客户场景</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>能力方向：从“会 Linux”到“能承担不可替代责任”</h3><span>先选行业，再选深水区，最后选岗位</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>方向</th><th>技术抓手</th><th>需求逻辑</th><th>风险</th></tr></thead>
+          <tbody>
+            <tr><td>上游内核</td><td>调度、内存、IO、隔离、BPF、Rust</td><td>云/AI/芯片的性能和稳定性靠内核深水区</td><td>门槛高、周期长、需要长期投入</td></tr>
+            <tr><td>芯片/驱动/BSP</td><td>C、DTS、时钟/电源、PCIe、功耗/热</td><td>新芯片、车载、机器人需要板级 bring-up</td><td>绑定芯片厂，项目周期波动</td></tr>
+            <tr><td>实时/功能安全</td><td>PREEMPT_RT、cyclictest、ISO 26262</td><td>汽车/工业/机器人需要可验证的时延和安全证据</td><td>认证周期长、责任重</td></tr>
+            <tr><td>云原生 OS/平台</td><td>K8s、immutable OS、OTA、eBPF</td><td>云/边缘的基础设施标准化，平台能力稀缺</td><td>云绑定、值班压力</td></tr>
+            <tr><td>AI 基础设施</td><td>GPU/NPU、RDMA、KV cache、集群调度</td><td>AI 集群扩张，性能/利用率直接影响成本</td><td>GPU 供应、框架变化快</td></tr>
+            <tr><td>安全/合规</td><td>CVE/SBOM、FIPS/等保、供应链审计</td><td>政企/金融/关键基础设施的准入门槛</td><td>合规成本高、更新压力大</td></tr>
+            <tr><td>OS 产品/售前</td><td>benchmark、TCO、认证、竞品</td><td>OSV/整机/云需要把技术翻译成商业价值</td><td>需要技术+商业复合能力</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout teal" style="margin-top:12px">
+        <svg class="icon"><use href="#i-check"/></svg>
+        <div><b>结论：</b>Linux 的装机量还会增长，但“通用 Linux 工程师”的数量增长更快，生产端定制需求又在收缩，所以薪资受限是结构性的。真正的溢价来自四类责任：上游贡献、深水区定位（调度/内存/IO/隔离）、行业准入（实时/汽车/安全/认证）、以及把内核能力做成产品/平台。只做发行版适配、装系统、改几个 patch，三五年后最容易被替代。</div>
+      </div>
+
+      <div class="chart-title" data-num="04.2"><h3 id="user-smb">中小公司：OS 是供应链选择，不是研发项目</h3><span>大公司也不写通用 OS；关键是控制点</span></div>
+      <p class="chart-sub" style="max-width:1000px">OS 的供给已经分层：芯片/模组厂交付 BSP，发行版/OSV 交付集成与生命周期，ODM/整机交付产品化。大公司也不自己写通用 OS——云厂商在 upstream 上做深度定制，车企/OEM 跟 Tier1/芯片厂 BSP。问题不是“写不写”，而是“在哪一层做差异化、哪一层必须买”。</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>供给层</th><th>谁交付</th><th>交付内容 / 适合产品</th><th>差异化的位置</th><th>风险</th></tr></thead>
+          <tbody>
+            <tr><td>芯片/模组/开发板 BSP/SDK</td><td>瑞芯微、全志、NXP、NVIDIA Jetson、TI、高通、联发科、地平线、黑芝麻</td><td>板级驱动、启动、功耗、外设；智能硬件、网关、机器人、车载域控</td><td>板级 bring-up、功耗/热、实时、长期供货</td><td>绑定厂商内核/BSP；errata、EOL、支持年限要谈</td></tr>
+            <tr><td>通用发行版</td><td>Ubuntu、Debian、RHEL/SUSE</td><td>用户态生态、工具链、云镜像、认证；AI/机器人、服务器、NAS</td><td>生态、云集成、运维体系</td><td>新硬件使能可能滞后；实时/车规要另做</td></tr>
+            <tr><td>国内全场景 OS / OSV</td><td>openEuler、Anolis、OpenCloudOS + 麒麟/统信等</td><td>多架构、信创、服务器/云/边缘、行业设备</td><td>合规、生命周期、国产芯片、行业集成</td><td>具体 BSP/外设/实时/认证要逐项验证</td></tr>
+            <tr><td>Yocto/Buildroot</td><td>社区 + 芯片厂 BSP</td><td>镜像裁剪、OTA、成本控制；定制设备、网关、消费电子</td><td>镜像、启动速度、成本、设备管理</td><td>工程量大，长期维护靠团队</td></tr>
+            <tr><td>RTOS/Android/Hypervisor</td><td>Zephyr、FreeRTOS、Android Automotive、Jailhouse/ACRN</td><td>实时、安全隔离、座舱/安全岛/混合关键性</td><td>实时性、功能安全、隔离</td><td>不是通用 Linux；需要专门团队</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:12px">
+        <svg class="icon"><use href="#i-chip"/></svg>
+        <div><b>不同产品停在哪一层：</b>智能音箱/摄像头/网关 = SoC 厂 SDK + Buildroot/Yocto，差异化在应用/云/成本；机器人 = Ubuntu + ROS 2 + PREEMPT_RT，差异化在运动控制/感知；NAS = Debian/Ubuntu + 存储栈，差异化在数据服务/可靠性；车载 = Tier1/芯片厂 BSP + Linux + RTOS 安全岛，差异化在座舱/ADAS/安全证据；服务器/云 = openEuler/Anolis/Ubuntu/RHEL，差异化在合规/云/ISV。</div>
+      </div>
+
+      <div class="chart-title" style="margin-top:24px"><h3>按场景选：默认候选与切换条件</h3><span>不是“哪个 OS 最好”，而是“哪个 OS 最适合你的约束”</span></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>场景</th><th>默认候选</th><th>什么时候选 openEuler/Anolis</th><th>什么时候直接用板厂 OS</th></tr></thead>
+          <tbody>
+            <tr><td>通用服务器/云/信创</td><td>openEuler、Anolis、OpenCloudOS、RHEL、Ubuntu</td><td>多厂商/中立治理/信创/国产芯片优先 openEuler；阿里云/云原生优先 Anolis</td><td>不建议；服务器要长期支持/认证</td></tr>
+            <tr><td>智能设备/网关</td><td>板厂 SDK + Yocto/Buildroot</td><td>国产化、边缘 AI、长期供货、需要 OSV 支持</td><td>量产快、外设简单、团队小</td></tr>
+            <tr><td>机器人/AGV</td><td>Ubuntu + ROS 2 + PREEMPT_RT</td><td>国内具身智能/信创/需要嵌入式支持</td><td>NVIDIA 平台用 Jetson Linux；板厂 SDK 做底</td></tr>
+            <tr><td>车载座舱/ADAS</td><td>Tier1/芯片厂 BSP + Linux + RTOS</td><td>非安全域/国产化座舱可评估；安全岛不用 Linux</td><td>车规量产通常跟 Tier1/芯片厂</td></tr>
+            <tr><td>NAS/存储</td><td>Debian/Ubuntu + 内核调优</td><td>需要国产化/集中支持</td><td>小团队快速出货</td></tr>
+            <tr><td>桌面/政企</td><td>麒麟、统信、openEuler + OSV</td><td>信创/等保/外设兼容是核心</td><td>消费级主板可不选</td></tr>
+            <tr><td>关键业务</td><td>RHEL/SUSE + ISV 认证</td><td>国产化替代时选 openEuler/麒麟/统信</td><td>不建议用消费级板厂 OS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card pad"><span class="badge high">openEuler 98%</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">是开源软件覆盖率，不是场景覆盖率</h3><p class="small muted" style="margin:0">openEuler 公开口径是支持全球 98% 的主流开源软件。通用服务器/云/边缘可作默认候选；定制外设/实时/车规仍要做 BSP、cyclictest、认证 POC。</p></div>
+        <div class="card pad"><span class="badge">openEuler vs Anolis</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">中立多供应商 vs 阿里云绑定</h3><p class="small muted" style="margin:0">要信创/多厂商/国产芯片，优先 openEuler + 麒麟/统信/浪潮等 OSV；已在阿里云/云原生栈，优先 Anolis。</p></div>
+        <div class="card pad"><span class="badge mid">什么时候自研</span><h3 style="font-size:17px;margin:8px 0 4px;line-height:1.35">看控制点，不看公司大小</h3><p class="small muted" style="margin:0">大公司也不写通用 OS，只在云/芯片/安全边界做深度定制。真正值得长期自研的是芯片/模组、OSV、安全/认证、超大规模云四类主体。</p></div>
+      </div>
+
+      <div class="callout amber" style="margin-top:14px">
+        <svg class="icon"><use href="#i-warning"/></svg>
+        <div><b>经营视角：</b>OS 是 BOM 里的成本项和风险项，不是估值故事。客户不会因为“我们自研了 OS”多付钱，只会因为“稳定交付、合规、成本可控”买单。选型七步：列场景清单 → 问 BSP/errata/支持年限 → 两个候选 POC → 查 CVE/SBOM/认证 → 算三年 TCO → 谈源码/escrow/SLA → 留迁移退路。</div>
+      </div>
+
+    </section>
+
+    <section class="section" id="opportunities">
+      <div class="section-head">
+        <div class="section-num">04.3</div>
+        <div>
+          <div class="section-kicker">DECISION CHECKLIST</div>
+          <h2>机会地图与选型清单：先淘汰，再签约</h2>
+          <p>把前面的市场与内核判断收束成可执行清单：哪些场景是“现在/中期/长期”，哪些客户愿意付钱，签约前必须问哪十个问题。</p>
+        </div>
+      </div>
+
+      <div class="opp-grid three">
+        <article class="opp-card">
+          <div class="opp-head"><h3>AI 基础设施 OS</h3><span class="opp-tag now">现在</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>云、AI 实验室、政企智算</p></div>
+            <div class="opp-block"><b>价值</b><p>GPU/NPU 驱动、调度、显存、RDMA、KV cache、模型加载</p></div>
+          </div>
+          <div class="opp-verdict">门槛：芯片适配 + 性能调优 + MLOps 集成。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>实时 / 机器人 / 汽车</h3><span class="opp-tag now">现在</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>机器人、汽车、工业</p></div>
+            <div class="opp-block"><b>价值</b><p>PREEMPT_RT、功能安全、TSN/EtherCAT、OTA</p></div>
+          </div>
+          <div class="opp-verdict">门槛：ISO 26262 / IEC 61508、BSP、车规质量。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>遗留 Linux 延长支持</h3><span class="opp-tag now">现在</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>金融、政府、制造</p></div>
+            <div class="opp-block"><b>价值</b><p>CentOS/RHEL/Ubuntu 旧版延长、CVE 回填</p></div>
+          </div>
+          <div class="opp-verdict">门槛：补丁能力 + 合规；典型“现金牛”。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>合规 OS / 安全</h3><span class="opp-tag now">现在</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>政府、金融、医疗</p></div>
+            <div class="opp-block"><b>价值</b><p>FIPS/CIS/STIG/CRA、SBOM、签名启动</p></div>
+          </div>
+          <div class="opp-verdict">门槛：认证、审计、持续证据。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>边缘 / 设备 OS</h3><span class="opp-tag mid">中期</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>OEM、工业、零售</p></div>
+            <div class="opp-block"><b>价值</b><p>不可变、OTA、远程管理、低功耗</p></div>
+          </div>
+          <div class="opp-verdict">门槛：设备生态、BSP、长期供货。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>国产芯片使能</h3><span class="opp-tag long">中长期</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>国产 CPU/GPU/NPU、整机</p></div>
+            <div class="opp-block"><b>价值</b><p>多架构、驱动、性能、认证</p></div>
+          </div>
+          <div class="opp-verdict">门槛：芯片合作、社区、长期维护。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>OSV / 生态网络</h3><span class="opp-tag now">现在</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>区域 OSV、整机厂、集成商</p></div>
+            <div class="opp-block"><b>价值</b><p>社区公共底座 + 认证/生命周期/BSP + 支持分包</p></div>
+          </div>
+          <div class="opp-verdict">门槛：治理中立、兼容测试、品牌/渠道；适合 openEuler 模式。</div>
+        </article>
+        <article class="opp-card">
+          <div class="opp-head"><h3>电信 / Open RAN</h3><span class="opp-tag mid">中期</span></div>
+          <div class="opp-body">
+            <div class="opp-block"><b>客户</b><p>运营商、设备商、云</p></div>
+            <div class="opp-block"><b>价值</b><p>核心网/NFV、CU/DU、PTP、DPDK、加速卡、HA</p></div>
+          </div>
+          <div class="opp-verdict">门槛：运营商认证、L1/PHY 硬实时、现场服务。</div>
+        </article>
+      </div>
+
+      <div class="card pad" style="margin-top:16px">
+        <div class="chart-title"><h3>选型 10 问</h3><span>给企业 / 投资机构</span></div>
+        <p class="chart-sub">不要被“自研”“patch 数量”“国产化率”单一指标带走。</p>
+        <div class="check-grid">
+          <div class="check-card">
+            <h3>技术与生命周期</h3>
+            <ul class="check-list">
+              <li><input type="checkbox"> 基线是 6.6 / 6.12 / 6.18？上游 EOL 和厂商支持到哪一年？</li>
+              <li><input type="checkbox"> 有多少 patch 已 upstream？厂商是否是相关子系统 maintainer？</li>
+              <li><input type="checkbox"> 能否提供 patch 清单、SBOM、CVE 记录、回归报告？</li>
+              <li><input type="checkbox"> 实时/隔离/AI 加速器是否有可复现 benchmark？</li>
+              <li><input type="checkbox"> 多架构（x86/ARM/LoongArch/RISC-V/SW64）覆盖如何？</li>
+            </ul>
+          </div>
+          <div class="check-card">
+            <h3>商业与退出</h3>
+            <ul class="check-list">
+              <li><input type="checkbox"> 认证：硬件/ISV/云市场/FIPS/CC/STIG/CIS/行业？</li>
+              <li><input type="checkbox"> 支持：24×7 SLA、TAM、Livepatch、知识库？</li>
+              <li><input type="checkbox"> 合规：CRA/SBOM/签名启动/可复现构建？</li>
+              <li><input type="checkbox"> 迁移：换版本/换厂商/回社区版的成本？</li>
+              <li><input type="checkbox"> 生态：数据库/中间件/云市场/开发者/行业 ISV？</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout teal" style="margin-top:16px">
+        <svg class="icon"><use href="#i-arrow"/></svg>
+        <div><b>最终结论：</b>Red Hat 和 Ubuntu 证明“开源可以赚钱”，但赚的是维护责任、认证、合规和支持；openEuler/Anolis 证明“社区可以成为公共底座”，钱由 OSV、云、整机和集成商分层赚；国内厂商的机会不是再做一个小 Red Hat，而是在 AI 基础设施、电信/Open RAN、实时/汽车/机器人、遗留支持、合规、边缘和国产芯片上做“场景化 OS”。<b>内核是底座，场景才是溢价；社区是公共品，交付才是收费口。</b></div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head">
+        <div class="section-num">附录</div>
+        <div>
+          <div class="section-kicker">SOURCES &amp; METHOD</div>
+          <h2>数据与来源</h2>
+          <p>以下为关键来源；完整 72 项来源、测算口径和术语表见同目录 Markdown 报告。openEuler“98%”为厂商公开口径（支持全球 98% 主流开源软件），不是 98% 业务场景覆盖率。</p>
+        </div>
+      </div>
+      <div class="source-grid">
+        <a class="source-link" href="https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>IBM 2025 Annual Report（SEC 10-K）</span></a>
+        <a class="source-link" href="https://www.redhat.com/en/store/red-hat-enterprise-linux-server" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Red Hat Store：RHEL Server 价格</span></a>
+        <a class="source-link" href="https://access.redhat.com/support/policy/updates/errata" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Red Hat 生命周期政策</span></a>
+        <a class="source-link" href="https://ubuntu.com/pro" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Ubuntu Pro</span></a>
+        <a class="source-link" href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Ubuntu 生命周期</span></a>
+        <a class="source-link" href="https://documentation.ubuntu.com/kteam-docs/public/reference/kernels/uknext/ubuntu_code_patches.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Ubuntu 内核补丁分类（SAUCE）</span></a>
+        <a class="source-link" href="https://growthmarketreports.com/report/server-operating-systems-market-global-industry-analysis" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>服务器 OS 市场规模测算</span></a>
+        <a class="source-link" href="https://www.top500.org/statistics/details/osfam/1/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>TOP500 Linux 统计</span></a>
+        <a class="source-link" href="https://www.kernel.org/releases.json" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>kernel.org releases</span></a>
+        <a class="source-link" href="https://kernelnewbies.org/Linux_7.3" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>KernelNewbies Linux 7.3</span></a>
+        <a class="source-link" href="https://kernelnewbies.org/Linux_7.4" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>KernelNewbies Linux 7.4</span></a>
+        <a class="source-link" href="https://kernelnewbies.org/Linux_6.18" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>KernelNewbies Linux 6.18</span></a>
+        <a class="source-link" href="https://www.openeuler.org/zh/download" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 版本与下载</span></a>
+        <a class="source-link" href="https://docs.openeuler.org/zh/docs/24.03_LTS_SP4/server/releasenotes/key_features.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 24.03 SP4 关键特性</span></a>
+        <a class="source-link" href="https://www.kylinos.cn/about/news/1960318011530870785.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>银河麒麟 V11 发布</span></a>
+        <a class="source-link" href="https://www.uniontech.com/news-info/3007.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>统信服务器 V25（2510）</span></a>
+        <a class="source-link" href="https://datastat.openeuler.org/zh/overview" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 数据统计（2026-12）</span></a>
+        <a class="source-link" href="https://www.openeuler.org/zh/download/commercial-release/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 商业发行版列表</span></a>
+        <a class="source-link" href="https://www.openeuler.org/zh/news/openEuler/20231229-summit3/20231229-summit3.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 2023 Summit：98% 主流开源软件</span></a>
+        <a class="source-link" href="https://openanolis.cn/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>OpenAnolis 官网（伙伴/装机/发行版）</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/blob/OLK-6.6/arch/arm64/kernel/xcall/core.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler Xcall 源码</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/blob/openEuler-26.09/kernel/sched/ext.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler 26.09 sched_ext</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/pulls/19088" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler sched_ext 回移 PR !19088</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/pulls/19718" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler sched_ext kABI PR !19718</span></a>
+        <a class="source-link" href="https://gitee.com/anolis/cloud-kernel/pulls/13166" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Anolis CAS 前置补丁 PR !13166</span></a>
+        <a class="source-link" href="https://gitee.com/anolis/cloud-kernel/pulls/7647" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Anolis CAS 特性 PR !7647</span></a>
+        <a class="source-link" href="https://gitee.com/Tencent/OpenCloudOS-Kernel" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>腾讯 OpenCloudOS-Kernel</span></a>
+        <a class="source-link" href="https://insights.linuxfoundation.org/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>LFX Insights 开源贡献统计</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/blob/OLK-6.6/arch/arm64/lib/copy_from_user.S" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler copy_from_user 可选优化</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/blob/OLK-6.6/drivers/misc/zcopy/zcopy.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler zcopy 源码</span></a>
+        <a class="source-link" href="https://gitee.com/openeuler/kernel/blob/OLK-6.6/block/blk-ioinf.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>openEuler IOInflight 源码</span></a>
+        <a class="source-link" href="https://gitee.com/anolis/cloud-kernel/blob/devel-6.6/mm/pagecache_limit.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Anolis per-memcg pagecache_limit</span></a>
+        <a class="source-link" href="https://gitee.com/anolis/cloud-kernel/tree/devel-6.6/security/lua" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Anolis Lua-LSM</span></a>
+        <a class="source-link" href="https://gitee.com/anolis/cloud-kernel/blob/devel-6.6/kernel/sched/group_balancer.c" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>Anolis Group Balancer</span></a>
+        <a class="source-link" href="https://kernelnewbies.org/Linux_6.12" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>KernelNewbies Linux 6.12</span></a>
+        <a class="source-link" href="https://docs.kernel.org/networking/psp.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>PSP 协议文档</span></a>
+        <a class="source-link" href="https://docs.kernel.org/filesystems/fuse/fuse-io-uring.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>FUSE io_uring 文档</span></a>
+        <a class="source-link" href="https://docs.kernel.org/filesystems/failfs.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"/></svg><span>failfs 文档</span></a>
+      </div>
+      <p class="table-note">免责声明：本文为公开资料研究，不构成投资建议。第三方市场测算、厂商口径、性能数据可能存在偏差；7.4 为开发版；采购/选型请以官方报价、合同、测试和认证为准。完整版：<a href="15_Linux发行版商业模式与内核增强深度调研_2026.md">15_Linux发行版商业模式与内核增强深度调研_2026.md</a></p>
+      <div class="footer">
+        <span><b>Linux 的商业、市场、内核与用户</b> · OS系列（二）</span>
+        <span>OS 系列 · 第 2 篇 ｜ 商业模式 / 市场空间 / 内核演进 / 用户选择<br>数据截止 2026-12-03 · 研究材料，不构成投资建议</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="backtop" id="backtop" type="button" title="回到顶部" aria-label="回到顶部">
+  <svg class="icon"><use href="#i-arrow"/></svg>
+</button>
+
+<script>
+(function(){
+  var progress = document.getElementById('progress');
+  var backtop = document.getElementById('backtop');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || window.pageYOffset;
+    if(progress) progress.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    if(backtop) backtop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a, .topnav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function setActive(id){
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  function openHashDetails(){
+    var id = window.location.hash.slice(1);
+    if(!id) return;
+    var target = document.getElementById(id);
+    if(target && target.tagName === 'DETAILS') target.open = true;
+  }
+  window.addEventListener('hashchange', openHashDetails);
+  openHashDetails();
+
+  var mobileNav = document.getElementById('mobileNav');
+  if(mobileNav){
+    mobileNav.addEventListener('change', function(){
+      if(this.value){ window.location.hash = this.value; this.value = ''; }
+    });
+  }
+
+  var expandAll = document.getElementById('expandAll');
+  if(expandAll){
+    expandAll.addEventListener('click', function(){
+      var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+      var shouldOpen = all.some(function(d){ return !d.open; });
+      all.forEach(function(d){ d.open = shouldOpen; });
+      this.querySelector('span').textContent = shouldOpen ? '收起细节' : '展开细节';
+    });
+  }
+
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.slice.call(document.querySelectorAll('details')).forEach(function(d){ d.open = true; });
+  });
+
+  if(backtop) backtop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+
+</body>
+</html>
