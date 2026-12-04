@@ -834,7 +834,7 @@ section[id],h3[id]{scroll-margin-top:84px}
 <p>传统 OS 可观测性给的是 CPU、内存、I/O 指标；Agent 场景需要知道「哪一次工具调用触发了越权访问」「哪个上下文 chunk 被反复加载」「哪段模型交互产生了敏感数据访问」。openEuler 26.09 的 AcTrail 把系统行为、模型交互与敏感访问处置统一到可追溯的 Agent 语义行为轨迹 <span class="ev a">A</span>；阿里云 Agentic OS 的 AgentSight 提供零侵入的全链路细粒度数据采集与关联分析 <span class="ev a">A</span>。</p>
 <p>这类能力的共同特征是<strong>旁路观测</strong>：不改 Agent 代码、不干扰推理过程。这是一个明确的设计约束，而非可选项。</p>
 <h3 id="s2-7">2.7 六项需求与现有能力的对账</h3>
-<div class="opt-table-caption">表 2 · 六项需求与现有能力对账</div><table>
+<div class="opt-table-caption">表 2 · 六项需求与现有能力对账</div><div class="opt-table-wrap"><table>
 <thead><tr><th style="width:18%">需求</th><th style="width:32%">上游 Linux 现状</th><th style="width:32%">厂商补充手段</th><th style="width:18%">成熟度</th></tr></thead>
 <tbody>
 <tr><td>显存计量/驱逐</td><td>7.3 引入 dmem cgroup 竞争驱逐；amdgpu/xe 支持 <span class="ev a">A</span></td><td>NVIDIA CDMM 把一致性显存对内核隐藏 <span class="ev b">B</span></td><td>刚落地</td></tr>
@@ -844,7 +844,7 @@ section[id],h3[id]{scroll-margin-top:84px}
 <tr><td>Agent 沙箱</td><td>failfs + fchroot(2) 提供文件系统隔离原语 <span class="ev a">A</span>；无完整沙箱管理</td><td>Firecracker/gVisor/Kata；openEuler &lt;50ms；阿里云 5000 沙箱/10s <span class="ev a">A</span></td><td>产业领先于内核</td></tr>
 <tr><td>语义可观测</td><td>eBPF/tracepoint 通用能力，无语义层 <span class="ev a">A</span></td><td>AcTrail/AgentCensor、AgentSight <span class="ev a">A</span></td><td>早期</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="small">成熟度列为本文判断 <span class="ev i">推断</span>，依据为「是否进入上游主线 + 是否有多厂商实现 + 是否有公开第三方复现」三项。</p>
 </section>
 <section id="s3">
@@ -1401,7 +1401,7 @@ Agent 有 90%~95% 时间在"等"，热池让这些空闲不再浪费；<br/>
 <div class="callout warn"><div class="t">未找到公开一手证据的实体</div>针对旷视、云从、依图、智谱、MiniMax、月之暗面、阶跃星辰，本轮未找到 OS / 内核层的公开一手材料，本报告不作断言；完整 No-Go 清单与口径见 13.2。商汤大装置 SenseCore 材料较充分，但定位是 AI 基础设施平台而非 OS，见 7.3。<span class="ev c">C</span></div>
 <h3 id="s7-2">7.2 沙箱初创：把「创建」重新定义为「恢复」</h3>
 <p>Agent 沙箱市场在 2026 年迅速成型。多份调研交叉显示，三种隔离栈（OCI 容器 + Kata、Firecracker microVM、gVisor 用户态内核）在同一价位上竞争，说明<strong>市场定价的是沙箱槽位，而不是隔离技术本身</strong> <span class="ev c">C</span>。</p>
-<div class="opt-table-caption">表 6 · Agent 沙箱三种隔离栈：启动、状态与边界</div><table>
+<div class="opt-table-caption">表 6 · Agent 沙箱三种隔离栈：启动、状态与边界</div><div class="opt-table-wrap"><table>
 <thead><tr><th style="width:16%">方案</th><th style="width:19%">隔离边界</th><th style="width:17%">启动口径</th><th style="width:20%">状态能力</th><th style="width:28%">对 OS 的启示</th></tr></thead>
 <tbody>
 <tr><td>Firecracker（E2B 等）</td><td>KVM 硬件 VM，独立 guest 内核</td><td>冷启动约 125—170ms；uffd 快照恢复 11—18ms <span class="ev c">C</span></td><td>快照 / 分叉 / 暂停恢复</td><td>微架构侧信道仍是边界；快照 OKR 成为核心指标</td></tr>
@@ -1410,7 +1410,7 @@ Agent 有 90%~95% 时间在"等"，热池让这些空闲不再浪费；<br/>
 <tr><td>runC 原生容器</td><td>共享内核 + namespace</td><td>约 85—140ms <span class="ev c">C</span></td><td>无独立状态边界</td><td>作为不可信代码边界已被多数厂商放弃</td></tr>
 <tr><td>Agent Substrate</td><td>可插拔 microVM / gVisor</td><td>恢复 &lt; 500ms（Google 口径）</td><td>Actor 状态与 Worker 算力解耦</td><td>把「容量模型」从常驻 Pod 改成快照+热池</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="small">冷启动口径不统一（「返回沙箱对象」与「执行第一条命令」可能差一个数量级），本节只说明量级，不作容量预算；详见 13.2。<span class="ev c">C</span></p>
 <p>一份覆盖 26 家提供商的调研给出两个关键观察：①E2B、Daytona、Blaxel 在标准化 1vCPU+2GB 槽位上收敛到约 0.083 美元/小时，尽管隔离栈不同；②冷启动是市场中最容易被操纵的指标 <span class="ev c">C</span>。另有技术综述归纳了四家「创建即恢复」的共同结论：<strong>创建的本体是恢复，不是启动</strong>；实现路径分为快照恢复（E2B、CubeSandbox、OpenSandbox FC 路径）与预热池（agent-sandbox、OpenSandbox 容器路径）<span class="ev c">C</span>。</p>
 <h3 id="s7-3">7.3 商汤大装置：AI 公司如何反向定义 OS 需求</h3>
@@ -1571,7 +1571,7 @@ Agent 有 90%~95% 时间在"等"，热池让这些空闲不再浪费；<br/>
 <h3 id="s9-2">9.2 关键空白：Guest OS 内没有 Agent 系统服务</h3>
 <div class="callout warn"><div class="t">必须点明的结论</div>上述全部方案中，<strong>Guest OS 内部只有「薄 agent」——截图 + 合成输入 + shell</strong>。没有任何主流 Guest OS 提供：Guest 侧模型服务、Guest 侧 intent API、Guest 侧 Agent 权限模型、Guest 侧审计汇出。<span class="ev b">B</span>（对公开方案的归纳）<br/><br/>因此，当前「Guest OS 原生支持 Agent」实际等价于<strong>「Guest 内预置 CUA 客户端 + 宿主侧 MCP 网关」</strong>。要真正原生化，Guest 内需要一个开机自启、非交互登录可用、能枚举/操作 UI、能上报能力清单、接受宿主策略下发与审计回收的 system service。当前可复用的最接近构件是 Linux 桌面的 <strong>AT-SPI</strong> 与 Windows 的 <strong>UIA</strong>，而非任何现成 Agent 服务。<span class="ev i">推断</span></div>
 <h3 id="s9-3">9.3 GPU 如何进入 Guest：四条路径的性能与隔离权衡</h3>
-<div class="opt-table-caption">表 8 · GPU 进入 Guest 的四条路径</div><table>
+<div class="opt-table-caption">表 8 · GPU 进入 Guest 的四条路径</div><div class="opt-table-wrap"><table>
 <thead><tr><th style="width:15%">路径</th><th style="width:22%">机制</th><th style="width:20%">优势</th><th style="width:25%">代价 / 边界</th><th style="width:18%">适用场景</th></tr></thead>
 <tbody>
 <tr><td>VFIO 整卡直通</td><td>IOMMU 把整卡交给单一 VM，Guest 装原厂驱动</td><td>近裸机性能</td><td>独占、不友好热插拔；宿主机基本无法再调用该卡；内核升级/驱动更新可能掉卡 <span class="ev c">C</span></td><td>大模型训练、整卡推理</td></tr>
@@ -1579,7 +1579,7 @@ Agent 有 90%~95% 时间在"等"，热池让这些空闲不再浪费；<br/>
 <tr><td>virtio-gpu / Venus</td><td>API 转发：每个 Vulkan/OpenGL 调用序列化→跨 VM→宿主机回放</td><td>兼容标准 OCI/K8s，无需独占硬件</td><td>一帧 1000—5000 次绘制调用，仅序列化延迟就吃掉 1—3ms（16.6ms 帧预算的 6—18%）；<strong>只翻译图形 API，对 CUDA / PhysX / RT Core 无能为力</strong> <span class="ev c">C</span></td><td>图形办公云桌面；仿真场景基本不可用</td></tr>
 <tr><td>驱动 ABI 转发（virtio-nvgpu）</td><td>2026-09 开源，在驱动 ABI 层做 ioctl 转发，Guest 跑原版 NVIDIA 用户态驱动</td><td>四台 VM 共享 RTX 3060，帧均匀度四个 9，性能损失 &lt;2%，CPU 开销无增加 <span class="ev c">C</span></td><td>安全边界仍弱；瞄准无头流媒体而非通用 AI 训练</td><td>无头渲染/编码；挑战 vGPU 授权定价权</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="small">数据来自媒体、厂商指南与项目 README <span class="ev c">C</span>，测量口径不统一，仅用于说明量级与权衡方向。</p>
 <p><strong>一条被反复验证的硬边界</strong> <span class="ev c">C</span>：<strong>GPU 状态无法被 hypervisor 快照</strong>，因此仿真断点续跑只能靠仿真器自己的 <code>save_state</code>；这与第 2 章 Agent 沙箱依赖快照恢复形成直接冲突——Agent 沙箱快照恢复得很漂亮，GPU 上下文恢复仍是空白。</p>
 <h3 id="s9-4">9.4 机密计算：Guest 与 Host 之间的信任反转</h3>
