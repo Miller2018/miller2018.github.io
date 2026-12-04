@@ -1,5 +1,5 @@
 ---
-title: "【 OS系列（四）：AI原生的操作系统 】"
+title: "OS系列（四）：AI原生的操作系统"
 date: 2026-12-04T12:40:00+08:00
 draft: false
 description: "AI 原生操作系统深度调研：Host 侧 AI Infra 与 Guest 侧 Agent 原生，六项新需求、五处内核缺口、国内外厂商路线与未来判断。"
@@ -18,6 +18,6 @@ reportLabel: "OS系列（四）"
 报告从 OS 为什么必须修改、六项新需求、上游答卷、五处结构性缺口、国内大厂路线、国外大厂边界重构、Guest OS 与端云协同、未来七个判断与结论建议展开。
 
 <div class="report-entry">
-  <p>深度报告 · 【 OS系列（四）：AI原生的操作系统 】</p>
+  <p>深度报告 · OS系列（四）：AI原生的操作系统</p>
   <a href="/reports/ai-native-os-2026.html">阅读全文 →</a>
 </div>
