@@ -9,3 +9,17 @@ var _hmt = _hmt || [];
 })();
 </script>
 {{- end }}
+
+{{- /* 带 reportUrl 的文章：从任何入口进入都直达全文；?intro=1 可查看简介页 */}}
+{{- with .Params.reportUrl }}
+{{- $report := . }}
+<script>
+(function () {
+  if (location.search.indexOf('intro=1') !== -1) return;
+  var target = {{ $report }};
+  var full = new URL(target, location.origin).href;
+  if (location.href !== full) location.replace(full);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url={{ $report }}"></noscript>
+{{- end }}
