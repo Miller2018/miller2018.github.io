@@ -1,6 +1,6 @@
 # https://miller2018.github.io full content
 
-> Complete readable text of all in-depth reports. 
+> Complete readable text of all in-depth reports.
 > Organized by publish date. Each section gives canonical URLs and the full body.
 
 Author: Miller | GitHub: https://github.com/Miller2018

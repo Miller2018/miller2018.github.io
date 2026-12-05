@@ -24,6 +24,20 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python deps
+        run: pip install beautifulsoup4
+
+      - name: Apply SEO/GEO (idempotent)
+        run: python scripts/seo_geo_apply.py
+
+      - name: SEO/GEO pre-publish gate
+        run: python scripts/seo_geo_check.py
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
