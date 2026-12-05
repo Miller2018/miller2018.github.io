@@ -1,0 +1,25 @@
+{{- define "main" }}
+{{- $email := "" }}
+{{- range site.Params.socialIcons }}
+  {{- if eq .name "email" }}{{ $email = .url }}{{ end }}
+{{- end }}
+
+<div class="about-page">
+  <header class="about-hero">
+    <p class="hp-eyebrow">关于我 / ABOUT</p>
+    <h1 class="about-title">{{ .Title }}</h1>
+    <p class="about-lead">{{ .Description }}</p>
+    {{- with $email }}
+    <div class="about-contacts">
+      <span class="about-contact"><span class="about-contact-label">邮箱</span><a href="{{ . }}">{{ strings.TrimPrefix "mailto:" . }}</a></span>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content md-content hp-resume-body about-content">{{ .Content }}</div>
+  {{- end }}
+
+  <a class="about-back" href="{{ "/" | relURL }}">← 返回首页</a>
+</div>
+{{- end }}
