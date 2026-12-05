@@ -3,10 +3,16 @@
 {{- range site.Params.socialIcons }}
   {{- if eq .name "email" }}{{ $email = .url }}{{ end }}
 {{- end }}
-{{- $posts := where site.RegularPages "Section" "posts" }}
-{{- $posts = where $posts "Params.hideInHome" "!=" true }}
-{{- $posts = sort $posts "Date" "desc" }}
-{{- $posts = first 6 $posts }}
+{{- $featured := site.Data.feature }}
+{{- $limit := $featured.limit | default 6 }}
+{{- $posts := slice }}
+{{- range $i, $item := $featured.posts }}
+  {{- if lt $i $limit }}
+    {{- with site.GetPage (printf "/%s" $item.path) }}
+      {{- $posts = $posts | append (dict "page" . "cfg" $item) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
 <div class="homepage">
   <aside class="hp-side">
     <nav class="hp-side-nav" aria-label="页面区块导航">
@@ -86,28 +92,30 @@
       {{- if $posts }}
       <div class="hp-grid">
         {{- range $posts }}
+        {{- $p := .page }}
+        {{- $cfg := .cfg }}
         {{- $cat := "" }}
-        {{- with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
-        {{- $fallback := .Summary | plainify | truncate 80 }}
-        {{- $desc := .Params.description | default $fallback }}
-        {{- $mins := div (add .WordCount 299) 300 }}
+        {{- with $p.Params.categories }}{{ $cat = index . 0 }}{{ end }}
+        {{- $fallback := $p.Summary | plainify | truncate 80 }}
+        {{- $desc := $cfg.description | default $fallback }}
+        {{- $mins := div (add $p.WordCount 299) 300 }}
         {{- if lt $mins 1 }}{{ $mins = 1 }}{{ end }}
-        {{- $link := .RelPermalink }}
-        {{- if .Params.reportUrl }}{{ $link = .Params.reportUrl }}{{ end }}
+        {{- $link := $p.RelPermalink }}
+        {{- if $p.Params.reportUrl }}{{ $link = $p.Params.reportUrl }}{{ end }}
         <article class="hp-card">
           <div class="hp-card-top">
             {{- with $cat }}<span class="hp-card-cat">{{ . }}</span>{{ end }}
-            {{- with .Params.video }}
+            {{- with $p.Params.video }}
             <a class="hp-card-video" href="{{ . }}" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> 视频
             </a>
             {{- end }}
-            {{- with .Params.reportLabel }}<span class="hp-card-report">{{ . }}</span>{{ end }}
+            {{- with $p.Params.reportLabel }}<span class="hp-card-report">{{ . }}</span>{{ end }}
           </div>
-          <h3 class="hp-card-title"><a href="{{ $link }}">{{ .Title }}</a></h3>
+          <h3 class="hp-card-title"><a href="{{ $link }}">{{ $cfg.title | default $p.Title }}</a></h3>
           <p class="hp-card-desc">{{ $desc }}</p>
           <div class="hp-card-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
             <span>{{ $mins }} 分钟阅读</span>
           </div>
           <a class="hp-card-more" href="{{ $link }}">阅读全文 →</a>
