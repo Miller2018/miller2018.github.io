@@ -13,15 +13,16 @@ var _hmt = _hmt || [];
 </script>
 {{- end }}
 
-{{- /* 关于页：用 Person schema 标注作者实体，替代默认的 BlogPosting */}}
-{{- if eq .RelPermalink "/about/" }}
+{{- /* 首页：用 Person schema 标注作者实体，替代默认的 BlogPosting */}}
+{{- if .IsHome }}
+{{- $authorDesc := .Params.heroIntro | default site.Params.description }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Miller",
   "url": {{ .Permalink }},
-  "description": {{ .Description | plainify }},
+  "description": {{ $authorDesc | plainify }},
   "jobTitle": "资深技术专家",
   "knowsAbout": ["操作系统", "虚拟化", "高性能 IO", "云计算", "嵌入式", "信创"],
   "sameAs": [

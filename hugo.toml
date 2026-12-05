@@ -57,11 +57,6 @@ enableRobotsTXT = true
     url = "/"
     weight = 5
   [[menu.main]]
-    identifier = "about"
-    name = "关于"
-    url = "/about/"
-    weight = 7
-  [[menu.main]]
     identifier = "posts"
     name = "文章"
     url = "/posts/"

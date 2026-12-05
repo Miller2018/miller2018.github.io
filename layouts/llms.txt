@@ -15,7 +15,7 @@
 
 ## 文章与全文报告
 
-{{- range where site.RegularPages "Params.reportUrl" "ne" "" }}
+{{- range where (where site.RegularPages "Section" "posts") "Params.reportUrl" "ne" "" }}
 - [{{ .Title }}]({{ .Permalink }})
   - 全文：{{ .Params.reportUrl | absURL }}
   - 发布：{{ .PublishDate.Format "2006-01-02" }}

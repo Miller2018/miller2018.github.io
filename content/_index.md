@@ -1,5 +1,6 @@
 ---
 title: "关于我"
+aliases: ["/about/"]
 # 首页 Hero 区字段；正文在首页以「详细简历」区块展示
 heroTitle: "Miller"
 heroRole: "基础系统 · 云计算 · 嵌入式 ｜ 20 年从业"
