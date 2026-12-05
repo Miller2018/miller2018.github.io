@@ -12,6 +12,7 @@
   {{- end }}
   {{- /* 独立全文报告页：从文章的 reportUrl 参数生成，避免硬编码 */ -}}
   {{- range where site.RegularPages "Params.reportUrl" "ne" "" }}
+  {{- if .Params.reportUrl }}
   <url>
     <loc>{{ .Params.reportUrl | absURL }}</loc>
     {{- with .Lastmod }}
@@ -20,5 +21,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  {{- end }}
   {{- end }}
 </urlset>
