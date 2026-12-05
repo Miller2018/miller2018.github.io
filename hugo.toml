@@ -25,6 +25,9 @@ enableRobotsTXT = true
   keywords = ["操作系统", "虚拟化", "信创", "云计算", "AI", "基础系统", "行业研究"]
   defaultTheme = "auto"
 
+  [params.analytics.google]
+    SiteVerificationTag = "NuZMKOvuoXmYRT_7hnKXGFUdOsFd0cPCrudr6B9mbjY"
+
   [params.schema]
     publisherType = "Person"
     sameAs = [
