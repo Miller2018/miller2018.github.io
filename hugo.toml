@@ -28,6 +28,9 @@ enableRobotsTXT = true
   [params.analytics.google]
     SiteVerificationTag = "NuZMKOvuoXmYRT_7hnKXGFUdOsFd0cPCrudr6B9mbjY"
 
+  [params.analytics.bing]
+    SiteVerificationTag = "1B94254DE38547C5AB3413B3A69D599C"
+
   [params.schema]
     publisherType = "Person"
     sameAs = [
