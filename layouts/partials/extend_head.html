@@ -10,6 +10,24 @@ var _hmt = _hmt || [];
 </script>
 {{- end }}
 
+{{- /* 关于页：用 Person schema 标注作者实体，替代默认的 BlogPosting */}}
+{{- if eq .RelPermalink "/about/" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Miller",
+  "url": {{ .Permalink }},
+  "description": {{ .Description | plainify }},
+  "jobTitle": "资深技术专家",
+  "knowsAbout": ["操作系统", "虚拟化", "高性能 IO", "云计算", "嵌入式", "信创"],
+  "sameAs": [
+    {{- range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
+  ]
+}
+</script>
+{{- end }}
+
 {{- /* 带 reportUrl 的文章：从任何入口进入都直达全文；?intro=1 可查看简介页 */}}
 {{- with .Params.reportUrl }}
 {{- $report := . }}
