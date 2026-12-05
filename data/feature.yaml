@@ -1,0 +1,34 @@
+limit: 6
+
+posts:
+  - path: "posts/xinchuang-industry-2026-2"
+    title: "信创系列（二）：业务落地的经历与思考"
+    description: "从最初接触自研 CPU 核、到国产 ARM 服务器落地、再到信创云电脑上线，自主可控这条路上跨越十余年的亲身经历与体感。"
+
+  - path: "posts/device-os-2026"
+    title: "OS系列（六）：智能设备的双脑 OS"
+    description: "智能设备 OS 深度调研：七类设备、三种架构原型、全球厂商版图、Linux 量产落地与中国认证路径，以及中小公司的务实选型。"
+
+  - path: "posts/robot-os-2026"
+    title: "OS系列（五）：机器人OS的分裂与统一"
+    description: "机器人 OS 深度调研：工业、四足与具身智能的需求拆解、OS 版图、12 项能力缺口、1+1+N 参考架构、国产方案与选型决策树。"
+
+  - path: "posts/ai-native-os-2026"
+    title: "OS系列（四）：AI原生的操作系统"
+    description: "AI 原生操作系统深度调研：Host 侧 AI Infra 与 Guest 侧 Agent 原生，六项新需求、五处内核缺口、国内外厂商路线与未来判断。"
+
+  - path: "posts/server-os-2026"
+    title: "OS系列（三）：服务器OS的现状与趋势"
+    description: "服务器 OS 深度调研：云厂商 HostOS/GuestOS 需求、RHEL 平替基线差距、openEuler / Anolis / OpenCloudOS 的真实增强，以及 AI 原生与超节点趋势。"
+
+  - path: "posts/linux-industry-2026"
+    title: "OS系列（二）：Linux 行业全景 - 商业、市场、内核与用户"
+    description: "Linux 商业逻辑与市场空间深度调研：Red Hat 订阅、Ubuntu Pro、openEuler / Anolis 社区变现，内核演进与用户选型清单。"
+
+  - path: "posts/os-industry-2026"
+    title: "OS系列（一）：OS行业全景 - 市场盘子、细分场景与厂商策略"
+    description: "操作系统行业全景调研报告 2026：全球约 500 亿美元 OS 软件收入、12 个细分场景、160+ 产品条目、99 家厂商与生存策略。"
+
+  - path: "posts/xinchuang-industry-2026"
+    title: "信创系列（一）：二十年从“能不能做”到“好不好用”"
+    description: "一份关于中国信创的政策演进、产业现状、真实挑战与落地路径的系统性梳理。核心判断：技术可行性已被证明，真问题在工程、生态与经济性。"
