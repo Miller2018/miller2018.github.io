@@ -89,6 +89,16 @@ footer{border-top:1px solid var(--line);padding-top:28px;color:var(--muted);font
 .site-bar a:hover{color:#fff}
 .site-bar-cat{font-size:11px;letter-spacing:1px;color:#8fa1b5;border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:20px;white-space:nowrap}
 @media(max-width:640px){.site-bar-in{padding:10px 20px}.site-bar-cat{display:none}}
+
+nav.series-nav{margin:56px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:22px 24px}
+nav.series-nav .sn-title{font-size:12px;letter-spacing:2px;color:var(--muted);margin:0 0 14px;font-weight:600}
+nav.series-nav .sn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+nav.series-nav a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink2);font-size:13px;line-height:1.5;transition:background .15s,border-color .15s}
+nav.series-nav a:hover{background:#faf6ee;border-color:var(--accent)}
+nav.series-nav a.sn-current{background:#faf6ee;border-color:var(--accent);color:var(--accent);font-weight:600;cursor:default}
+nav.series-nav .sn-note{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+@media(max-width:640px){nav.series-nav .sn-list{grid-template-columns:1fr}}
+
 </style>
 <script>
 var _hmt = _hmt || [];
@@ -1060,6 +1070,15 @@ var _hmt = _hmt || [];
 </footer>
 </div>
 </div>
+
+<nav class="series-nav" aria-label="信创系列系列阅读">
+  <div class="sn-title">信创系列 · 系列阅读</div>
+  <div class="sn-list">
+    <a href="xinchuang-industry-2026.html" class="sn-current" aria-current="page">信创系列（一）：二十年从能不能做到好不好用</a>
+    <a href="/reports/xinchuang-industry-2026-2.html">信创系列（二）：业务落地的经历与思考</a>
+  </div>
+  <div class="sn-note">本系列按发布顺序编排；点击标题跳转到对应全文报告。</div>
+</nav>
 </main>
 </div>
 </body>

@@ -507,6 +507,16 @@ details .details-body p:last-child{margin-bottom:0}
 .appendix-divider p{margin:0;color:var(--muted);font-size:12.5px;max-width:520px;text-align:right}
 .section#linux{margin-top:26px;border-top:0;padding-top:0}
 @media (max-width:700px){.appendix-divider{flex-direction:column;align-items:flex-start;gap:8px}.appendix-divider p{text-align:left}}
+
+nav.series-nav{margin:56px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:22px 24px}
+nav.series-nav .sn-title{font-size:12px;letter-spacing:2px;color:var(--muted);margin:0 0 14px;font-weight:600}
+nav.series-nav .sn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+nav.series-nav a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink2);font-size:13px;line-height:1.5;transition:background .15s,border-color .15s}
+nav.series-nav a:hover{background:#faf6ee;border-color:var(--accent)}
+nav.series-nav a.sn-current{background:#faf6ee;border-color:var(--accent);color:var(--accent);font-weight:600;cursor:default}
+nav.series-nav .sn-note{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+@media(max-width:640px){nav.series-nav .sn-list{grid-template-columns:1fr}}
+
 </style>
 <!-- data-seo-meta: p0 -->
 <meta name="author" content="Miller">
@@ -4019,7 +4029,20 @@ ssh root@device 'rauc install /data/rootfs-1.4.2.raucb &amp;&amp; reboot'
         <p class="tiny">最后更新：2026-12-04 · 阅读时长约 60–80 分钟 · 建议配合 OS系列（三）《服务器OS的现状与趋势》一起阅读：一篇讲“云的 OS”，一篇讲“物的 OS”。</p>
       </div>
     </section>
-  </main>
+  
+<nav class="series-nav" aria-label="OS 系列系列阅读">
+  <div class="sn-title">OS 系列 · 系列阅读</div>
+  <div class="sn-list">
+    <a href="/reports/os-industry-2026.html">OS系列（一）：OS行业全景</a>
+    <a href="/reports/linux-industry-2026.html">OS系列（二）：Linux 行业全景</a>
+    <a href="/reports/server-os-2026.html">OS系列（三）：服务器OS的现状与趋势</a>
+    <a href="/reports/ai-native-os-2026.html">OS系列（四）：AI原生的操作系统</a>
+    <a href="/reports/robot-os-2026.html">OS系列（五）：机器人OS的分裂与统一</a>
+    <a href="device-os-2026.html" class="sn-current" aria-current="page">OS系列（六）：智能设备的双脑 OS</a>
+  </div>
+  <div class="sn-note">本系列按发布顺序编排；点击标题跳转到对应全文报告。</div>
+</nav>
+</main>
 </div>
 
 <button class="backtop" id="backtop" type="button" aria-label="返回顶部">
