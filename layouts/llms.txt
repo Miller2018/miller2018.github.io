@@ -1,0 +1,29 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ with site.GetPage "/" }}{{ .Params.heroIntro }}{{ end }}
+
+本站内容聚焦基础系统（操作系统、虚拟化、高性能 IO）与产业研究（信创、AI 基础设施），以长篇深度调研为主。每篇文章的正文为独立报告页，文章入口页仅含摘要。
+
+## 作者身份
+
+- 姓名：{{ site.Params.author }}
+- 背景：20 年基础系统领域从业，覆盖操作系统、云计算、嵌入式
+- GitHub：https://github.com/Miller2018
+- 联系：{{ range site.Params.socialIcons }}{{ if eq .name "email" }}{{ replace .url "mailto:" "" }}{{ end }}{{ end }}
+
+## 文章与全文报告
+
+{{- range where site.RegularPages "Params.reportUrl" "ne" "" }}
+- [{{ .Title }}]({{ .Permalink }})
+  - 全文：{{ .Params.reportUrl | absURL }}
+  - 发布：{{ .PublishDate.Format "2006-01-02" }}
+  - 摘要：{{ .Description }}
+{{- end }}
+
+## 其它页面
+
+{{- range site.Sections }}
+- [{{ .Title }}]({{ .Permalink }})
+{{- end }}

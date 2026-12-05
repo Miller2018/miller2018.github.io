@@ -7,14 +7,29 @@ theme = "PaperMod"
 enableGitInfo = true
 enableRobotsTXT = true
 
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  permalinkable = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+
 [params]
   baiduAnalyticsId = "cd37fbe551ee81a6688a51d29de29c3b"
   env = "production"
   title = "Miller's Notes"
   description = "记录技术实践、行业观察与阅读思考。"
   author = "Miller"
-  keywords = ["技术", "研究", "AI", "全栈开发"]
+  keywords = ["操作系统", "虚拟化", "信创", "云计算", "AI", "基础系统", "行业研究"]
   defaultTheme = "auto"
+
+  [params.schema]
+    publisherType = "Person"
+    sameAs = [
+      "https://github.com/Miller2018",
+    ]
   ShowReadingTime = true
   ShowShareButtons = true
   ShowPostNavLinks = true
